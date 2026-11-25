@@ -15,5 +15,3 @@
 ## Проверка
 
 В Flutter lib/test проверяет make architecture-check/test. Для других языков правило действует на review, автоматизация пока не реализована. Ошибки: путь, строка, R-008.a и ненулевой exit.
-
-Контракт: [Читаемость кода](../../../docs/development/code-readability.md).

@@ -17,4 +17,4 @@ Scope: Flutter-клиент `apps/tournament_app` и его тесты, вклю
 
 ## Проверка
 
-Проследить путь изменённого действия от widget к state и use case. Проверить отсутствие обращений widgets к use cases, а state — к ports. Допустимые domain-вызовы и запуск bootstrap описаны в [архитектурном решении](../../../docs/architecture/layer-boundaries.md).
+Проследить путь изменённого действия от widget к state и use case. Проверить отсутствие обращений widgets к use cases, а state — к ports.

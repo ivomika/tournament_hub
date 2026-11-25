@@ -14,5 +14,3 @@
 ## Проверка
 
 Dart lib/test: make architecture-check/test, AST finding с путём, строкой, R-008.b, ненулевой exit. Остальные языки — review до отдельной автоматизации.
-
-Контракт: [Читаемость кода](../../../docs/development/code-readability.md).

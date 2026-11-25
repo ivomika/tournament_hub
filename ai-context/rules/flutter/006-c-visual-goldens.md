@@ -18,5 +18,3 @@
 ## Проверка
 
 Сопоставить изменённые элементы/темы с scenarios и platform-specific PNG; проверить environment evidence, просмотр diff, повторное compare и показ результата. Отсутствие UI в каркасе — отсутствие product PNG, не фиктивное golden-покрытие.
-
-Подготовка среды и рабочие шаги: [Визуальный workflow](../../../docs/development/visual-workflow.md).

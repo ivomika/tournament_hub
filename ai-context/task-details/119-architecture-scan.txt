@@ -1,0 +1,213 @@
+lib/app/bootstrap/application_bootstrap_plan.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/bootstrap/application_bootstrap_plan.dart:5 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/identifiers/identifier_generator.dart
+lib/app/bootstrap/application_bootstrap_plan.dart:6 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/profile/profile_repository.dart
+lib/app/bootstrap/bootstrap_application.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/bootstrap/bootstrap_attempt.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/bootstrap/bootstrap_failure.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/bootstrap/bootstrap_failure.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/app/bootstrap/bootstrap_gate.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/bootstrap/bootstrap_log_trace.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/bootstrap/bootstrap_log_trace.dart:2 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/logging/bootstrap_log_event.dart
+lib/app/bootstrap/bootstrap_log_trace.dart:3 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/logging/bootstrap_logger.dart
+lib/app/bootstrap/bootstrap_log_trace.dart:4 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/logging/log_level.dart
+lib/app/bootstrap/bootstrap_plan.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/bootstrap/bootstrap_plan_step.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/bootstrap/bootstrap_plan_step.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/app/bootstrap/bootstrap_presentation_mapper.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/bootstrap/bootstrap_resource.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/bootstrap/bootstrap_resources.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/bootstrap/bootstrap_runner.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/bootstrap/bootstrap_runner.dart:13 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/logging/bootstrap_log_event.dart
+lib/app/bootstrap/bootstrap_runner.dart:14 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/logging/bootstrap_logger.dart
+lib/app/bootstrap/bootstrap_session.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/bootstrap/bootstrap_state.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/bootstrap/bootstrap_step.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/bootstrap/profile_bootstrap_context.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/bootstrap/steps/initialize_logging_step.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/app/bootstrap/steps/initialize_profile_step.dart:7 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/identifiers/identifier_generator.dart
+lib/app/bootstrap/steps/initialize_profile_step.dart:8 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/operations/operation_request.dart
+lib/app/bootstrap/steps/initialize_profile_step.dart:9 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/operations/operation_sequence.dart
+lib/app/bootstrap/steps/initialize_profile_step.dart:10 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/profile/load_profile_use_case.dart
+lib/app/bootstrap/steps/initialize_profile_step.dart:11 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/profile/profile_exception.dart
+lib/app/bootstrap/steps/initialize_profile_step.dart:12 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/profile/profile_repository.dart
+lib/app/bootstrap.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/logging/app_loggers.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/logging/app_loggers.dart:1 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/logging/navigation_log_event.dart
+lib/app/logging/app_loggers.dart:2 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/logging/bootstrap_log_event.dart
+lib/app/logging/app_loggers.dart:3 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/logging/bootstrap_logger.dart
+lib/app/logging/app_loggers.dart:4 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/logging/navigation_logger.dart
+lib/app/logging/app_loggers.dart:5 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/logging/network_log_event.dart
+lib/app/logging/app_loggers.dart:6 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/logging/network_logger.dart
+lib/app/logging/app_loggers.dart:7 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/logging/profile_logger.dart
+lib/app/logging/app_loggers.dart:8 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/logging/profile_log_event.dart
+lib/app/navigation/app_navigation_session.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/navigation/app_navigation_session.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/app/navigation/app_navigation_session.dart:6 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/logging/navigation_logger.dart
+lib/app/navigation/date_picker_interaction_options.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/navigation/flutter_modal_interaction_adapter.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/navigation/go_router_effect_executor.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/navigation/go_router_push_interaction_adapter.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/navigation/interaction_presentation.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/navigation/interaction_result_channel.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/navigation/interaction_route_observer.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/navigation/navigation_context.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/navigation/navigation_context.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/app/navigation/navigation_coordinator.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/navigation/navigation_coordinator.dart:9 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/logging/navigation_logger.dart
+lib/app/navigation/navigation_decision.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/navigation/navigation_effect.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/navigation/navigation_effect_executor.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/navigation/navigation_execution_result.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/navigation/navigation_guard.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/navigation/navigation_log_trace.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/navigation/navigation_log_trace.dart:3 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/logging/log_level.dart
+lib/app/navigation/navigation_log_trace.dart:4 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/logging/navigation_log_event.dart
+lib/app/navigation/navigation_log_trace.dart:5 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/logging/navigation_logger.dart
+lib/app/profile/app_profile_session.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/profile/app_profile_session.dart:1 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/identifiers/identifier_generator.dart
+lib/app/profile/app_profile_session.dart:2 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/operations/operation_request.dart
+lib/app/profile/app_profile_session.dart:3 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/profile/local_profile.dart
+lib/app/profile/app_profile_session.dart:4 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/profile/profile_repository.dart
+lib/app/profile/app_profile_session.dart:5 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/profile/register_profile_use_case.dart
+lib/app/profile/app_profile_session.dart:7 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/logging/profile_logger.dart
+lib/app/profile/app_profile_session.dart:8 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/operations/managed_operation.dart
+lib/app/profile/app_profile_session.dart:9 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/operations/operation_outcome.dart
+lib/app/profile/app_profile_session.dart:10 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/operations/operation_scope.dart
+lib/app/profile/app_profile_session.dart:11 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/operations/operation_sequence.dart
+lib/app/profile/app_profile_session.dart:12 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/profile/update_profile_name_use_case.dart
+lib/app/routing/app_routes.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/routing/app_routes.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/app/routing/app_routes.dart:3 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/tournament/tournament_id.dart
+lib/app/routing/app_routes.g.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/routing/profile_binding.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/routing/profile_edit_binding.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/routing/registration_binding.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/routing/screen_route_builders.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/tournament_app.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/app/widgetbook_bootstrap.dart:1 R-003.i: Файл вне разрешённой структуры app
+lib/domain/identifiers/identifier_generator.dart:1 R-003.i: Файл вне разрешённой структуры domain
+lib/domain/identifiers/unique_identifier.dart:1 R-003.i: Файл вне разрешённой структуры domain
+lib/domain/logging/bootstrap_logger.dart:1 R-003.i: Файл вне разрешённой структуры domain
+lib/domain/logging/bootstrap_log_event.dart:1 R-003.i: Файл вне разрешённой структуры domain
+lib/domain/logging/logger.dart:1 R-003.i: Файл вне разрешённой структуры domain
+lib/domain/logging/log_event.dart:1 R-003.i: Файл вне разрешённой структуры domain
+lib/domain/logging/log_level.dart:1 R-003.i: Файл вне разрешённой структуры domain
+lib/domain/logging/log_record.dart:1 R-003.i: Файл вне разрешённой структуры domain
+lib/domain/logging/log_scope.dart:1 R-003.i: Файл вне разрешённой структуры domain
+lib/domain/logging/log_submission_result.dart:1 R-003.i: Файл вне разрешённой структуры domain
+lib/domain/logging/navigation_logger.dart:1 R-003.i: Файл вне разрешённой структуры domain
+lib/domain/logging/navigation_log_event.dart:1 R-003.i: Файл вне разрешённой структуры domain
+lib/domain/logging/network_logger.dart:1 R-003.i: Файл вне разрешённой структуры domain
+lib/domain/logging/network_log_event.dart:1 R-003.i: Файл вне разрешённой структуры domain
+lib/domain/logging/profile_logger.dart:1 R-003.i: Файл вне разрешённой структуры domain
+lib/domain/logging/profile_log_event.dart:1 R-003.i: Файл вне разрешённой структуры domain
+lib/domain/operations/managed_operation.dart:1 R-003.i: Файл вне разрешённой структуры domain
+lib/domain/operations/operation_outcome.dart:1 R-003.i: Файл вне разрешённой структуры domain
+lib/domain/operations/operation_request.dart:1 R-003.i: Файл вне разрешённой структуры domain
+lib/domain/operations/operation_scope.dart:1 R-003.i: Файл вне разрешённой структуры domain
+lib/domain/operations/operation_scope.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/domain/operations/operation_sequence.dart:1 R-003.i: Файл вне разрешённой структуры domain
+lib/domain/operations/operation_sequence.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/domain/profile/load_profile_use_case.dart:1 R-003.i: Файл вне разрешённой структуры domain
+lib/domain/profile/local_profile.dart:1 R-003.i: Файл вне разрешённой структуры domain
+lib/domain/profile/profile_exception.dart:1 R-003.i: Файл вне разрешённой структуры domain
+lib/domain/profile/profile_id.dart:1 R-003.i: Файл вне разрешённой структуры domain
+lib/domain/profile/profile_name.dart:1 R-003.i: Файл вне разрешённой структуры domain
+lib/domain/profile/profile_repository.dart:1 R-003.i: Файл вне разрешённой структуры domain
+lib/domain/profile/profile_update_trace.dart:1 R-003.i: Файл вне разрешённой структуры domain
+lib/domain/profile/register_profile_use_case.dart:1 R-003.i: Файл вне разрешённой структуры domain
+lib/domain/profile/update_profile_name_use_case.dart:1 R-003.i: Файл вне разрешённой структуры domain
+lib/domain/tournament/tournament_id.dart:1 R-003.i: Файл вне разрешённой структуры domain
+lib/infrastructure/identifiers/uuid_identifier_generator.dart:1 R-003.i: Файл вне разрешённой структуры infrastructure
+lib/infrastructure/identifiers/uuid_identifier_generator.dart:2 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/identifiers/identifier_generator.dart
+lib/infrastructure/identifiers/uuid_identifier_generator.dart:3 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/identifiers/unique_identifier.dart
+lib/infrastructure/logging/log_line_formatter.dart:1 R-003.i: Файл вне разрешённой структуры infrastructure
+lib/infrastructure/logging/log_line_formatter.dart:1 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/logging/log_record.dart
+lib/infrastructure/logging/log_sink.dart:1 R-003.i: Файл вне разрешённой структуры infrastructure
+lib/infrastructure/logging/log_sink.dart:1 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/logging/log_record.dart
+lib/infrastructure/logging/print_log_sink.dart:1 R-003.i: Файл вне разрешённой структуры infrastructure
+lib/infrastructure/logging/print_log_sink.dart:1 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/logging/log_record.dart
+lib/infrastructure/logging/sink_logger.dart:1 R-003.i: Файл вне разрешённой структуры infrastructure
+lib/infrastructure/logging/sink_logger.dart:1 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/logging/log_event.dart
+lib/infrastructure/logging/sink_logger.dart:2 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/logging/log_level.dart
+lib/infrastructure/logging/sink_logger.dart:3 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/logging/log_record.dart
+lib/infrastructure/logging/sink_logger.dart:4 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/logging/log_submission_result.dart
+lib/infrastructure/logging/sink_logger.dart:5 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/logging/logger.dart
+lib/infrastructure/profile/profile_codec.dart:1 R-003.i: Файл вне разрешённой структуры infrastructure
+lib/infrastructure/profile/profile_codec.dart:3 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/identifiers/unique_identifier.dart
+lib/infrastructure/profile/profile_codec.dart:4 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/profile/local_profile.dart
+lib/infrastructure/profile/profile_codec.dart:5 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/profile/profile_exception.dart
+lib/infrastructure/profile/profile_codec.dart:6 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/profile/profile_id.dart
+lib/infrastructure/profile/profile_codec.dart:7 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/profile/profile_name.dart
+lib/infrastructure/profile/stored_profile_repository.dart:1 R-003.i: Файл вне разрешённой структуры infrastructure
+lib/infrastructure/profile/stored_profile_repository.dart:1 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/operations/operation_request.dart
+lib/infrastructure/profile/stored_profile_repository.dart:2 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/operations/operation_sequence.dart
+lib/infrastructure/profile/stored_profile_repository.dart:3 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/profile/local_profile.dart
+lib/infrastructure/profile/stored_profile_repository.dart:4 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/profile/profile_exception.dart
+lib/infrastructure/profile/stored_profile_repository.dart:5 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/profile/profile_repository.dart
+lib/infrastructure/storage/key_value_storage.dart:1 R-003.i: Файл вне разрешённой структуры infrastructure
+lib/infrastructure/storage/key_value_storage.dart:1 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/operations/operation_request.dart
+lib/infrastructure/storage/preferences_key_value_storage.dart:1 R-003.i: Файл вне разрешённой структуры infrastructure
+lib/infrastructure/storage/preferences_key_value_storage.dart:2 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/operations/operation_request.dart
+lib/presentation/design_system/components/qr_code/encoding/app_qr_matrix_encoder.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/design_system/components/score_choice/app_score_choice.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/design_system/components/segmented_choice/app_segmented_choice.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/design_system/widgets/bracket_map/app_bracket_map.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/design_system/widgets/data_table/app_table_models.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/design_system/widgets/screen_layout/app_screen_layout.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/design_system/widgets/section_header/app_section_header.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/models/player_display.dart:1 R-003.i: Файл вне разрешённой структуры presentation
+lib/presentation/navigation/navigation_intent.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/navigation/navigation_intent.dart:2 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/tournament/tournament_id.dart
+lib/presentation/operations/managed_operation.dart:1 R-003.i: Файл вне разрешённой структуры presentation
+lib/presentation/operations/managed_operation.dart:1 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/operations/managed_operation.dart
+lib/presentation/operations/operation_outcome.dart:1 R-003.i: Файл вне разрешённой структуры presentation
+lib/presentation/operations/operation_outcome.dart:1 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/operations/operation_outcome.dart
+lib/presentation/operations/operation_request.dart:1 R-003.i: Файл вне разрешённой структуры presentation
+lib/presentation/operations/operation_request.dart:1 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/operations/operation_request.dart
+lib/presentation/operations/operation_scope.dart:1 R-003.i: Файл вне разрешённой структуры presentation
+lib/presentation/operations/operation_scope.dart:1 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/operations/operation_scope.dart
+lib/presentation/screens/history/history_screen_state.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/screens/home/home_screen_state.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/screens/match_result/match_result_screen_state.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/screens/profile/profile_presentation_mapper.dart:2 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/profile/local_profile.dart
+lib/presentation/screens/profile/profile_screen_state.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/screens/profile_edit/profile_edit_controller.dart:4 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/operations/managed_operation.dart
+lib/presentation/screens/profile_edit/profile_edit_controller.dart:5 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/operations/operation_outcome.dart
+lib/presentation/screens/profile_edit/profile_edit_controller.dart:6 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/operations/operation_request.dart
+lib/presentation/screens/profile_edit/profile_edit_controller.dart:7 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/operations/operation_scope.dart
+lib/presentation/screens/profile_edit/profile_edit_controller.dart:8 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/profile/local_profile.dart
+lib/presentation/screens/profile_edit/profile_edit_controller.dart:9 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/profile/profile_exception.dart
+lib/presentation/screens/profile_edit/profile_edit_controller.dart:10 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/profile/update_profile_name_use_case.dart
+lib/presentation/screens/registration/registration_controller.dart:4 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/operations/managed_operation.dart
+lib/presentation/screens/registration/registration_controller.dart:5 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/operations/operation_outcome.dart
+lib/presentation/screens/registration/registration_controller.dart:6 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/operations/operation_request.dart
+lib/presentation/screens/registration/registration_controller.dart:7 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/operations/operation_scope.dart
+lib/presentation/screens/registration/registration_controller.dart:8 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/profile/local_profile.dart
+lib/presentation/screens/registration/registration_controller.dart:9 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/profile/profile_exception.dart
+lib/presentation/screens/registration/registration_controller.dart:10 R-003.e: Межслойный доступ к domain только через domain.dart: package:tournament_app/domain/profile/register_profile_use_case.dart
+lib/presentation/screens/results/results_screen_state.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/screens/roster/roster_screen_state.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/screens/setup/setup_screen_state.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/screens/tournament/tournament_screen_state.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/widgetbook/comparison/comparison_spec.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/widgetbook/components/button/content/content_use_case.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/widgetbook/components/select/select_fixture.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/widgetbook/foundation/borders/catalog/catalog_use_case.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/widgetbook/foundation/colors/colors_comparison.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/widgetbook/foundation/elevation/elevation_comparison.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/widgetbook/foundation/elevation/scrim/scrim_use_case.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/widgetbook/foundation/elevation/shadows/shadows_use_case.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/widgetbook/foundation/icons/slots/slots_use_case.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/widgetbook/foundation/motion/motion_fixture.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/widgetbook/foundation/shape/shape_comparison.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/widgetbook/foundation/shape/sheet/sheet_use_case.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/widgetbook/foundation/spacing/application/application_use_case.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/widgetbook/foundation/spacing/spacing_comparison.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/widgetbook/foundation/typography/typography_comparison.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/widgetbook/widgetbook_app.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/widgetbook/widgets/adaptive_grid/default/default_use_case.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/widgetbook/widgets/bracket_map/default/default_use_case.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/widgetbook/widgets/dialog/overlay/overlay_use_case.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/widgetbook/widgets/history_entry/default/default_use_case.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии
+lib/presentation/widgetbook/widgets/ranking_row/default/default_use_case.dart:1 R-001: Несколько публичных классов вне одной sealed-иерархии

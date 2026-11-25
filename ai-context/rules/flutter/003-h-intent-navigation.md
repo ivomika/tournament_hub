@@ -6,6 +6,12 @@ Flutter-клиент: app routing и любой presentation/controller, кот�
 
 ## Ограничения
 
+- `NavigationIntent` — типизированное навигационное намерение. Оно выражает запрос на переход, в том числе после завершения сценария. Ввод текста, изменение состояния компонента и вызов бизнес-сценария сами по себе не являются intent. При необходимости перехода результат сценария порождает отдельное навигационное намерение.
+- Конкретные намерения размещаются в `lib/presentation/navigation/<screen>/intent/*_intent.dart`. `<screen>` — экран, из которого поступает запрос. Общие контракты навигации размещаются в `lib/presentation/navigation/`.
+- Intent выражает цель перехода без URL, экземпляра маршрута и команды `push`, `go` или `pop`. Guard выбирает типизированный эффект по источнику и состоянию, а executor выполняет его.
+
+- Экран вызывает переданный callback навигации. Callback напрямую обращается к проектному навигационному API и передаёт типизированный intent. Создавать публичный метод Controller только для перехода не требуется. Проверка намерения и вызов SDK остаются в app.
+
 - Presentation передаёт типизированный NavigationIntent через scoped NavigationIntentSink. Screen/controller не импортирует go_router, app routes/DI и не выбирает push/go/pop. Конкретная запись-источник закрепляется в app при binding; rebuild её не меняет, удалённый entry не переиспользуется.
 - App guard проверяет source/state и выдаёт typed decision. Только app effect executor выполняет переход. URL и сериализация параметров находятся в app/routing; строки не используются как модель намерений или route constants.
 - Дубли сравниваются по origin, виду и значениям payload. Конкурирующие данные из одного source дают typed conflict; старые callbacks не управляют новыми записями. Одновременно выполняется один effect.
@@ -21,6 +27,5 @@ Flutter-клиент: app routing и любой presentation/controller, кот�
 
 make architecture-test/check: import/export go_router вне app, перечисленные app navigation calls вне точных adapters/generated helper и Navigator calls из presentation проверяются AST. Прямые/префиксные showDialog/showDatePicker/showModalBottomSheet/showBottomSheet вне известных owner также запрещены. Сохранены лишь существующие local open: _AppSelectState._open/showModalBottomSheet в components/select/app_select.dart и _DialogOverlayState._open/showDialog в widgetbook/widgets/dialog/overlay/overlay_use_case.dart. Проверка основана на синтаксисе, не на полной resolved модели внешних extension API; review публичных контрактов, скрытых alias/callbacks и runtime guards остаётся обязательным. Tests: tools/domain-check/test/navigation_boundaries_test.dart и test/app/navigation. Типизированность не заменяет policy guard.
 
-Контракт и пределы текущего этапа: [Типизированная навигация](../../../docs/architecture/typed-navigation.md).
 
-Typed results, локальные picker и app modal: [Архитектура взаимодействий](../../../docs/architecture/navigation-interactions.md). Общие adapters проверяются runtime tests/AST; конкретные screen bindings и business flow подключаются отдельно при реализации экранов.
+Общие adapters проверяются runtime tests/AST; конкретные screen bindings и business flow подключаются отдельно при реализации экранов.

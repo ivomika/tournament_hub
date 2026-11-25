@@ -122,3 +122,7 @@
 - ✅ 113. Закрепить обязательное контекстное логирование критических фаз и причин отказа. [Детали](task-details/113-mandatory-logging-rule.md)
 - ✅ 114. Редактирование имени профиля, инициалы в аватаре и скрытая статистика. [Детали](task-details/114-profile-editing.md)
 - 🟣 115. Создание и сохранение настроек одного незапущенного турнира без участников и запуска. [Детали](task-details/115-tournament-configuration.md)
+- ✅ 116. Сделать правила самостоятельными и уточнить границы слоёв Flutter. [Детали](task-details/116-self-contained-rules.md)
+- ✅ 117. Ограничить файл одним публичным классом с исключением для sealed-иерархий. [Детали](task-details/117-public-class-per-file.md)
+- ✅ 118. Закрепить структуру каталогов и контракты слоёв Flutter. [Детали](task-details/118-flutter-layer-structure.md)
+- ✅ 119. Закрепить новую архитектуру Flutter в чекере. [Детали](task-details/119-flutter-architecture-checker.md)

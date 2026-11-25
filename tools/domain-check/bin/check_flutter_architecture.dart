@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:tournament_domain_check/layer_structure.dart';
 
 import 'package:tournament_domain_check/theme_boundaries.dart';
 import 'package:tournament_domain_check/class_owned_functions.dart';
@@ -8,7 +9,7 @@ import 'package:tournament_domain_check/navigation_boundaries.dart';
 import 'package:analyzer/dart/analysis/utilities.dart';
 import 'package:analyzer/dart/ast/ast.dart';
 
-enum Layer { app, domain, infrastructure, presentation, entrypoint, test }
+enum Layer { app, domain, infrastructure, presentation, platform, entrypoint, test }
 
 const domainSdk = {
   'core',
@@ -25,9 +26,11 @@ const allowed = {
     Layer.domain,
     Layer.infrastructure,
     Layer.presentation,
+    Layer.platform,
   },
   Layer.domain: {Layer.domain},
-  Layer.infrastructure: {Layer.infrastructure, Layer.domain},
+  Layer.infrastructure: {Layer.infrastructure, Layer.domain, Layer.platform},
+  Layer.platform: {Layer.platform},
   Layer.presentation: {Layer.presentation, Layer.domain},
   Layer.entrypoint: {Layer.app},
   Layer.test: {
@@ -35,6 +38,7 @@ const allowed = {
     Layer.domain,
     Layer.infrastructure,
     Layer.presentation,
+    Layer.platform,
   },
 };
 
@@ -50,11 +54,12 @@ Layer? layerOf(String file) {
     'domain' => Layer.domain,
     'infrastructure' => Layer.infrastructure,
     'presentation' => Layer.presentation,
+    'platform' => Layer.platform,
     _ => null,
   };
 }
 
-List<String> inspect(Map<String, String> sources, String packageName) {
+List<String> inspect(Map<String, String> sources, String packageName, {bool checkStructure = true}) {
   final problems = <String>[];
   for (final entry in sources.entries) {
     final sourceLayer = layerOf(entry.key);
@@ -185,6 +190,7 @@ List<String> inspect(Map<String, String> sources, String packageName) {
     }
   }
   problems.addAll(inspectThemeBoundaries(sources, packageName));
+  if (checkStructure) problems.addAll(LayerStructure.inspect(sources, packageName));
   return problems;
 }
 
@@ -431,6 +437,7 @@ void selfTest() {
     Layer.domain,
     Layer.infrastructure,
     Layer.presentation,
+
   ]) {
     final file = base.keys.singleWhere(
       (file) => file.startsWith('lib/${layer.name}/'),
@@ -445,7 +452,7 @@ void selfTest() {
     ));
   }
   for (final scenario in cases) {
-    final findings = inspect({...base, ...scenario.source}, 'fixture');
+    final findings = inspect({...base, ...scenario.source}, 'fixture', checkStructure: false);
     if (findings.isEmpty != scenario.pass)
       throw StateError('Failed ${scenario.name}: $findings');
   }
@@ -471,7 +478,7 @@ void selfTest() {
       };
       files['lib/${from.name}/entry.dart'] =
           "import 'package:fixture/${to.name}/entry.dart';";
-      final findings = inspect(files, 'fixture');
+      final findings = inspect(files, 'fixture', checkStructure: false);
       if (findings.isEmpty == forbiddenPairs.contains((from, to)))
         throw StateError('Matrix failure: $from → $to');
     }
