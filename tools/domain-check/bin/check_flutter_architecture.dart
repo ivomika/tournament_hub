@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:tournament_domain_check/layer_structure.dart';
+import 'package:tournament_domain_check/state_type_boundaries.dart';
 
 import 'package:tournament_domain_check/theme_boundaries.dart';
 import 'package:tournament_domain_check/class_owned_functions.dart';
@@ -486,7 +487,7 @@ void selfTest() {
   stdout.writeln('Architecture self-tests: ${cases.length + 16} passed.');
 }
 
-void main(List<String> arguments) {
+Future<void> main(List<String> arguments) async {
   if (arguments.contains('--self-test')) {
     selfTest();
     return;
@@ -515,6 +516,12 @@ void main(List<String> arguments) {
     }
   }
   final problems = inspect(sources, name);
+  final authoredPaths = sources.keys.where(
+    (path) =>
+        !(path.startsWith('lib/') && path.endsWith('.g.dart')) &&
+        !path.startsWith('lib/presentation/l10n/generated/'),
+  );
+  problems.addAll(await StateTypeBoundaries.inspect(root.path, authoredPaths));
   if (problems.isNotEmpty) {
     stderr.writeln(problems.join('\n'));
     exitCode = 1;

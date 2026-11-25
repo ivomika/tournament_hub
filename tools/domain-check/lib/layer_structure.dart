@@ -56,6 +56,16 @@ abstract final class LayerStructure {
       }
       for (final item in classes) {
         final name = item.namePart.typeName.lexeme;
+        if (layer == 'presentation' &&
+            name.endsWith('State') &&
+            item.sealedKeyword == null &&
+            !_inheritsState(item, classes, {})) {
+          report(
+            'R-003.i',
+            'Корневой класс состояния $name должен быть sealed',
+            item.offset,
+          );
+        }
         if (name.endsWith('Controller') && layer != 'presentation') {
           report(
             'R-003.i',
@@ -156,6 +166,31 @@ abstract final class LayerStructure {
     return findings;
   }
 
+  static bool _inheritsState(
+    ClassDeclaration declaration,
+    List<ClassDeclaration> classes,
+    Set<String> visited,
+  ) {
+    if (!visited.add(declaration.namePart.typeName.lexeme)) return false;
+    final parents = [
+      declaration.extendsClause?.superclass,
+      ...?declaration.implementsClause?.interfaces,
+    ].whereType<NamedType>();
+    for (final parent in parents) {
+      final name = parent.name.lexeme;
+      // Flutter State<T> is a widget lifecycle class.
+      if (name == 'State' && parent.typeArguments != null) return true;
+      for (final candidate in classes) {
+        if (candidate.namePart.typeName.lexeme != name) continue;
+        if (candidate.sealedKeyword != null && name.endsWith('State')) {
+          return true;
+        }
+        if (_inheritsState(candidate, classes, visited)) return true;
+      }
+    }
+    return false;
+  }
+
   static bool _validPath(List<String> path) {
     if (path.length < 4) return false;
     return switch (path[1]) {
@@ -213,6 +248,8 @@ abstract final class LayerStructure {
         }
       }
     } while (members.length != previous);
-    return publicClasses.every((item) => members.contains(item.namePart.typeName.lexeme));
+    return publicClasses.every(
+      (item) => members.contains(item.namePart.typeName.lexeme),
+    );
   }
 }
