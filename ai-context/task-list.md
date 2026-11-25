@@ -126,3 +126,4 @@
 - ✅ 117. Ограничить файл одним публичным классом с исключением для sealed-иерархий. [Детали](task-details/117-public-class-per-file.md)
 - ✅ 118. Закрепить структуру каталогов и контракты слоёв Flutter. [Детали](task-details/118-flutter-layer-structure.md)
 - ✅ 119. Закрепить новую архитектуру Flutter в чекере. [Детали](task-details/119-flutter-architecture-checker.md)
+- ✅ 120. Сделать DartDoc обязательным для публичного API. [Детали](task-details/120-public-dartdoc.md)

@@ -26,6 +26,7 @@
 - [R-003.g · Функции классов](flutter/003-g-class-owned-functions.md) — запрет верхнеуровневых функций и точечные framework hooks.
 - [R-003.h · Навигация через intentions](flutter/003-h-intent-navigation.md) — typed routes, guard/effect и origin.
 - [R-003.i · Структура каталогов](flutter/003-i-folder-structure.md) — общее дерево и размещение файлов каждого слоя.
+- [R-003.j · DartDoc публичного API](flutter/003-j-public-dartdoc.md) — обязательная документация контрактов и полей.
 
 ## Обязательные правила flutter: локализация
 

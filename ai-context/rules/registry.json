@@ -18,6 +18,7 @@
     { "id": "R-009", "path": "core/009-cancellable-async.md" },
     { "id": "R-003.h", "path": "flutter/003-h-intent-navigation.md" },
     { "id": "R-003.i", "path": "flutter/003-i-folder-structure.md" },
+    { "id": "R-003.j", "path": "flutter/003-j-public-dartdoc.md" },
     { "id": "R-008.a", "path": "core/008-a-readable-names.md" },
     { "id": "R-008.b", "path": "core/008-b-explicit-conditions.md" },
     {

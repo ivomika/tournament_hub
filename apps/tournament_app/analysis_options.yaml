@@ -1,6 +1,8 @@
 include: package:flutter_lints/flutter.yaml
 
 analyzer:
+  errors:
+    public_member_api_docs: error
   exclude:
     - build/**
     - android/**
@@ -9,3 +11,9 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
+    - lib/**/*.g.dart
+    - lib/presentation/l10n/generated/**
+
+linter:
+  rules:
+    public_member_api_docs: true
