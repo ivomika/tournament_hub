@@ -3,7 +3,9 @@ import 'package:tournament_app/presentation/widgetbook/widgets/roster_row/roster
 import 'package:tournament_app/presentation/widgetbook/foundation/motion/motion_fixture.dart';
 import 'package:tournament_app/presentation/widgetbook/visual_viewport.dart';
 
+/// Задаёт измеряемые состояния анимаций для сравнения с прототипом.
 abstract final class MotionComparison {
+  /// Сценарии и контрольные параметры сравнения этого элемента с прототипом.
   static final spec = ComparisonSpec(
     component: 'motion',
     title: 'Foundation Motion',

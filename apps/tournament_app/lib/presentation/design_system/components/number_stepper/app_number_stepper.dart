@@ -5,9 +5,18 @@ import 'package:tournament_app/presentation/design_system/components/number_step
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_icon.dart';
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_glyph.dart';
 
-enum AppStepperKind { output, input }
+/// Режим центральной части числового степпера.
+enum AppStepperKind {
+  /// Показывает значение как текст и передаёт команды увеличения и уменьшения.
+  output,
 
+  /// Позволяет редактировать значение через внешний контроллер текста.
+  input,
+}
+
+/// Компонует числовое значение с действиями увеличения и уменьшения. Границы значения определяет вызывающий экран.
 class AppNumberStepper extends StatelessWidget {
+  /// Создаёт степпер с подготовленным текстом значения и действиями изменения.
   const AppNumberStepper.output({
     required this.label,
     this.showLabel = true,
@@ -21,6 +30,8 @@ class AppNumberStepper extends StatelessWidget {
        controller = null,
        onChanged = null,
        onSubmitted = null;
+
+  /// Создаёт степпер с редактируемым полем и внешним контроллером текста.
   const AppNumberStepper.input({
     required this.label,
     this.showLabel = true,
@@ -34,13 +45,39 @@ class AppNumberStepper extends StatelessWidget {
     super.key,
   }) : kind = AppStepperKind.input,
        valueLabel = null;
+
+  /// Отличает отображаемое значение от редактируемого ввода.
   final AppStepperKind kind;
-  final String label, decreaseLabel, increaseLabel;
+
+  /// Локализованная подпись элемента, передаваемая вызывающим экраном.
+  final String label;
+
+  /// Локализованное имя действия уменьшения для подсказки и доступности.
+  final String decreaseLabel;
+
+  /// Локализованное имя действия увеличения для подсказки и доступности.
+  final String increaseLabel;
+
+  /// Управляет отображением подписи над элементом.
   final bool showLabel;
+
+  /// Подготовленный текст значения для режима отображения. В режиме ввода используется контроллер.
   final String? valueLabel;
+
+  /// Внешний контроллер редактируемого текста. Отсутствует в режиме отображения.
   final TextEditingController? controller;
-  final VoidCallback? onDecrease, onIncrease;
-  final ValueChanged<String>? onChanged, onSubmitted;
+
+  /// Запрашивает уменьшение. При null соответствующая кнопка недоступна.
+  final VoidCallback? onDecrease;
+
+  /// Запрашивает увеличение. При null соответствующая кнопка недоступна.
+  final VoidCallback? onIncrease;
+
+  /// Получает новый текст поля в режиме ввода. Разбор значения выполняет вызывающая сторона.
+  final ValueChanged<String>? onChanged;
+
+  /// Получает текущий текст при подтверждении ввода с клавиатуры. Может отсутствовать.
+  final ValueChanged<String>? onSubmitted;
   @override
   Widget build(BuildContext context) {
     if (!showLabel) {

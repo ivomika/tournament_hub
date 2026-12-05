@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_glyph.dart';
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_icon_theme.dart';
 
+/// Выводит иконку из набора приложения в размере и цветовой роли темы.
 class AppIcon extends StatelessWidget {
+  /// Создаёт элемент с переданными настройками отображения.
   const AppIcon(
     this.glyph, {
     this.size = AppIconSize.standard,
@@ -11,10 +13,20 @@ class AppIcon extends StatelessWidget {
     this.semanticLabel,
     super.key,
   });
+
+  /// Идентификатор рисунка из набора иконок приложения.
   final AppGlyph glyph;
+
+  /// Размер области отрисовки иконки, определённый её ролью.
   final AppIconSize size;
+
+  /// Семантическая цветовая роль иконки внутри текущей темы.
   final AppIconTone tone;
+
+  /// Цвет текущего образца или рисуемого элемента.
   final Color? color;
+
+  /// Текстовая метка для технологий доступности, когда у иконки есть собственный смысл.
   final String? semanticLabel;
   @override
   Widget build(BuildContext context) {

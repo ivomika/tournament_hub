@@ -68,6 +68,7 @@ import 'package:tournament_app/presentation/widgetbook/screens/bootstrap/prepari
 import 'package:tournament_app/presentation/widgetbook/screens/utility/loading/loading_use_case.dart';
 import 'package:tournament_app/presentation/widgetbook/screens/utility/error/error_use_case.dart';
 
+/// Регистрации экранов и состояний, которые можно открыть отдельно в Widgetbook.
 final screenCatalog = <WidgetbookNode>[
   WidgetbookComponent(
     name: 'Results',

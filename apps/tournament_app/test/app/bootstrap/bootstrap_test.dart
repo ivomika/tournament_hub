@@ -1,42 +1,36 @@
 import 'dart:async';
 
-import 'package:tournament_app/domain/identifiers/unique_identifier.dart';
-import 'package:tournament_app/domain/profile/local_profile.dart';
-import 'package:tournament_app/domain/profile/profile_id.dart';
-import 'package:tournament_app/domain/profile/profile_name.dart';
-import 'package:tournament_app/domain/profile/profile_repository.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tournament_app/app/bootstrap/application_bootstrap_plan.dart';
-import 'package:tournament_app/app/bootstrap/bootstrap_application.dart';
-import 'package:tournament_app/app/bootstrap/bootstrap_failure.dart';
-import 'package:tournament_app/app/bootstrap/bootstrap_gate.dart';
-import 'package:tournament_app/app/bootstrap/bootstrap_plan.dart';
-import 'package:tournament_app/app/bootstrap/bootstrap_presentation_mapper.dart';
-import 'package:tournament_app/app/bootstrap/bootstrap_resource.dart';
-import 'package:tournament_app/app/bootstrap/bootstrap_runner.dart';
-import 'package:tournament_app/app/bootstrap/bootstrap_session.dart';
-import 'package:tournament_app/app/bootstrap/bootstrap_state.dart';
-import 'package:tournament_app/app/bootstrap/bootstrap_step.dart';
+import 'package:tournament_app/app/bootstrap/entrypoints/bootstrap_application.dart';
+import 'package:tournament_app/app/bootstrap/execution/bootstrap_failure_reason.dart';
+import 'package:tournament_app/app/bootstrap/execution/bootstrap_gate.dart';
+import 'package:tournament_app/app/bootstrap/execution/bootstrap_phase_exception.dart';
+import 'package:tournament_app/app/bootstrap/execution/bootstrap_plan.dart';
+import 'package:tournament_app/app/bootstrap/execution/bootstrap_plan_exception.dart';
+import 'package:tournament_app/app/bootstrap/execution/bootstrap_resource.dart';
+import 'package:tournament_app/app/bootstrap/execution/bootstrap_runner.dart';
+import 'package:tournament_app/app/bootstrap/execution/bootstrap_session.dart';
+import 'package:tournament_app/app/bootstrap/execution/bootstrap_state.dart';
+import 'package:tournament_app/app/bootstrap/execution/bootstrap_step.dart';
+import 'package:tournament_app/app/bootstrap/execution/bootstrap_step_exception.dart';
 import 'package:tournament_app/app/bootstrap/steps/initialize_logging_step.dart';
 import 'package:tournament_app/app/bootstrap/steps/initialize_navigation_step.dart';
-import 'package:tournament_app/app/navigation/app_navigation_session.dart';
-import 'package:tournament_app/app/routing/app_routes.dart';
-import 'package:tournament_app/app/tournament_app.dart';
-import 'package:tournament_app/domain/logging/bootstrap_log_event.dart';
-import 'package:tournament_app/domain/logging/log_record.dart';
-import 'package:tournament_app/infrastructure/logging/log_sink.dart';
-import 'package:tournament_app/infrastructure/logging/sink_logger.dart';
+import 'package:tournament_app/app/composition/bindings/bootstrap_presentation_mapper.dart';
+import 'package:tournament_app/app/composition/dependencies/application_bootstrap_plan.dart';
+import 'package:tournament_app/app/composition/lifecycle/tournament_app.dart';
+import 'package:tournament_app/app/navigation/coordination/app_navigation_session.dart';
+import 'package:tournament_app/app/navigation/routes/app_routes.dart';
+import 'package:tournament_app/domain/domain.dart';
+import 'package:tournament_app/infrastructure/base/logging/adapters/sink_logger_adapter.dart';
+import 'package:tournament_app/infrastructure/base/logging/contract/log_sink.dart';
 import 'package:tournament_app/presentation/design_system/components/button/app_button.dart';
 import 'package:tournament_app/presentation/design_system/foundation/theme/app_theme.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
-import 'package:tournament_app/presentation/operations/operation_request.dart';
-import 'package:tournament_app/presentation/operations/operation_scope.dart';
 import 'package:tournament_app/presentation/navigation/navigation_feedback.dart';
 import 'package:tournament_app/presentation/navigation/navigation_intent.dart';
 import 'package:tournament_app/presentation/screens/bootstrap/bootstrap_screen.dart';
-import 'package:tournament_app/presentation/screens/bootstrap/bootstrap_screen_state.dart';
+import 'package:tournament_app/presentation/state/bootstrap/bootstrap_state.dart';
 
 void main() {
   _RunnerTests.run();
@@ -446,7 +440,7 @@ abstract final class _RunnerTests {
   static Future<void> _applicationPlan() async {
     final runner = BootstrapRunner<AppNavigationSession>(
       plan: ApplicationBootstrapPlan.create(
-        profileRepository: const _ExistingProfileRepository(),
+        profileRepository: const _ExistingProfileAdapter(),
       ),
     );
     expect(
@@ -677,7 +671,7 @@ abstract final class _GateTests {
   static Future<void> _applicationHost(WidgetTester tester) async {
     final runner = BootstrapRunner<AppNavigationSession>(
       plan: ApplicationBootstrapPlan.create(
-        profileRepository: const _ExistingProfileRepository(),
+        profileRepository: const _ExistingProfileAdapter(),
       ),
     );
     await runner.runBeforeApp();
@@ -767,7 +761,9 @@ final class _Fixture {
         .then(session);
     runner = BootstrapRunner<_SessionData>(
       plan: plan,
-      logger: sink == null ? null : SinkLogger<BootstrapLogEvent>(sink: sink),
+      logger: sink == null
+          ? null
+          : SinkLoggerAdapter<BootstrapLogEvent>(sink: sink),
     );
   }
 
@@ -1005,8 +1001,8 @@ final class _CleanupProbe {
   void finished(void result) => calls++;
 }
 
-final class _ExistingProfileRepository implements ProfileRepository {
-  const _ExistingProfileRepository();
+final class _ExistingProfileAdapter implements ProfileRepositoryPort {
+  const _ExistingProfileAdapter();
 
   @override
   OperationRequest<LocalProfile?> read() => OperationRequest(

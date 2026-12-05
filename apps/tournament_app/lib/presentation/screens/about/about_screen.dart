@@ -1,23 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
-import 'package:tournament_app/presentation/screens/about/about_screen_state.dart';
+import 'package:tournament_app/presentation/state/about/about_state.dart';
 import 'package:tournament_app/presentation/screens/about/about_screen_theme.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_canvas.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_layout.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_canvas.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_layout.dart';
 import 'package:tournament_app/presentation/design_system/widgets/section_header/app_section_header.dart';
 import 'package:tournament_app/presentation/design_system/widgets/disclosure/app_disclosure.dart';
 import 'package:tournament_app/presentation/design_system/components/avatar/app_avatar.dart';
 import 'package:tournament_app/presentation/design_system/components/surface/app_surface.dart';
 
+/// Строит представление раздела сведений о приложении из готовых данных и переданных действий.
 class AboutScreen extends StatelessWidget {
+  /// Связывает данные раздела сведений о приложении с действиями, переданными владельцем экрана.
   const AboutScreen({
     required this.state,
     required this.onBack,
     required this.onToggleRules,
     super.key,
   });
+
+  /// Версия приложения и данные для раздела о правилах.
   final AboutScreenState state;
-  final VoidCallback? onBack, onToggleRules;
+
+  /// Запрашивает возврат; переход выполняет вызывающая сторона.
+  final VoidCallback? onBack;
+
+  /// Запрашивает раскрытие или сворачивание правил.
+  final VoidCallback? onToggleRules;
   @override
   Widget build(BuildContext context) {
     final appearance = AboutScreenTheme.of(context),

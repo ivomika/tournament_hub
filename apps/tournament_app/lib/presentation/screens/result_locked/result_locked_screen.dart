@@ -2,14 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
 import 'package:tournament_app/presentation/design_system/components/button/app_button.dart';
 import 'package:tournament_app/presentation/design_system/components/button/app_button_theme.dart';
-import 'package:tournament_app/presentation/screens/result_locked/result_locked_screen_state.dart';
+import 'package:tournament_app/presentation/state/result_locked/result_locked_state.dart';
 import 'package:tournament_app/presentation/screens/result_locked/result_locked_screen_theme.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_canvas.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_canvas.dart';
 import 'package:tournament_app/presentation/design_system/widgets/section_header/app_section_header.dart';
 import 'package:tournament_app/presentation/design_system/components/surface/app_surface.dart';
 import 'package:tournament_app/presentation/design_system/components/surface/app_surface_theme.dart';
 
+/// Строит представление экрана заблокированного результата из готовых данных и переданных действий.
 class ResultLockedScreen extends StatelessWidget {
+  /// Связывает данные экрана заблокированного результата с действиями, переданными владельцем экрана.
   const ResultLockedScreen({
     required this.state,
     required this.onBack,
@@ -17,8 +19,18 @@ class ResultLockedScreen extends StatelessWidget {
     required this.onCorrect,
     super.key,
   });
+
+  /// Сведения о результате и причина, которую экран показывает при блокировке.
   final ResultLockedScreenState state;
-  final VoidCallback? onBack, onShare, onCorrect;
+
+  /// Запрашивает возврат; переход выполняет вызывающая сторона.
+  final VoidCallback? onBack;
+
+  /// Запрашивает предоставление доступа к просматриваемым данным.
+  final VoidCallback? onShare;
+
+  /// Запрашивает исправление сохранённого результата.
+  final VoidCallback? onCorrect;
   @override
   Widget build(BuildContext context) {
     final appearance = ResultLockedScreenTheme.of(context),

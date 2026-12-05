@@ -3,12 +3,15 @@ import 'package:widgetbook/widgetbook.dart';
 import 'package:tournament_app/presentation/design_system/components/avatar/app_avatar_size.dart';
 import 'package:tournament_app/presentation/widgetbook/components/avatar/avatar_preview.dart';
 
+/// Сценарий Widgetbook, создающий фиксированное состояние для каталога.
 final avatar48UseCase = WidgetbookUseCase(
   name: '48 px',
   builder: Avatar48UseCase.build,
 );
 
+/// Регистрирует в Widgetbook отдельное демонстрационное состояние аватара участника.
 abstract final class Avatar48UseCase {
+  /// Создаёт экземпляр аватара участника для предпросмотра.
   static Widget build(BuildContext context) =>
       const AvatarPreview(size: AppAvatarSize.medium);
 }

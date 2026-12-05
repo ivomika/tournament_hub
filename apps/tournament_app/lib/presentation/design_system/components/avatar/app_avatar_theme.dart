@@ -4,7 +4,9 @@ import 'package:tournament_app/presentation/design_system/foundation/responsive/
 import 'package:tournament_app/presentation/design_system/foundation/responsive/app_responsive.dart';
 import 'package:tournament_app/presentation/design_system/foundation/theme/theme_extensions.dart';
 
+/// Оформление аватара с согласованными размерами, цветами и типографикой.
 class AppAvatarTheme {
+  /// Создаёт набор параметров для одного аватара, например для локальной темы или предпросмотра.
   const AppAvatarTheme({
     required this.extent,
     required this.contentAlignment,
@@ -13,6 +15,8 @@ class AppAvatarTheme {
     required this.foreground,
     required this.typography,
   });
+
+  /// Подбирает метрики и цвета по размеру, форме и теме приложения.
   factory AppAvatarTheme.of(
     BuildContext context,
     AppAvatarSize size,
@@ -76,6 +80,8 @@ class AppAvatarTheme {
       ),
     );
   }
+
+  /// Создаёт копию, заменяя только переданные параметры оформления.
   AppAvatarTheme copyWith({
     double? extent,
     Alignment? contentAlignment,
@@ -91,10 +97,22 @@ class AppAvatarTheme {
     foreground: foreground ?? this.foreground,
     typography: typography ?? this.typography,
   );
+
+  /// Размещает инициалы относительно квадратной области аватара.
   final Alignment contentAlignment;
+
+  /// Длина стороны квадратной области в логических пикселях.
   final double extent;
+
+  /// Скругление углов квадратной плитки. Для круглой формы используется круг.
   final BorderRadius tileRadius;
+
+  /// Цвет подложки элемента.
   final Color background;
+
+  /// Цвет текста и других элементов переднего плана с учётом контраста подложки.
   final Color foreground;
+
+  /// Стиль инициалов с размером, высотой строки и межбуквенным интервалом.
   final TextStyle typography;
 }

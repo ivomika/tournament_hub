@@ -2,7 +2,9 @@ import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/material.dart';
 
+/// Шкала расстояний для компоновки компонентов и экранов.
 class AppSpacing extends ThemeExtension<AppSpacing> {
+  /// Создаёт набор с явно переданными параметрами для установки в теме.
   const AppSpacing({
     required this.space0,
     required this.space4,
@@ -15,15 +17,35 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
     required this.space48,
     required this.space64,
   });
+
+  /// Шаг шкалы отступов в 0 логических пикселей.
   final double space0;
+
+  /// Шаг шкалы отступов в 4 логических пикселей.
   final double space4;
+
+  /// Шаг шкалы отступов в 8 логических пикселей.
   final double space8;
+
+  /// Шаг шкалы отступов в 12 логических пикселей.
   final double space12;
+
+  /// Шаг шкалы отступов в 16 логических пикселей.
   final double space16;
+
+  /// Шаг шкалы отступов в 20 логических пикселей.
   final double space20;
+
+  /// Шаг шкалы отступов в 24 логических пикселей.
   final double space24;
+
+  /// Шаг шкалы отступов в 32 логических пикселей.
   final double space32;
+
+  /// Шаг шкалы отступов в 48 логических пикселей.
   final double space48;
+
+  /// Шаг шкалы отступов в 64 логических пикселей.
   final double space64;
   @override
   AppSpacing copyWith({

@@ -7,7 +7,9 @@ import 'package:tournament_app/presentation/design_system/foundation/icons/app_i
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_glyph.dart';
 import 'package:tournament_app/presentation/design_system/foundation/layout/foundation_layout.dart';
 
+/// Вызывает переданное действие и отображает текущее состояние кнопки по теме.
 class AppButton extends StatefulWidget {
+  /// Создаёт кнопку с заданной ролью, подписью и необязательным действием.
   const AppButton({
     required this.label,
     required this.onPressed,
@@ -20,12 +22,32 @@ class AppButton extends StatefulWidget {
     this.autofocus = false,
     super.key,
   });
+
+  /// Локализованная подпись, используемая также для доступности кнопок с иконкой.
   final String label;
+
+  /// Обработчик активации. При null кнопка недоступна.
   final VoidCallback? onPressed;
+
+  /// Вариант кнопки, который определяет размеры, палитру и форму.
   final AppButtonKind kind;
+
+  /// Необязательная иконка. Круглый вариант показывает только иконку, а подпись использует для доступности.
   final AppGlyph? glyph;
-  final bool fill, autofocus, glyphLeading;
+
+  /// Заполняет доступную ширину, если тема варианта не требует фиксированного размера.
+  final bool fill;
+
+  /// Запрашивает клавиатурный фокус при первом показе, когда он доступен.
+  final bool autofocus;
+
+  /// Ставит иконку перед текстом по направлению чтения в вариантах с видимой подписью.
+  final bool glyphLeading;
+
+  /// Внешний контроллер визуальных состояний. Если не передан, виджет управляет состояниями сам.
   final WidgetStatesController? statesController;
+
+  /// Внешний узел фокуса. При null фокусом управляет Flutter.
   final FocusNode? focusNode;
   @override
   State<AppButton> createState() => _AppButtonState();

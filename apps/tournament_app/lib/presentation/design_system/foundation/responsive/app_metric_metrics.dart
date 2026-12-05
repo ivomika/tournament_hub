@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+/// Геометрия и типографика блока с числовым показателем.
 class AppMetricMetrics extends ThemeExtension<AppMetricMetrics> {
+  /// Создаёт набор с явно переданными параметрами для установки в теме.
   const AppMetricMetrics({
     required this.desktopAchievementSize,
     required this.achievementLine,
@@ -10,12 +12,26 @@ class AppMetricMetrics extends ThemeExtension<AppMetricMetrics> {
     required this.iconOpacity,
     required this.centerText,
   });
+
+  /// Размер блока достижений в широкой раскладке для компоновки и отображения.
   final double desktopAchievementSize;
+
+  /// Множитель высоты строки для блока достижений.
   final double achievementLine;
+
+  /// Высота показателя достижения в логических пикселях.
   final double achievementMinHeight;
+
+  /// Высота простого показателя без акцента в логических пикселях.
   final double plainMinHeight;
+
+  /// Расчётное число символов, используемое при измерении подписи.
   final double labelCharacters;
+
+  /// Доля непрозрачности для иконки.
   final double iconOpacity;
+
+  /// Центрирует строку внутри доступной ширины.
   final TextAlign centerText;
   @override
   AppMetricMetrics copyWith({

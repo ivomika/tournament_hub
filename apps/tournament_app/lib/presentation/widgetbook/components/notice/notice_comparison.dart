@@ -4,6 +4,7 @@ import 'package:tournament_app/presentation/widgetbook/components/notice/notice_
 import 'package:tournament_app/presentation/widgetbook/comparison/comparison_spec.dart';
 import 'package:tournament_app/presentation/widgetbook/visual_viewport.dart';
 
+/// Задаёт измеряемые состояния информационного сообщения для сравнения с прототипом.
 abstract final class NoticeComparison {
   static String _resolveText(AppNoticeKind kind, bool long) {
     if (kind != AppNoticeKind.information) {
@@ -15,6 +16,7 @@ abstract final class NoticeComparison {
     return 'Bracket Reset включён всегда.';
   }
 
+  /// Сценарии и контрольные параметры сравнения этого элемента с прототипом.
   static final spec = ComparisonSpec(
     component: 'notice',
     title: 'AppNotice',

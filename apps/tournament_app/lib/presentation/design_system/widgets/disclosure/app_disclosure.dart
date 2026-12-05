@@ -5,7 +5,9 @@ import 'package:tournament_app/presentation/design_system/widgets/disclosure/app
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_icon.dart';
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_glyph.dart';
 
+/// Показывает секцию, которая раскрывается по запросу пользователя.
 class AppDisclosure extends StatefulWidget {
+  /// Принимает внешнее состояние видимости и сообщает владельцу о запросе переключения.
   const AppDisclosure({
     required this.title,
     required this.expanded,
@@ -14,11 +16,22 @@ class AppDisclosure extends StatefulWidget {
     this.focusNode,
     super.key,
   });
+
+  /// Подпись элемента, раскрывающего секцию.
   final String title;
+
+  /// Определяет видимость содержимого. Состояние меняет внешний владелец.
   final bool expanded;
+
+  /// Запрашивает изменение состояния раскрытия. При null переключение недоступно.
   final VoidCallback? onToggle;
+
+  /// Содержимое, доступное в раскрытом состоянии.
   final Widget child;
+
+  /// Узел фокуса активного элемента. При null используется внутренний узел Flutter.
   final FocusNode? focusNode;
+
   @override
   State<AppDisclosure> createState() => _DisclosureState();
 }
@@ -26,6 +39,7 @@ class AppDisclosure extends StatefulWidget {
 class _DisclosureState extends State<AppDisclosure> {
   final _ownedFocus = FocusNode();
   FocusNode get _focus => widget.focusNode ?? _ownedFocus;
+
   @override
   void initState() {
     super.initState();

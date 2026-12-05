@@ -2,12 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:tournament_app/presentation/widgetbook/screens/bootstrap/bootstrap_fixture.dart';
 
+/// Публикует в Widgetbook демонстрационный образец на шаге подготовки навигации.
 final bootstrapPreparingNavigationUseCase = WidgetbookUseCase(
   name: 'preparing-navigation',
   builder: BootstrapPreparingNavigationUseCase.build,
 );
 
+/// Регистрирует в Widgetbook отдельное демонстрационное состояние экрана инициализации приложения.
 abstract final class BootstrapPreparingNavigationUseCase {
+  /// Создаёт экземпляр экрана инициализации приложения для предпросмотра.
   static Widget build(BuildContext context) => KeyedSubtree(
     key: const ValueKey<Type>(BootstrapPreparingNavigationUseCase),
     child: BootstrapFixture(

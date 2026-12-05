@@ -4,7 +4,9 @@ import 'package:tournament_app/presentation/widgetbook/components/surface/surfac
 import 'package:tournament_app/presentation/widgetbook/components/button/button_comparison.dart';
 import 'package:tournament_app/presentation/widgetbook/widgets/roster_row/roster_comparison.dart';
 
+/// Задаёт измеряемые состояния адаптивных раскладок для сравнения с прототипом.
 abstract final class ResponsiveComparison {
+  /// Сценарии и контрольные параметры сравнения этого элемента с прототипом.
   static final spec = ComparisonSpec(
     component: 'responsive',
     title: 'Foundation Responsive',

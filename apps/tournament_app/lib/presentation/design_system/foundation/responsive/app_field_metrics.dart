@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+/// Геометрия поля ввода, текста и вспомогательных элементов.
 class AppFieldMetrics extends ThemeExtension<AppFieldMetrics> {
+  /// Создаёт набор с явно переданными параметрами для установки в теме.
   const AppFieldMetrics({
     required this.mobileMessageHeight,
     required this.desktopMessageHeight,
@@ -9,9 +11,17 @@ class AppFieldMetrics extends ThemeExtension<AppFieldMetrics> {
     required this.stretch,
     required this.start,
   });
+
+  /// Высота сообщения в мобильной раскладке в логических пикселях.
   final double mobileMessageHeight, desktopMessageHeight;
+
+  /// Множитель высоты строки для однострочного поля.
   final int singleLine;
+
+  /// Привязка к середине левого края области.
   final Alignment centerLeft;
+
+  /// Растягивает дочерние элементы на доступную ширину поперечной оси.
   final CrossAxisAlignment stretch, start;
   @override
   AppFieldMetrics copyWith({

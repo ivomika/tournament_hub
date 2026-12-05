@@ -7,7 +7,9 @@ import 'package:tournament_app/presentation/design_system/foundation/responsive/
 import 'package:tournament_app/presentation/design_system/foundation/borders/app_border_metrics.dart';
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_icon_theme.dart';
 
+/// Оформление навигационной строки, зависящее от размера окна и состояния взаимодействия.
 class AppNavigationItemTheme {
+  /// Вычисляет оформление по общей теме, ширине окна и текущим состояниям пункта.
   AppNavigationItemTheme.of(BuildContext context, Set<WidgetState> states) {
     final runtimeTheme = Theme.of(context),
         runtimeSpacing = runtimeTheme.extension<AppSpacing>()!,
@@ -88,11 +90,57 @@ class AppNavigationItemTheme {
     return EdgeInsets.all(spacing.space24);
   }
 
+  /// Истина при ширине окна выше порога для настольной раскладки.
   late final bool desktop;
-  late final Color background, foreground, iconColor, chevronColor, focusColor;
+
+  /// Цвет подложки элемента.
+  late final Color background;
+
+  /// Цвет текста и других элементов переднего плана с учётом контраста подложки.
+  late final Color foreground;
+
+  /// Цвет ведущей иконки пункта.
+  late final Color iconColor;
+
+  /// Цвет стрелки, обозначающей возможность перехода.
+  late final Color chevronColor;
+
+  /// Цвет индикатора клавиатурного фокуса.
+  late final Color focusColor;
+
+  /// Стиль подписи, согласованный с типографикой и цветом компонента.
   late final TextStyle labelStyle;
-  late final double zero, minHeight, gap, focusWidth, focusOffset, half;
+
+  /// Нулевое значение токена для размеров или отступов, которые можно убрать.
+  late final double zero;
+
+  /// Нижняя граница высоты элемента в логических пикселях.
+  late final double minHeight;
+
+  /// Расстояние между соседними частями элемента в логических пикселях.
+  late final double gap;
+
+  /// Толщина индикатора клавиатурного фокуса в логических пикселях.
+  late final double focusWidth;
+
+  /// Расстояние от формы элемента до индикатора клавиатурного фокуса.
+  late final double focusOffset;
+
+  /// Коэффициент одной второй для вычисления половины размера или толщины.
+  late final double half;
+
+  /// Внутренние отступы между краем элемента и его содержимым.
   late final EdgeInsets padding;
-  late final BorderRadius radius, focusRadius;
-  late final AppIconSize iconSize, chevronSize;
+
+  /// Скругления внешних углов элемента.
+  late final BorderRadius radius;
+
+  /// Геометрия скругления контура клавиатурного фокуса.
+  late final BorderRadius focusRadius;
+
+  /// Токен размера ведущей иконки.
+  late final AppIconSize iconSize;
+
+  /// Токен размера стрелки перехода.
+  late final AppIconSize chevronSize;
 }

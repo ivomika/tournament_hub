@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tournament_app/presentation/widgetbook/screens/utility/loading/loading_use_case.dart';
 import 'package:tournament_app/presentation/widgetbook/screens/utility/error/error_use_case.dart';
 import 'package:tournament_app/presentation/screens/utility/utility_screen.dart';
-import 'package:tournament_app/presentation/screens/utility/utility_screen_state.dart';
+import 'package:tournament_app/presentation/state/utility/utility_state.dart';
 import 'package:tournament_app/presentation/design_system/components/button/app_button.dart';
 import 'package:tournament_app/presentation/design_system/foundation/theme/app_theme.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';

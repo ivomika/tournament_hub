@@ -8,11 +8,27 @@ import 'package:tournament_app/presentation/design_system/foundation/responsive/
 import 'package:tournament_app/presentation/design_system/foundation/spacing/app_spacing.dart';
 import 'package:tournament_app/presentation/design_system/foundation/typography/app_type_roles.dart';
 
-enum AppIdentityKind { character, participant }
+/// Определяет, какой объект представляет основная подпись рядом с аватаром.
+enum AppIdentityKind {
+  /// Основная подпись описывает персонажа.
+  character,
 
-enum AppIdentityLayout { inline, stacked }
+  /// Основная подпись описывает участника.
+  participant,
+}
 
+/// Задаёт размещение аватара относительно основной и дополнительной подписей.
+enum AppIdentityLayout {
+  /// Располагает аватар и подписи в строку.
+  inline,
+
+  /// Располагает аватар над подписями.
+  stacked,
+}
+
+/// Параметры оформления подписи участника или персонажа рядом с аватаром.
 class AppIdentityTheme {
+  /// Создаёт явный набор параметров оформления для подписи участника или персонажа рядом с аватаром.
   const AppIdentityTheme({
     required this.avatar,
     required this.size,
@@ -28,6 +44,8 @@ class AppIdentityTheme {
     this.fillText = false,
     this.exactLineBoxes = false,
   });
+
+  /// Выбирает аватар и стили подписей по типу идентификатора и размещению.
   factory AppIdentityTheme.of(
     BuildContext context,
     AppIdentityKind kind,
@@ -199,6 +217,7 @@ class AppIdentityTheme {
     );
   }
 
+  /// Возвращает копию темы подписи с заданными заменами. Остальные параметры сохраняются.
   AppIdentityTheme copyWith({
     AppAvatarTheme? avatar,
     AppAvatarSize? size,
@@ -228,13 +247,43 @@ class AppIdentityTheme {
     fillText: fillText ?? this.fillText,
     exactLineBoxes: exactLineBoxes ?? this.exactLineBoxes,
   );
+
+  /// Тема фона, границ и типографики аватара.
   final AppAvatarTheme avatar;
+
+  /// Размер аватара на поддерживаемой шкале дизайн-системы.
   final AppAvatarSize size;
+
+  /// Вариант формы рамки аватара.
   final AppAvatarShape shape;
-  final TextStyle primary, secondary;
-  final double gap, textGap;
-  final CrossAxisAlignment leading, stretch, center;
+
+  /// Стиль основной подписи идентификатора.
+  final TextStyle primary;
+
+  /// Стиль дополнительной подписи идентификатора.
+  final TextStyle secondary;
+
+  /// Основной интервал между соседними элементами композиции.
+  final double gap;
+
+  /// Интервал между основной и дополнительной подписями.
+  final double textGap;
+
+  /// Выравнивание текстового блока к началу поперечной оси.
+  final CrossAxisAlignment leading;
+
+  /// Выравнивание с заполнением доступной ширины или высоты поперечной оси.
+  final CrossAxisAlignment stretch;
+
+  /// Выравнивание элементов к середине поперечной оси.
+  final CrossAxisAlignment center;
+
+  /// Выравнивание многострочных подписей в отведённой области.
   final TextAlign textAlign;
+
+  /// Позволяет блоку подписей занять оставшуюся ширину строки.
   final bool fillText;
+
+  /// Ограничивает контейнеры подписей высотой соответствующей строки.
   final bool exactLineBoxes;
 }

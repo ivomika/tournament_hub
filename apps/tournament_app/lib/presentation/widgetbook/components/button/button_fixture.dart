@@ -4,7 +4,9 @@ import 'package:tournament_app/presentation/design_system/components/button/app_
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_glyph.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
 
+/// Показывает воспроизводимое состояние кнопки действия при заданных входных данных.
 class ButtonFixture extends StatefulWidget {
+  /// Создаёт воспроизводимый образец кнопки действия для визуального сценария.
   const ButtonFixture({
     this.kind = AppButtonKind.primary,
     this.state,
@@ -12,9 +14,18 @@ class ButtonFixture extends StatefulWidget {
     this.fill = true,
     super.key,
   });
+
+  /// Вариант представления, от которого зависят оформление и доступные действия.
   final AppButtonKind kind;
+
+  /// Задаёт визуальное состояние кнопки, например фокус. При null действует обычное состояние.
   final WidgetState? state;
-  final bool long, fill;
+
+  /// Подставляет длинную локализованную подпись для проверки её размещения.
+  final bool long;
+
+  /// Разрешает кнопке занимать доступную ширину.
+  final bool fill;
   @override
   State<ButtonFixture> createState() => _ButtonFixtureState();
 }

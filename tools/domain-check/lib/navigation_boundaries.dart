@@ -106,19 +106,19 @@ class _NavigationVisitor extends RecursiveAstVisitor<void> {
           'pushReplacement',
         }.contains(call) &&
         const {
-          'lib/app/navigation/go_router_effect_executor.dart',
-          'lib/app/routing/app_routes.g.dart',
+          'lib/app/navigation/effects/go_router_effect_executor.dart',
+          'lib/app/navigation/routes/app_routes.g.dart',
         }.contains(path))
       return true;
     final member = _member(node);
     if (member == null) return false;
-    if (path == 'lib/app/navigation/go_router_push_interaction_adapter.dart' &&
+    if (path == 'lib/app/navigation/effects/go_router_push_interaction_adapter.dart' &&
         member.owner == 'GoRouterPushInteractionAdapter') {
       if (member.method == '_open' && call == 'push') return true;
       return member.method == '_close' &&
           const {'pop', 'restore'}.contains(call);
     }
-    if (path == 'lib/app/navigation/flutter_modal_interaction_adapter.dart' &&
+    if (path == 'lib/app/navigation/effects/flutter_modal_interaction_adapter.dart' &&
         member.owner == 'FlutterModalInteractionAdapter') {
       return switch (member.method) {
         '_openRoute' => call == 'push',

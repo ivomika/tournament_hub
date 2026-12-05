@@ -3,8 +3,12 @@ import 'package:tournament_app/presentation/design_system/widgets/data_table/app
 import 'package:tournament_app/presentation/design_system/foundation/colors/app_status_colors.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
 
+/// Показывает воспроизводимое состояние таблицы данных при заданных входных данных.
 class TableFixture extends StatelessWidget {
+  /// Показывает турнирную таблицу с короткими или длинными именами участников.
   const TableFixture({this.long = false, super.key});
+
+  /// Удлиняет подписи участников, чтобы проверить сжатие столбца имени.
   final bool long;
   @override
   Widget build(BuildContext context) {

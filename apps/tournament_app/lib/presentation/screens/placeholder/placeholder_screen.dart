@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
 
-/// Existing application placeholder; inherits the current Material theme.
+/// Показывает ожидающее или ошибочное состояние в оформлении текущей темы.
 class PlaceholderScreen extends StatelessWidget {
+  /// Связывает данные пустой заготовки экрана с действиями, переданными владельцем экрана.
   const PlaceholderScreen({super.key});
 
   @override

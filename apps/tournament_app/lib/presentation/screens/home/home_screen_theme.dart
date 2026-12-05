@@ -1,9 +1,11 @@
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_icon_theme.dart';
 import 'package:flutter/material.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_layout_theme.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_layout_theme.dart';
 import 'package:tournament_app/presentation/design_system/foundation/spacing/app_spacing.dart';
 
+/// Токены главного экрана, разрешаемые один раз для заданного контекста.
 class HomeScreenTheme extends AppScreenLayoutTheme {
+  /// Фиксирует набор токенов главного экрана для заданной конфигурации.
   HomeScreenTheme.of(BuildContext context) : super.of(context) {
     final runtimeSpacing = Theme.of(context).extension<AppSpacing>()!;
     emptyPadding = EdgeInsets.all(
@@ -27,10 +29,31 @@ class HomeScreenTheme extends AppScreenLayoutTheme {
       Theme.of(context).extension<AppSpacing>()!.space48,
     );
   }
-  late final EdgeInsets heroPadding, emptyPadding, emptyActionPadding;
+
+  /// Внутренний отступ верхней области главного экрана.
+  late final EdgeInsets heroPadding;
+
+  /// Внутренний отступ композиции при отсутствии турнира.
+  late final EdgeInsets emptyPadding;
+
+  /// Внутренний отступ области создания первого турнира.
+  late final EdgeInsets emptyActionPadding;
+
+  /// Толщина декоративного разделителя главного экрана.
   late final double ornamentLine;
+
+  /// Цветовой токен темы для соответствующей части компонента.
   late final Color ornamentColor;
+
+  /// Размер иконки кубка в композиции главного экрана.
   late final AppIconSize trophySize;
+
+  /// Расстояние между верхней областью и карточкой турнира.
   late final double homeGap;
-  late final TextStyle meta, stageStyle;
+
+  /// Стиль дополнительных сведений о текущем турнире.
+  late final TextStyle meta;
+
+  /// Стиль подписи текущего этапа турнира.
+  late final TextStyle stageStyle;
 }

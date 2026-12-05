@@ -4,16 +4,25 @@ import 'package:tournament_app/presentation/design_system/widgets/data_table/app
 import 'package:tournament_app/presentation/design_system/widgets/identity/app_identity.dart';
 export 'package:tournament_app/presentation/design_system/widgets/data_table/app_table_models.dart';
 
+/// Отображает табличные данные с выравниванием по назначению колонок.
 class AppDataTable extends StatelessWidget {
+  /// Принимает определения колонок и строки, в которых ячейки перечислены в том же порядке.
   const AppDataTable({
     required this.caption,
     required this.columns,
     required this.rows,
     super.key,
   });
+
+  /// Подпись, которая объясняет содержание таблицы.
   final String caption;
+
+  /// Упорядоченные определения столбцов и их выравнивания.
   final List<AppTableColumn> columns;
+
+  /// Строки данных, чьи ячейки предоставляются в порядке столбцов.
   final List<AppTableRow> rows;
+
   @override
   Widget build(BuildContext context) => LayoutBuilder(builder: _layout);
   Widget _layout(BuildContext context, BoxConstraints constraints) {
@@ -114,6 +123,7 @@ class _DataCell extends StatelessWidget {
   final AppTableCell cell;
   final AppTableColumn column;
   final AppDataTableTheme theme;
+
   @override
   Widget build(BuildContext context) => switch (cell) {
     AppTableTextCell(:final text) => Semantics(

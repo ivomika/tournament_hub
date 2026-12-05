@@ -5,7 +5,9 @@ import 'package:tournament_app/presentation/widgetbook/components/select/select_
 import 'package:tournament_app/presentation/widgetbook/comparison/comparison_spec.dart';
 import 'package:tournament_app/presentation/widgetbook/visual_viewport.dart';
 
+/// Задаёт измеряемые состояния выбора из списка для сравнения с прототипом.
 abstract final class SelectComparison {
+  /// Сценарии и контрольные параметры сравнения этого элемента с прототипом.
   static final spec = ComparisonSpec(
     component: 'select',
     title: 'AppSelect',

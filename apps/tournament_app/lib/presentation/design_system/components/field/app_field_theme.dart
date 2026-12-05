@@ -8,9 +8,18 @@ import 'package:tournament_app/presentation/design_system/foundation/responsive/
 import 'package:tournament_app/presentation/design_system/foundation/responsive/app_field_metrics.dart';
 import 'package:tournament_app/presentation/design_system/foundation/typography/app_text_styles.dart';
 
-enum AppFieldKind { singleLine, multiline }
+/// Формат поля, от которого зависят высота, выравнивание и число строк.
+enum AppFieldKind {
+  /// Поле с одной строкой ввода.
+  singleLine,
 
+  /// Поле с несколькими строками и выравниванием текста у верхнего края.
+  multiline,
+}
+
+/// Оформление ввода, подписи и подсказки, разрешённое из общей темы.
 class AppFieldTheme {
+  /// Вычисляет оформление для формата поля, его доступности и наличия ошибки.
   AppFieldTheme.of(
     BuildContext context,
     AppFieldKind kind,
@@ -70,18 +79,67 @@ class AppFieldTheme {
     supportingCrossAxis = fieldMetrics.start;
     singleLine = fieldMetrics.singleLine;
   }
-  late final double minHeight,
-      borderWidth,
-      gap,
-      zero,
-      focusWidth,
-      focusOffset,
-      half;
+
+  /// Нижняя граница высоты элемента в логических пикселях.
+  late final double minHeight;
+
+  /// Толщина обычной границы в логических пикселях.
+  late final double borderWidth;
+
+  /// Отступ между подписью, полем и подсказкой, а также между иконкой ошибки и текстом.
+  late final double gap;
+
+  /// Нулевое значение токена для размеров или отступов, которые можно убрать.
+  late final double zero;
+
+  /// Толщина индикатора клавиатурного фокуса в логических пикселях.
+  late final double focusWidth;
+
+  /// Расстояние от формы элемента до индикатора клавиатурного фокуса.
+  late final double focusOffset;
+
+  /// Коэффициент одной второй для вычисления половины размера или толщины.
+  late final double half;
+
+  /// Скругления внешних углов элемента.
   late final BorderRadius radius;
-  late final Color background, border, foreground, focusColor, errorColor;
-  late final TextStyle labelStyle, inputStyle, errorStyle;
+
+  /// Цвет подложки элемента.
+  late final Color background;
+
+  /// Цвет стандартной обводки элемента.
+  late final Color border;
+
+  /// Цвет текста и других элементов переднего плана с учётом контраста подложки.
+  late final Color foreground;
+
+  /// Цвет индикатора клавиатурного фокуса.
+  late final Color focusColor;
+
+  /// Цвет визуального обозначения ошибки.
+  late final Color errorColor;
+
+  /// Стиль подписи, согласованный с типографикой и цветом компонента.
+  late final TextStyle labelStyle;
+
+  /// Типографика и цвет введённого текста.
+  late final TextStyle inputStyle;
+
+  /// Стиль локализованного сообщения об ошибке под полем.
+  late final TextStyle errorStyle;
+
+  /// Внутренние отступы между краем элемента и его содержимым.
   late final EdgeInsets padding;
+
+  /// Размещение области ввода внутри рамки поля.
   late final Alignment align;
-  late final CrossAxisAlignment crossAxis, supportingCrossAxis;
+
+  /// Выравнивание подписи и области ввода в общей колонке.
+  late final CrossAxisAlignment crossAxis;
+
+  /// Поперечное выравнивание иконки и текста в строке подсказки.
+  late final CrossAxisAlignment supportingCrossAxis;
+
+  /// Ограничение содержимого одной строкой.
   late final int singleLine;
 }

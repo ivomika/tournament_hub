@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_layout_theme.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_layout_theme.dart';
 import 'package:tournament_app/presentation/design_system/widgets/identity/app_identity_theme.dart';
 import 'package:tournament_app/presentation/design_system/components/avatar/app_avatar_theme.dart';
 import 'package:tournament_app/presentation/design_system/components/avatar/app_avatar_size.dart';
@@ -9,9 +9,18 @@ import 'package:tournament_app/presentation/design_system/foundation/responsive/
 import 'package:tournament_app/presentation/design_system/foundation/borders/app_border_metrics.dart';
 import 'package:tournament_app/presentation/design_system/foundation/spacing/app_spacing.dart';
 
-enum AppRankValuePlacement { leading, trailing }
+/// Указывает положение турнирного значения относительно подписи участника.
+enum AppRankValuePlacement {
+  /// Показывает значение перед участником и подписью.
+  leading,
 
+  /// Показывает значение после участника и подписи.
+  trailing,
+}
+
+/// Параметры оформления строки турнирного рейтинга с участником и значением результата.
 class AppRankingRowTheme extends AppScreenLayoutTheme {
+  /// Подбирает оформление строки по ширине, выделению и расположению значения.
   AppRankingRowTheme.of(
     BuildContext context,
     bool featured,
@@ -122,9 +131,21 @@ class AppRankingRowTheme extends AppScreenLayoutTheme {
     );
   }
 
+  /// Внутренние отступы между содержимым и краями поверхности.
   late final EdgeInsets padding;
-  late final double minHeight, valueWidth;
+
+  /// Минимальная высота элемента в логических пикселях.
+  late final double minHeight;
+
+  /// Ширина колонки значений для согласованного выравнивания строк.
+  late final double valueWidth;
+
+  /// Оформление фоновой поверхности, рамки и скругления элемента.
   late final BoxDecoration decoration;
+
+  /// Тема подписи и аватара участника.
   late final AppIdentityTheme identity;
+
+  /// Стиль отображаемого значения с учётом выделения строки.
   late final TextStyle valueStyle;
 }

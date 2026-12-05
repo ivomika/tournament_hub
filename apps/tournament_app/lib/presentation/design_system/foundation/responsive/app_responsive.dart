@@ -2,7 +2,9 @@ import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/material.dart';
 
+/// Границы адаптивной раскладки и размеры интерактивных элементов.
 class AppResponsive extends ThemeExtension<AppResponsive> {
+  /// Создаёт набор с явно переданными параметрами для установки в теме.
   const AppResponsive({
     required this.mobileToDesktopWidth,
     required this.compactDesktopWidth,
@@ -17,17 +19,41 @@ class AppResponsive extends ThemeExtension<AppResponsive> {
     required this.avatarPortrait,
     required this.avatarHero,
   });
+
+  /// Ширина перехода из мобильной раскладки в широкую в логических пикселях.
   final double mobileToDesktopWidth;
+
+  /// Ширина широкого режима в плотной раскладке в логических пикселях.
   final double compactDesktopWidth;
+
+  /// Ширина широкой раскладки в логических пикселях.
   final double wideCompositionWidth;
+
+  /// Высота элемента управления в плотной раскладке в логических пикселях.
   final double compactControlHeight;
+
+  /// Высота элемента управления в сенсорной раскладке в логических пикселях.
   final double touchControlHeight;
+
+  /// Размер аватара для плотного контента с минимумом места.
   final double avatarExtraSmall;
+
+  /// Размер аватара для плотных строк списка.
   final double avatarSmall;
+
+  /// Размер аватара для обычной строки участника.
   final double avatarMedium;
+
+  /// Размер аватара для выделенного участника в карточке.
   final double avatarLarge;
+
+  /// Размер аватара для главной области профиля.
   final double avatarProfile;
+
+  /// Размер аватара для отдельного портрета персонажа.
   final double avatarPortrait;
+
+  /// Размер аватара для крупного акцента композиции.
   final double avatarHero;
   @override
   AppResponsive copyWith({

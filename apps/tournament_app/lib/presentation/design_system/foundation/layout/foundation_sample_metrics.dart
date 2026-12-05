@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
-/// Geometry owned by visual foundation showcases, separate from product tokens.
+/// Размеры демонстрационных образцов в каталоге фундаментальных токенов.
 class FoundationSampleMetrics extends ThemeExtension<FoundationSampleMetrics> {
+  /// Создаёт набор с явно переданными параметрами для установки в теме.
   const FoundationSampleMetrics({
     required this.barHeight,
     required this.barRadius,
@@ -9,8 +10,14 @@ class FoundationSampleMetrics extends ThemeExtension<FoundationSampleMetrics> {
     required this.fontSize,
     required this.center,
   });
+
+  /// Высота полосы в логических пикселях.
   final double barHeight, shapeExtent, fontSize;
+
+  /// Радиус скругления для полосы.
   final BorderRadius barRadius;
+
+  /// Размещение по центру доступной области.
   final Alignment center;
   @override
   FoundationSampleMetrics copyWith({

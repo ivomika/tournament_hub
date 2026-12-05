@@ -1,17 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_layout.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_layout.dart';
 import 'package:tournament_app/presentation/design_system/components/button/app_button.dart';
 import 'package:tournament_app/presentation/design_system/components/button/app_button_theme.dart';
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_glyph.dart';
-import 'package:tournament_app/presentation/screens/roster/roster_screen_state.dart';
+import 'package:tournament_app/presentation/state/roster/roster_state.dart';
 import 'package:tournament_app/presentation/screens/roster/roster_screen_theme.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_canvas.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_canvas.dart';
 import 'package:tournament_app/presentation/design_system/widgets/section_header/app_section_header.dart';
 import 'package:tournament_app/presentation/design_system/widgets/roster_row/app_roster_row.dart';
-import 'package:tournament_app/presentation/design_system/widgets/adaptive_grid/app_adaptive_grid.dart';
+import 'package:tournament_app/presentation/design_system/layouts/adaptive_grid/app_adaptive_grid.dart';
 
+/// Строит представление экрана состава турнира из готовых данных и переданных действий.
 class RosterScreen extends StatelessWidget {
+  /// Связывает данные экрана состава турнира с действиями, переданными владельцем экрана.
   const RosterScreen({
     required this.state,
     required this.onBack,
@@ -20,8 +22,21 @@ class RosterScreen extends StatelessWidget {
     required this.onDeal,
     super.key,
   });
+
+  /// Текущий состав, режим экрана и доступные действия.
   final RosterScreenState state;
-  final VoidCallback? onBack, onAdd, onConnect, onDeal;
+
+  /// Запрашивает возврат; переход выполняет вызывающая сторона.
+  final VoidCallback? onBack;
+
+  /// Запрашивает добавление участника.
+  final VoidCallback? onAdd;
+
+  /// Запрашивает открытие действия подключения.
+  final VoidCallback? onConnect;
+
+  /// Запрашивает распределение персонажей.
+  final VoidCallback? onDeal;
   @override
   Widget build(BuildContext context) {
     final appearance = RosterScreenTheme.of(context),

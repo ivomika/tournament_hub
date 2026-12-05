@@ -5,7 +5,9 @@ import 'package:tournament_app/presentation/widgetbook/widgets/bracket_node/brac
 import 'package:tournament_app/presentation/widgetbook/comparison/comparison_spec.dart';
 import 'package:tournament_app/presentation/widgetbook/visual_viewport.dart';
 
+/// Задаёт измеряемые состояния узла турнирной сетки для сравнения с прототипом.
 abstract final class BracketComparison {
+  /// Сценарии и контрольные параметры сравнения этого элемента с прототипом.
   static final spec = ComparisonSpec(
     component: 'bracket-node',
     title: 'AppBracketNode',

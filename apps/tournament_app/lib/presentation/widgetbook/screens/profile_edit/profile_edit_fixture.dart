@@ -1,15 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/screens/profile_edit/profile_edit_screen.dart';
-import 'package:tournament_app/presentation/screens/profile_edit/profile_edit_screen_state.dart';
-export 'package:tournament_app/presentation/screens/profile_edit/profile_edit_screen_state.dart';
+import 'package:tournament_app/presentation/state/profile_edit/profile_edit_state.dart';
+export 'package:tournament_app/presentation/state/profile_edit/profile_edit_state.dart';
 
+/// Показывает воспроизводимое состояние редактирования имени профиля при заданных входных данных.
 class ProfileEditFixture extends StatefulWidget {
+  /// Создаёт воспроизводимый образец редактирования имени профиля для визуального сценария.
   const ProfileEditFixture({
     required this.phase,
     this.name = 'Иван Михайлов',
     super.key,
   });
+
+  /// Текущая фаза сценария, по которой экран выбирает доступные действия и подсказки.
   final ProfileEditPhase phase;
+
+  /// Имя, которое показывается в данном представлении.
   final String name;
   @override
   State<ProfileEditFixture> createState() => _FixtureState();

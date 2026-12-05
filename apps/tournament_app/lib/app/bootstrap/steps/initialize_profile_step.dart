@@ -1,25 +1,26 @@
-import 'package:tournament_app/app/bootstrap/bootstrap_failure.dart';
-import 'package:tournament_app/app/bootstrap/bootstrap_resource.dart';
-import 'package:tournament_app/app/bootstrap/bootstrap_step.dart';
-import 'package:tournament_app/app/bootstrap/profile_bootstrap_context.dart';
-import 'package:tournament_app/app/logging/app_loggers.dart';
-import 'package:tournament_app/app/profile/app_profile_session.dart';
-import 'package:tournament_app/domain/identifiers/identifier_generator.dart';
-import 'package:tournament_app/domain/operations/operation_request.dart';
-import 'package:tournament_app/domain/operations/operation_sequence.dart';
-import 'package:tournament_app/domain/profile/load_profile_use_case.dart';
-import 'package:tournament_app/domain/profile/profile_exception.dart';
-import 'package:tournament_app/domain/profile/profile_repository.dart';
+import 'package:tournament_app/app/bootstrap/execution/bootstrap_failure_reason.dart';
+import 'package:tournament_app/app/bootstrap/execution/bootstrap_resource.dart';
+import 'package:tournament_app/app/bootstrap/execution/bootstrap_step.dart';
+import 'package:tournament_app/app/bootstrap/execution/bootstrap_step_exception.dart';
+import 'package:tournament_app/app/bootstrap/steps/profile_bootstrap_context.dart';
+import 'package:tournament_app/app/composition/dependencies/app_loggers.dart';
+import 'package:tournament_app/app/composition/lifecycle/app_profile_session.dart';
+import 'package:tournament_app/domain/domain.dart';
 
+/// Загружает сохранённый профиль и создаёт наблюдаемую сессию после старта интерфейса.
 final class InitializeProfileStep
     implements BootstrapStep<AppLoggers, ProfileBootstrapContext> {
+  /// Подключает доменные контракты чтения, записи и генерации идентификаторов.
   const InitializeProfileStep({
     required this.repository,
     required this.identifiers,
   });
 
-  final ProfileRepository repository;
-  final IdentifierGenerator identifiers;
+  /// Доступ к сохранённому профилю через доменный контракт.
+  final ProfileRepositoryPort repository;
+
+  /// Генератор идентификаторов, передаваемый сценариям профиля.
+  final IdentifierGeneratorPort identifiers;
 
   @override
   BootstrapPlacement get placement => BootstrapPlacement.afterApplication;

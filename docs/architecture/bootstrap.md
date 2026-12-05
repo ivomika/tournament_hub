@@ -23,19 +23,19 @@ Future AppBootstrap.run завершается после передачи за�
 
 | Компонент | Область | Назначение |
 | --- | --- | --- |
-| AppBootstrap | app/bootstrap.dart | Минимальная platform preparation, pre-фаза и запуск root widget |
-| ApplicationBootstrapPlan | app/bootstrap/application_bootstrap_plan.dart | Только явная композиция реальных шагов |
-| BootstrapStep<Input, Output> | app/bootstrap/bootstrap_step.dart | Контракт отдельной инициализации с placement и отменяемым start |
+| AppBootstrap | app/bootstrap/entrypoints/bootstrap.dart | Минимальная platform preparation, pre-фаза и запуск root widget |
+| ApplicationBootstrapPlan | app/composition/dependencies/application_bootstrap_plan.dart | Только явная композиция реальных шагов |
+| BootstrapStep<Input, Output> | app/bootstrap/execution/bootstrap_step.dart | Контракт отдельной инициализации с placement и отменяемым start |
 | InitializeLoggingStep / InitializeNavigationStep | app/bootstrap/steps | Реализации механик, каждая в отдельном файле |
-| BootstrapPlan<Output> | app/bootstrap/bootstrap_plan.dart | Generic цепочка и кеш typed outputs в собственных узлах |
-| BootstrapPlanStep / BootstrapAcquisition | app/bootstrap/bootstrap_plan_step.dart | Общий интерфейс scheduler без извлечения значения по ключу |
-| BootstrapRunner<Output> | app/bootstrap/bootstrap_runner.dart | Фазы, команды, защита от конкуренции, retry и владение попыткой |
-| BootstrapAttempt | app/bootstrap/bootstrap_attempt.dart | Общая граница start/abort/late lease |
-| BootstrapResource<Value> | app/bootstrap/bootstrap_resource.dart | Идемпотентный lease успешного ресурса и его валидность |
-| BootstrapSession<Value> | app/bootstrap/bootstrap_session.dart | Владелец готовых ресурсов приложения |
-| BootstrapResources | app/bootstrap/bootstrap_resources.dart | Обратная очистка и сбор всех cleanup errors |
-| BootstrapApplication / BootstrapGate | app/bootstrap | App wiring, наблюдение и lifecycle root UI |
-| BootstrapPresentationMapper | app/bootstrap | Преобразование app state в presentation DTO без обратного импорта |
+| BootstrapPlan<Output> | app/bootstrap/execution/bootstrap_plan.dart | Generic цепочка и кеш typed outputs в собственных узлах |
+| BootstrapPlanStep / BootstrapAcquisition | app/bootstrap/execution/bootstrap_plan_step.dart | Общий интерфейс scheduler без извлечения значения по ключу |
+| BootstrapRunner<Output> | app/bootstrap/execution/bootstrap_runner.dart | Фазы, команды, защита от конкуренции, retry и владение попыткой |
+| BootstrapAttempt | app/bootstrap/execution/bootstrap_attempt.dart | Общая граница start/abort/late lease |
+| BootstrapResource<Value> | app/bootstrap/execution/bootstrap_resource.dart | Идемпотентный lease успешного ресурса и его валидность |
+| BootstrapSession<Value> | app/bootstrap/execution/bootstrap_session.dart | Владелец готовых ресурсов приложения |
+| BootstrapResources | app/bootstrap/execution/bootstrap_resources.dart | Обратная очистка и сбор всех cleanup errors |
+| BootstrapApplication / BootstrapGate | app/bootstrap/entrypoints и app/bootstrap/execution | App wiring, наблюдение и lifecycle root UI |
+| BootstrapPresentationMapper | app/composition/bindings | Преобразование app state в presentation DTO без обратного импорта |
 | BootstrapScreen | presentation/screens/bootstrap | Детерминированное отображение state/callback, без запуска runner/services |
 
 Новые механики не добавляются в AppBootstrap.run. План содержит вызовы then конкретных шагов, а их тела остаются в steps. При росте плана статические методы могут принимать и возвращать BootstrapPlan<T> для композиции typed фрагментов; общий изменяемый context/service locator не нужен.

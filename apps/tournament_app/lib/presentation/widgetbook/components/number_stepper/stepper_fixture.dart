@@ -2,15 +2,31 @@ import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/design_system/components/number_stepper/app_number_stepper.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
 
-enum StepperSample { minimum, intermediate, maximum }
+/// Поддерживаемые варианты пошагового изменения числа и их визуальное назначение.
+enum StepperSample {
+  /// Нижняя допустимая граница; уменьшение недоступно.
+  minimum,
 
+  /// Значение между границами; оба направления доступны.
+  intermediate,
+
+  /// Верхняя допустимая граница; увеличение недоступно.
+  maximum,
+}
+
+/// Показывает воспроизводимое состояние пошагового изменения числа при заданных входных данных.
 class StepperFixture extends StatefulWidget {
+  /// Создаёт воспроизводимый образец пошагового изменения числа для визуального сценария.
   const StepperFixture({
     this.kind = AppStepperKind.output,
     this.sample = StepperSample.minimum,
     super.key,
   });
+
+  /// Вариант представления, от которого зависят оформление и доступные действия.
   final AppStepperKind kind;
+
+  /// Детерминированный вариант оформления, выбранный для предпросмотра.
   final StepperSample sample;
   @override
   State<StepperFixture> createState() => _StepperFixtureState();

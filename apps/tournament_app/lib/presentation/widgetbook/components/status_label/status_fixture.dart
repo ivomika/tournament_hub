@@ -2,10 +2,27 @@ import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/design_system/components/status_label/app_status_label.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
 
-enum StatusSample { live, win, loss, points }
+/// Поддерживаемые варианты подписи статуса и их визуальное назначение.
+enum StatusSample {
+  /// Подпись текущей активной схватки.
+  live,
 
+  /// Подпись выигранной схватки.
+  win,
+
+  /// Подпись проигранной схватки.
+  loss,
+
+  /// Подпись набранного количества очков.
+  points,
+}
+
+/// Показывает воспроизводимое состояние подписи статуса при заданных входных данных.
 class StatusFixture extends StatelessWidget {
+  /// Создаёт воспроизводимый образец подписи статуса для визуального сценария.
   const StatusFixture({this.sample = StatusSample.live, super.key});
+
+  /// Детерминированный вариант оформления, выбранный для предпросмотра.
   final StatusSample sample;
   @override
   Widget build(BuildContext context) {

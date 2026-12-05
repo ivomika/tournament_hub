@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+/// Размеры области значения и кнопок числового степпера.
 class AppStepperMetrics extends ThemeExtension<AppStepperMetrics> {
+  /// Создаёт набор с явно переданными параметрами для установки в теме.
   const AppStepperMetrics({
     required this.labelStackWidth,
     required this.disabledOpacity,
@@ -8,10 +10,20 @@ class AppStepperMetrics extends ThemeExtension<AppStepperMetrics> {
     required this.center,
     required this.numericFeatures,
   });
+
+  /// Ширина вертикальной группы подписей в логических пикселях.
   final double labelStackWidth;
+
+  /// Непрозрачность степпера, когда изменение значения недоступно.
   final double disabledOpacity;
+
+  /// Выравнивание для содержимого значения.
   final TextAlign valueAlignment;
+
+  /// Размещение по центру доступной области.
   final Alignment center;
+
+  /// Настройки глифов цифр для стабильной ширины числовых колонок.
   final List<FontFeature> numericFeatures;
   @override
   AppStepperMetrics copyWith({

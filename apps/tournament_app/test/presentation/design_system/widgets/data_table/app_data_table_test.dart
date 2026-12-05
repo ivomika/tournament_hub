@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tournament_app/presentation/design_system/foundation/theme/app_theme.dart';
+import 'package:tournament_app/presentation/design_system/widgets/data_table/app_table_models.dart';
 import 'package:tournament_app/presentation/widgetbook/widgets/data_table/table_fixture.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
 
@@ -10,7 +11,18 @@ void main() => _TableTests.run();
 
 abstract final class _TableTests {
   static void run() {
+    test('table rows snapshot cells for immutable screen state', _rowSnapshot);
     testWidgets('main theme and long scaled table native goldens', _samples);
+  }
+
+  static void _rowSnapshot() {
+    const cell = AppTableTextCell('3');
+    final input = <AppTableCell>[cell];
+    final row = AppTableRow(input);
+
+    input.clear();
+    expect(row.cells, [cell]);
+    expect(row.cells.clear, throwsUnsupportedError);
   }
 
   static Future<void> _samples(WidgetTester tester) async {

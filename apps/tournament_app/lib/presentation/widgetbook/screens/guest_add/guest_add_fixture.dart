@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
 import 'package:tournament_app/presentation/screens/guest_add/guest_add_screen.dart';
-import 'package:tournament_app/presentation/screens/guest_add/guest_add_screen_state.dart';
+import 'package:tournament_app/presentation/state/guest_add/guest_add_state.dart';
 
+/// Показывает воспроизводимое состояние добавления гостя при заданных входных данных.
 class GuestAddFixture extends StatefulWidget {
+  /// Создаёт воспроизводимый образец добавления гостя для визуального сценария.
   const GuestAddFixture({super.key});
   @override
   State<GuestAddFixture> createState() => _FixtureState();

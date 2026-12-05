@@ -3,9 +3,9 @@ import 'package:tournament_app/presentation/l10n/generated/foundation_localizati
 import 'package:tournament_app/presentation/design_system/components/button/app_button.dart';
 import 'package:tournament_app/presentation/design_system/components/button/app_button_theme.dart';
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_glyph.dart';
-import 'package:tournament_app/presentation/screens/match_result/match_result_screen_state.dart';
+import 'package:tournament_app/presentation/state/match_result/match_result_state.dart';
 import 'package:tournament_app/presentation/screens/match_result/match_result_screen_theme.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_modal_canvas.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_modal_canvas.dart';
 import 'package:tournament_app/presentation/design_system/widgets/section_header/app_section_header.dart';
 import 'package:tournament_app/presentation/design_system/widgets/identity/app_identity.dart';
 import 'package:tournament_app/presentation/design_system/widgets/identity/app_identity_theme.dart';
@@ -18,7 +18,9 @@ import 'package:tournament_app/presentation/design_system/components/notice/app_
 import 'package:tournament_app/presentation/design_system/components/surface/app_surface.dart';
 import 'package:tournament_app/presentation/design_system/components/surface/app_surface_theme.dart';
 
+/// Строит представление формы результата схватки из готовых данных и переданных действий.
 class MatchResultScreen extends StatelessWidget {
+  /// Связывает данные формы результата схватки с действиями, переданными владельцем экрана.
   MatchResultScreen({
     required this.state,
     required this.onCancel,
@@ -30,10 +32,29 @@ class MatchResultScreen extends StatelessWidget {
     this.loserController,
     super.key,
   }) : assert(state.entry is! SteppedResultEntry || loserController != null);
+
+  /// Участники схватки и черновик результата для подтверждения.
   final MatchResultScreenState state;
+
+  /// Контроллер ввода черновика. Жизненным циклом владеет передавшая сторона.
   final TextEditingController? loserController;
-  final VoidCallback? onCancel, onSave, onDecrease, onIncrease;
+
+  /// Отменяет текущий пользовательский шаг.
+  final VoidCallback? onCancel;
+
+  /// Передаёт подтверждение введённых данных внешней обвязке.
+  final VoidCallback? onSave;
+
+  /// Вызывает изменение значения на один шаг в соответствующую сторону.
+  final VoidCallback? onDecrease;
+
+  /// Вызывает изменение значения на один шаг в соответствующую сторону.
+  final VoidCallback? onIncrease;
+
+  /// Получает сторону, выбранную победителем текущей схватки.
   final ValueChanged<MatchSide>? onWinnerChanged;
+
+  /// Получает новое значение редактируемого счёта.
   final ValueChanged<String>? onScoreChanged;
   @override
   Widget build(BuildContext context) {

@@ -1,15 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/screens/bracket/bracket_screen.dart';
-import 'package:tournament_app/presentation/screens/bracket/bracket_screen_state.dart';
+import 'package:tournament_app/presentation/state/bracket/bracket_state.dart';
 import 'package:tournament_app/presentation/design_system/widgets/bracket_map/app_bracket_map.dart';
 import 'package:tournament_app/presentation/design_system/widgets/bracket_node/app_bracket_node.dart';
 import 'package:tournament_app/presentation/design_system/foundation/responsive/app_screen_metrics.dart';
 import 'package:intl/intl.dart';
 
-enum BracketSample { de, se }
+/// Поддерживаемые варианты экрана турнирной сетки и их визуальное назначение.
+enum BracketSample {
+  /// Сценарий Double Elimination с верхней и нижней сетками.
+  de,
 
+  /// Сценарий Single Elimination с одной сеткой.
+  se,
+}
+
+/// Показывает воспроизводимое состояние экрана турнирной сетки при заданных входных данных.
 class BracketFixture extends StatefulWidget {
+  /// Создаёт воспроизводимый образец экрана турнирной сетки для визуального сценария.
   const BracketFixture({required this.sample, super.key});
+
+  /// Детерминированный вариант оформления, выбранный для предпросмотра.
   final BracketSample sample;
   @override
   State<BracketFixture> createState() => _BracketFixtureState();

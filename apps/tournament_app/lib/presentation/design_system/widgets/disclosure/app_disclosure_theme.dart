@@ -9,7 +9,9 @@ import 'package:tournament_app/presentation/design_system/foundation/responsive/
 import 'package:tournament_app/presentation/design_system/foundation/borders/app_border_metrics.dart';
 import 'package:tournament_app/presentation/design_system/foundation/shape/app_shape.dart';
 
+/// Параметры оформления раскрывающейся секции с состоянием, передаваемым снаружи.
 class AppDisclosureTheme {
+  /// Получает стили заголовка, отступы раскрытия и метрики клавиатурного фокуса.
   AppDisclosureTheme.of(BuildContext context) {
     final runtimeTheme = Theme.of(context),
         runtimeSpacing = runtimeTheme.extension<AppSpacing>()!,
@@ -48,12 +50,49 @@ class AppDisclosureTheme {
     radius = runtimeTheme.extension<AppShape>()!.avatarTile;
     half = runtimeControlMetrics.half;
   }
-  late final TextStyle titleStyle, bodyStyle;
-  late final EdgeInsets padding, bodyPadding, buttonPadding;
+
+  /// Стиль основного заголовка с учётом темы.
+  late final TextStyle titleStyle;
+
+  /// Стиль поясняющего текста в содержимом.
+  late final TextStyle bodyStyle;
+
+  /// Внутренние отступы между содержимым и краями поверхности.
+  late final EdgeInsets padding;
+
+  /// Верхний и нижний отступы раскрываемой области.
+  late final EdgeInsets bodyPadding;
+
+  /// Внутренние отступы кнопки заголовка.
+  late final EdgeInsets buttonPadding;
+
+  /// Минимальная область нажатия заголовка секции.
   late final Size minSize;
-  late final double gap, focusWidth, focusOffset, half;
+
+  /// Основной интервал между соседними элементами композиции.
+  late final double gap;
+
+  /// Толщина индикатора клавиатурного фокуса.
+  late final double focusWidth;
+
+  /// Расстояние между индикатором фокуса и поверхностью кнопки.
+  late final double focusOffset;
+
+  /// Коэффициент для деления размеров пополам при расчётах отступов.
+  late final double half;
+
+  /// Число четвертей оборота для указателя раскрытия.
   late final int turns;
+
+  /// Выравнивание с заполнением доступной ширины или высоты поперечной оси.
   late final CrossAxisAlignment stretch;
-  late final Color transparent, focusColor;
+
+  /// Прозрачный цвет, через который видна поверхность под элементом.
+  late final Color transparent;
+
+  /// Цвет индикатора клавиатурного фокуса.
+  late final Color focusColor;
+
+  /// Скругление углов поверхности.
   late final BorderRadius radius;
 }

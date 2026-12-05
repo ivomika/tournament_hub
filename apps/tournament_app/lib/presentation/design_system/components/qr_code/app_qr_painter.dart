@@ -2,10 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/design_system/components/qr_code/app_qr_code_theme.dart';
 import 'package:tournament_app/presentation/design_system/components/qr_code/encoding/app_qr_matrix_encoder.dart';
 
-/// Vector artwork in QR module coordinates. Styling comes from the runtime theme.
+/// Рисует квадратную матрицу в координатах модулей и масштабирует её под доступную ширину. Геометрию и цвета задаёт тема.
 class AppQrPainter extends CustomPainter {
+  /// Получает матрицу и тему для отрисовки QR-кода в доступной области.
   AppQrPainter({required this.matrix, required this.theme});
+
+  /// Неизменяемые двоичные модули, которые определяют рисунок QR-кода.
   final AppQrMatrix matrix;
+
+  /// Контраст, скругления и поля, используемые при отрисовке матрицы.
   final AppQrCodeTheme theme;
 
   bool _dark(int row, int col) =>

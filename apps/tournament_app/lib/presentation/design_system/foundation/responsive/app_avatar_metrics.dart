@@ -2,7 +2,9 @@ import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/material.dart';
 
+/// Геометрия аватаров и инициалы для разных размеров.
 class AppAvatarMetrics extends ThemeExtension<AppAvatarMetrics> {
+  /// Создаёт набор с явно переданными параметрами для установки в теме.
   const AppAvatarMetrics({
     required this.contentAlignment,
     required this.leadingDistribution,
@@ -23,23 +25,59 @@ class AppAvatarMetrics extends ThemeExtension<AppAvatarMetrics> {
     required this.avatarLineHeight,
     required this.avatarTracking,
   });
+
+  /// Распределение дополнительной высоты строки вокруг глифов.
   final TextLeadingDistribution leadingDistribution;
+
+  /// Выравнивание для содержимого контента.
   final Alignment contentAlignment;
+
+  /// Размер инициалов аватара размером 28 логических пикселей.
   final double avatarFont28;
+
+  /// Размер инициалов аватара размером 40 логических пикселей.
   final double avatarFont40;
+
+  /// Размер инициалов аватара размером 48 логических пикселей.
   final double avatarFont48;
+
+  /// Размер инициалов аватара размером 64 логических пикселей.
   final double avatarFont64;
+
+  /// Размер инициалов аватара размером 96 логических пикселей.
   final double avatarFont96;
+
+  /// Размер инициалов аватара размером 112 логических пикселей.
   final double avatarFont112;
+
+  /// Размер инициалов аватара размером 128 логических пикселей.
   final double avatarFont128;
+
+  /// Радиус углов аватара размером 28 логических пикселей.
   final double avatarRadius28;
+
+  /// Радиус углов аватара размером 40 логических пикселей.
   final double avatarRadius40;
+
+  /// Радиус углов аватара размером 48 логических пикселей.
   final double avatarRadius48;
+
+  /// Радиус углов аватара размером 64 логических пикселей.
   final double avatarRadius64;
+
+  /// Радиус углов аватара размером 96 логических пикселей.
   final double avatarRadius96;
+
+  /// Радиус углов аватара размером 112 логических пикселей.
   final double avatarRadius112;
+
+  /// Радиус углов аватара размером 128 логических пикселей.
   final double avatarRadius128;
+
+  /// Множитель высоты строки с инициалами.
   final double avatarLineHeight;
+
+  /// Межбуквенный интервал инициалов в аватаре.
   final double avatarTracking;
   @override
   AppAvatarMetrics copyWith({

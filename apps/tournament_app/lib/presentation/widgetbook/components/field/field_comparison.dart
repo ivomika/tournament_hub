@@ -5,7 +5,9 @@ import 'package:tournament_app/presentation/widgetbook/components/field/field_fi
 import 'package:tournament_app/presentation/widgetbook/comparison/comparison_spec.dart';
 import 'package:tournament_app/presentation/widgetbook/visual_viewport.dart';
 
+/// Задаёт измеряемые состояния поля ввода для сравнения с прототипом.
 abstract final class FieldComparison {
+  /// Сценарии и контрольные параметры сравнения этого элемента с прототипом.
   static final spec = ComparisonSpec(
     component: 'field',
     title: 'AppField',

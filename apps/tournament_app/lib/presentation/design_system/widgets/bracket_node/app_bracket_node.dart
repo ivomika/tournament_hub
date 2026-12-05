@@ -4,7 +4,9 @@ import 'package:tournament_app/presentation/design_system/widgets/bracket_node/a
 import 'package:tournament_app/presentation/design_system/widgets/identity/app_identity.dart';
 export 'package:tournament_app/presentation/design_system/widgets/bracket_node/app_bracket_models.dart';
 
+/// Показывает две позиции матча, включая незаполненные слоты.
 class AppBracketNode extends StatelessWidget {
+  /// Принимает визуальное состояние матча и закрепляет необязательный обработчик нажатия.
   const AppBracketNode({
     required this.label,
     required this.first,
@@ -14,11 +16,25 @@ class AppBracketNode extends StatelessWidget {
     this.focusNode,
     super.key,
   });
+
+  /// Видимая подпись элемента.
   final String label;
-  final AppBracketSlot first, second;
+
+  /// Верхний слот матча с участником или подписью ожидания.
+  final AppBracketSlot first;
+
+  /// Нижний слот матча с участником или подписью ожидания.
+  final AppBracketSlot second;
+
+  /// Запрашивает открытие связанного элемента. При null нажатие недоступно.
   final VoidCallback? onPressed;
+
+  /// Визуальная фаза матча, определяющая выделение карточки.
   final AppBracketState state;
+
+  /// Узел фокуса активного элемента. При null используется внутренний узел Flutter.
   final FocusNode? focusNode;
+
   @override
   Widget build(BuildContext context) {
     final appearance = AppBracketNodeTheme.of(context, state);
@@ -75,6 +91,7 @@ class _BracketSlot extends StatelessWidget {
   const _BracketSlot({required this.slot, required this.theme});
   final AppBracketSlot slot;
   final AppBracketNodeTheme theme;
+
   @override
   Widget build(BuildContext context) => switch (slot) {
     AppBracketParticipant(:final primary, :final secondary, :final initials) =>

@@ -2,33 +2,23 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tournament_app/app/bootstrap/application_bootstrap_plan.dart';
-import 'package:tournament_app/app/bootstrap/bootstrap_runner.dart';
-import 'package:tournament_app/app/bootstrap/bootstrap_state.dart';
-import 'package:tournament_app/app/navigation/app_navigation_session.dart';
-import 'package:tournament_app/app/routing/app_routes.dart';
-import 'package:tournament_app/app/tournament_app.dart';
-import 'package:tournament_app/domain/identifiers/identifier_generator.dart';
-import 'package:tournament_app/domain/identifiers/unique_identifier.dart';
-import 'package:tournament_app/domain/operations/operation_outcome.dart';
-import 'package:tournament_app/domain/operations/operation_request.dart';
-import 'package:tournament_app/domain/operations/operation_scope.dart';
-import 'package:tournament_app/domain/profile/local_profile.dart';
-import 'package:tournament_app/domain/profile/profile_exception.dart';
-import 'package:tournament_app/domain/profile/profile_id.dart';
-import 'package:tournament_app/domain/profile/profile_name.dart';
-import 'package:tournament_app/domain/profile/profile_repository.dart';
-import 'package:tournament_app/domain/profile/register_profile_use_case.dart';
-import 'package:tournament_app/infrastructure/identifiers/uuid_identifier_generator.dart';
-import 'package:tournament_app/infrastructure/profile/stored_profile_repository.dart';
-import 'package:tournament_app/infrastructure/storage/key_value_storage.dart';
+import 'package:tournament_app/domain/domain.dart';
+import 'package:tournament_app/app/composition/dependencies/application_bootstrap_plan.dart';
+import 'package:tournament_app/app/bootstrap/execution/bootstrap_runner.dart';
+import 'package:tournament_app/app/bootstrap/execution/bootstrap_state.dart';
+import 'package:tournament_app/app/navigation/coordination/app_navigation_session.dart';
+import 'package:tournament_app/app/navigation/routes/app_routes.dart';
+import 'package:tournament_app/app/composition/lifecycle/tournament_app.dart';
+import 'package:tournament_app/infrastructure/base/identifiers/adapters/uuid_identifier_adapter.dart';
+import 'package:tournament_app/infrastructure/profile/adapters/stored_profile_adapter.dart';
+import 'package:tournament_app/infrastructure/base/storage/contract/key_value_storage.dart';
 import 'package:tournament_app/presentation/design_system/foundation/theme/app_theme.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
 import 'package:tournament_app/presentation/navigation/navigation_feedback.dart';
 import 'package:tournament_app/presentation/navigation/navigation_intent.dart';
-import 'package:tournament_app/presentation/screens/registration/registration_controller.dart';
+import 'package:tournament_app/presentation/controller/registration/registration_controller.dart';
 import 'package:tournament_app/presentation/screens/registration/registration_screen.dart';
-import 'package:tournament_app/presentation/screens/registration/registration_screen_state.dart';
+import 'package:tournament_app/presentation/state/registration/registration_state.dart';
 
 void main() {
   _DomainTests.run();
@@ -54,8 +44,8 @@ abstract final class _DomainTests {
     test(
       'registration trims the name and saves the generated typed ID',
       () async {
-        final repository = _ProfileRepository();
-        final identifiers = _Identifiers();
+        final repository = _MemoryProfileAdapter();
+        final identifiers = _SequentialIdentifierAdapter();
         final useCase = RegisterProfileUseCase(
           repository: repository,
           identifiers: identifiers,
@@ -70,8 +60,8 @@ abstract final class _DomainTests {
     );
 
     test('blank input never allocates or writes a profile', () async {
-      final repository = _ProfileRepository();
-      final identifiers = _Identifiers();
+      final repository = _MemoryProfileAdapter();
+      final identifiers = _SequentialIdentifierAdapter();
       final useCase = RegisterProfileUseCase(
         repository: repository,
         identifiers: identifiers,
@@ -91,8 +81,9 @@ abstract final class _DomainTests {
     });
 
     test('completing an existing profile preserves its identity', () async {
-      final repository = _ProfileRepository()..stored = _Profiles.incomplete();
-      final identifiers = _Identifiers();
+      final repository = _MemoryProfileAdapter()
+        ..stored = _Profiles.incomplete();
+      final identifiers = _SequentialIdentifierAdapter();
       final profile = await RegisterProfileUseCase(
         repository: repository,
         identifiers: identifiers,
@@ -105,8 +96,9 @@ abstract final class _DomainTests {
     test(
       'a completed profile is returned without replacing its data',
       () async {
-        final repository = _ProfileRepository()..stored = _Profiles.complete();
-        final identifiers = _Identifiers();
+        final repository = _MemoryProfileAdapter()
+          ..stored = _Profiles.complete();
+        final identifiers = _SequentialIdentifierAdapter();
         final profile = await RegisterProfileUseCase(
           repository: repository,
           identifiers: identifiers,
@@ -119,9 +111,9 @@ abstract final class _DomainTests {
     );
 
     test('read failure is not treated as an absent profile', () async {
-      final repository = _ProfileRepository()
+      final repository = _MemoryProfileAdapter()
         ..readFailure = const ProfileException(ProfileFailureReason.read);
-      final identifiers = _Identifiers();
+      final identifiers = _SequentialIdentifierAdapter();
       await expectLater(
         RegisterProfileUseCase(
           repository: repository,
@@ -136,9 +128,9 @@ abstract final class _DomainTests {
     test(
       'owner cancellation during read prevents subsequent ID and save',
       () async {
-        final repository = _ProfileRepository()
+        final repository = _MemoryProfileAdapter()
           ..readGate = Completer<LocalProfile?>();
-        final identifiers = _Identifiers();
+        final identifiers = _SequentialIdentifierAdapter();
         final scope = OperationScope();
         final delivery = _ProfileDelivery();
         final useCase = RegisterProfileUseCase(
@@ -163,7 +155,7 @@ abstract final class _DomainTests {
     );
 
     test('the common UUID adapter generates distinct well formed v4 IDs', () {
-      final generator = UuidIdentifierGenerator();
+      final generator = UuidIdentifierAdapter();
       final identifiers = List.generate(64, (_) => generator.generate().value);
       final format = RegExp(
         r'^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$',
@@ -180,10 +172,10 @@ abstract final class _StorageTests {
       'a fresh repository restores a saved typed profile from storage',
       () async {
         final storage = _TextStorage();
-        final first = StoredProfileRepository(storage: storage);
+        final first = StoredProfileAdapter(storage: storage);
         expect(await first.read().result, isNull);
         await first.save(_Profiles.complete()).result;
-        final restored = await StoredProfileRepository(storage: storage)
+        final restored = await StoredProfileAdapter(storage: storage)
             .read()
             .result;
         expect(restored!.id, _Profiles.identifier);
@@ -195,10 +187,10 @@ abstract final class _StorageTests {
       'a persisted incomplete profile retains its ID across reload',
       () async {
         final storage = _TextStorage();
-        await StoredProfileRepository(storage: storage)
+        await StoredProfileAdapter(storage: storage)
             .save(_Profiles.incomplete())
             .result;
-        final restored = await StoredProfileRepository(storage: storage)
+        final restored = await StoredProfileAdapter(storage: storage)
             .read()
             .result;
         expect(restored!.id, _Profiles.identifier);
@@ -211,7 +203,7 @@ abstract final class _StorageTests {
       () async {
         final storage = _TextStorage()..payload = '{broken-json';
         await expectLater(
-          StoredProfileRepository(storage: storage).read().result,
+          StoredProfileAdapter(storage: storage).read().result,
           throwsA(
             isA<ProfileException>().having(
               (failure) => failure.reason,
@@ -231,7 +223,7 @@ abstract final class _StorageTests {
         final storage = _TextStorage()
           ..writeFailure = StateError('disk unavailable');
         await expectLater(
-          StoredProfileRepository(storage: storage)
+          StoredProfileAdapter(storage: storage)
               .save(_Profiles.complete())
               .result,
           throwsA(
@@ -243,7 +235,7 @@ abstract final class _StorageTests {
           ),
         );
         expect(
-          await StoredProfileRepository(storage: storage).read().result,
+          await StoredProfileAdapter(storage: storage).read().result,
           isNull,
         );
       },
@@ -256,8 +248,9 @@ abstract final class _ControllerTests {
     test(
       'double submit has one write, one ID and one completion intent',
       () async {
-        final repository = _ProfileRepository()..saveGate = Completer<void>();
-        final identifiers = _Identifiers();
+        final repository = _MemoryProfileAdapter()
+          ..saveGate = Completer<void>();
+        final identifiers = _SequentialIdentifierAdapter();
         final navigation = _NavigationSink();
         final controller = RegistrationController(
           registerProfile: RegisterProfileUseCase(
@@ -285,13 +278,13 @@ abstract final class _ControllerTests {
     test(
       'failed save preserves input, stays on registration and can retry',
       () async {
-        final repository = _ProfileRepository()
+        final repository = _MemoryProfileAdapter()
           ..saveFailure = const ProfileException(ProfileFailureReason.write);
         final navigation = _NavigationSink();
         final controller = RegistrationController(
           registerProfile: RegisterProfileUseCase(
             repository: repository,
-            identifiers: _Identifiers(),
+            identifiers: _SequentialIdentifierAdapter(),
           ),
           navigation: navigation,
         );
@@ -309,12 +302,12 @@ abstract final class _ControllerTests {
     );
 
     test('closing the owner during save suppresses late navigation', () async {
-      final repository = _ProfileRepository()..saveGate = Completer<void>();
+      final repository = _MemoryProfileAdapter()..saveGate = Completer<void>();
       final navigation = _NavigationSink();
       final controller = RegistrationController(
         registerProfile: RegisterProfileUseCase(
           repository: repository,
-          identifiers: _Identifiers(),
+          identifiers: _SequentialIdentifierAdapter(),
         ),
         navigation: navigation,
       );
@@ -349,8 +342,8 @@ abstract final class _StartupTests {
   }
 
   static Future<void> _firstLaunch(WidgetTester tester) async {
-    final repository = _ProfileRepository();
-    final identifiers = _Identifiers();
+    final repository = _MemoryProfileAdapter();
+    final identifiers = _SequentialIdentifierAdapter();
     final runner = _runner(repository, identifiers);
     await runner.runBeforeApp();
     final ready =
@@ -398,8 +391,8 @@ abstract final class _StartupTests {
   }
 
   static Future<void> _incomplete(WidgetTester tester) async {
-    final repository = _ProfileRepository()..stored = _Profiles.incomplete();
-    final identifiers = _Identifiers();
+    final repository = _MemoryProfileAdapter()..stored = _Profiles.incomplete();
+    final identifiers = _SequentialIdentifierAdapter();
     final runner = _runner(repository, identifiers);
     await runner.runBeforeApp();
     final ready =
@@ -411,9 +404,9 @@ abstract final class _StartupTests {
   }
 
   static Future<void> _readRetry(WidgetTester tester) async {
-    final repository = _ProfileRepository()
+    final repository = _MemoryProfileAdapter()
       ..readFailure = const ProfileException(ProfileFailureReason.read);
-    final identifiers = _Identifiers();
+    final identifiers = _SequentialIdentifierAdapter();
     final runner = _runner(repository, identifiers);
     await runner.runBeforeApp();
     final failed = await runner.runAfterApp();
@@ -431,8 +424,8 @@ abstract final class _StartupTests {
   }
 
   static BootstrapRunner<AppNavigationSession> _runner(
-    ProfileRepository repository,
-    IdentifierGenerator identifiers,
+    ProfileRepositoryPort repository,
+    IdentifierGeneratorPort identifiers,
   ) => BootstrapRunner(
     plan: ApplicationBootstrapPlan.create(
       profileRepository: repository,
@@ -441,7 +434,7 @@ abstract final class _StartupTests {
   );
 }
 
-final class _Identifiers implements IdentifierGenerator {
+final class _SequentialIdentifierAdapter implements IdentifierGeneratorPort {
   int calls = 0;
 
   @override
@@ -451,7 +444,7 @@ final class _Identifiers implements IdentifierGenerator {
   }
 }
 
-final class _ProfileRepository implements ProfileRepository {
+final class _MemoryProfileAdapter implements ProfileRepositoryPort {
   LocalProfile? stored;
   ProfileException? readFailure, saveFailure;
   Completer<LocalProfile?>? readGate;

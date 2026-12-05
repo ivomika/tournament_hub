@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_layout_theme.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_layout_theme.dart';
 import 'package:tournament_app/presentation/design_system/widgets/identity/app_identity_theme.dart';
 import 'package:tournament_app/presentation/design_system/foundation/spacing/app_spacing.dart';
 
+/// Токены экрана чемпиона, разрешаемые один раз для заданного контекста.
 class ChampionScreenTheme extends AppScreenLayoutTheme {
+  /// Фиксирует набор токенов экрана чемпиона для заданной конфигурации.
   ChampionScreenTheme.of(BuildContext context) : super.of(context) {
     final appearance = Theme.of(context),
         runtimeSpacing = appearance.extension<AppSpacing>()!;
@@ -44,8 +46,19 @@ class ChampionScreenTheme extends AppScreenLayoutTheme {
       color: appearance.colorScheme.primary,
     );
   }
+
+  /// Тема крупного портрета и имени чемпиона.
   late final AppIdentityTheme championIdentity;
+
+  /// Промежуток между портретом и текстом блока чемпиона.
   late final double heroGap;
-  late final TextStyle award, contextTitle;
+
+  /// Стиль подписи награды над профилем чемпиона.
+  late final TextStyle award;
+
+  /// Стиль заголовка блока со сведениями о турнире.
+  late final TextStyle contextTitle;
+
+  /// Выравнивание блока со сведениями о завершённом турнире.
   late final Alignment contextAlignment;
 }

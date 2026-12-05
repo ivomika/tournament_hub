@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/design_system/widgets/roster_row/app_roster_row.dart';
 
+/// Показывает воспроизводимое состояние строки состава турнира при заданных входных данных.
 class RosterFixture extends StatefulWidget {
+  /// Создаёт воспроизводимый образец строки состава турнира для визуального сценария.
   const RosterFixture({
     this.revealed = false,
     this.focused = false,
@@ -9,7 +11,18 @@ class RosterFixture extends StatefulWidget {
     this.long = false,
     super.key,
   });
-  final bool revealed, focused, disabled, long;
+
+  /// Показывает действие удаления без предварительного свайпа.
+  final bool revealed;
+
+  /// Показывает клавиатурный фокус на действии удаления.
+  final bool focused;
+
+  /// Блокирует действия элемента и включает неактивное оформление.
+  final bool disabled;
+
+  /// Подставляет длинное имя гостя для проверки доступного места в строке.
+  final bool long;
   @override
   State<RosterFixture> createState() => _RosterFixtureState();
 }

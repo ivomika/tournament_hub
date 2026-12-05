@@ -86,7 +86,7 @@ Guard проверяет намерение вместе с текущим ме�
 | --- | --- | --- |
 | NavigationIntent, специализированные намерения, NavigationIntentSink, UI feedback | presentation/navigation | Чистые Dart-контракты намерений, не зависят от go_router/app |
 | Screen-specific controller/binding contract | presentation/screens/<screen> | Превращает действие в намерение; business use cases вызывает controller |
-| Typed routes, route tree, builders/bindings | app/routing | Адресация, декодирование параметров, сборка screen с зависимостями |
+| Typed routes, route tree, builders/bindings | app/navigation/routes, app/composition/bindings | Адресация, декодирование параметров, сборка screen с зависимостями |
 | Coordinator, guard, decisions, effects, snapshot bridge | app/navigation | Политика переходов и выполнение через router |
 | Бизнес-инварианты и queries | domain, когда появятся | Истинные правила турнира; app guard не дублирует их |
 
@@ -114,7 +114,7 @@ Presentation controller получает NavigationIntentSink через constru
 
 Не создаём параллельный enum всех маршрутов с ручной таблицей enum→path. Классы typed routes являются источником истины для destinations; snapshot/current-location сопоставляется с ними на app-границе. Варианты display state одного экрана не превращаются автоматически в49/50 отдельных маршрутов preview.
 
-Пути в annotations и generated location неизбежно являются строками URI-протокола. Они разрешены только в app/routing и generated codec. Effect adapter может передать generated location в низкоуровневый router API, если API требует этого; вручную собирать URL или сравнивать пути вместо типов нельзя. Нельзя передавать generated go()/push() helpers в screens: такое вызовом обходит guard.
+Пути в annotations и generated location неизбежно являются строками URI-протокола. Они разрешены только в app/navigation/routes и generated codec. Effect adapter может передать generated location в низкоуровневый router API, если API требует этого; вручную собирать URL или сравнивать пути вместо типов нельзя. Нельзя передавать generated go()/push() helpers в screens: такое вызовом обходит guard.
 
 Долгоживущая адресация содержит валидируемые идентификаторы и сериализуемые параметры. Mutable screen-state, controller и domain entity не перевозятся через dynamic extra. Допустимый ввод URL парсится в typed destination, неверный — в типизированную ошибку; произвольный returnTo URL не используется для продолжения.
 
@@ -169,9 +169,9 @@ Effect-origin request содержит внутреннюю корреляцию
 
 ## Архитектурная проверка и code generation
 
-При реализации расширить checker: go_router/GoRouterData/GoRouterState и low-level Navigator navigation нельзя использовать в presentation/domain; typed route declarations живут в app/routing; только effect adapter вызывает императивные go/push/replace/pop. Проверять barrel/part/transitive exposure, generated files и отрицательные fixtures. Файл с именем effect сам по себе исключением не считается.
+При реализации расширить checker: go_router/GoRouterData/GoRouterState и low-level Navigator navigation нельзя использовать в presentation/domain; typed route declarations живут в app/navigation/routes; только effect adapter вызывает императивные go/push/replace/pop. Проверять barrel/part/transitive exposure, generated files и отрицательные fixtures. Файл с именем effect сам по себе исключением не считается.
 
-Текущий R-003.g запрещает top-level functions, а R-003.e — relative part. go_router_builder генерирует Dart с part и может добавлять top-level functions. Сначала исследовать фактический вывод выбранной версии. Package URI применять там, где поддерживает генератор; точные неизбежные исключения документировать и покрывать positive/negative tests. Не делать blanket-ignore для *.g.dart или всей app/routing. Не редактировать generated код вручную. Regeneration проверяется на reproducibility.
+Текущий R-003.g запрещает top-level functions, а R-003.e — relative part. go_router_builder генерирует Dart с part и может добавлять top-level functions. Сначала исследовать фактический вывод выбранной версии. Package URI применять там, где поддерживает генератор; точные неизбежные исключения документировать и покрывать positive/negative tests. Не делать blanket-ignore для *.g.dart или всей app/navigation/routes. Не редактировать generated код вручную. Regeneration проверяется на reproducibility.
 
 ## Сценарии приёмки
 

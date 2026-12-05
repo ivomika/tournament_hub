@@ -2,14 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/design_system/widgets/disclosure/app_disclosure.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
 
+/// Показывает воспроизводимое состояние раскрываемого блока при заданных входных данных.
 class DisclosureFixture extends StatefulWidget {
+  /// Создаёт воспроизводимый образец раскрываемого блока для визуального сценария.
   const DisclosureFixture({
     this.open = false,
     this.disabled = false,
     this.long = false,
     super.key,
   });
-  final bool open, disabled, long;
+
+  /// Открывает содержимое блока при первом показе. Дальше раскрытие меняет пользователь.
+  final bool open;
+
+  /// Блокирует действия элемента и включает неактивное оформление.
+  final bool disabled;
+
+  /// Удваивает текст внутри раскрытого блока для проверки переноса строк.
+  final bool long;
   @override
   State<DisclosureFixture> createState() => _DisclosureFixtureState();
 }

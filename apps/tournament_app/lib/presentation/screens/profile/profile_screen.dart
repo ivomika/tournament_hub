@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
-import 'package:tournament_app/presentation/screens/profile/profile_screen_state.dart';
+import 'package:tournament_app/presentation/state/profile/profile_state.dart';
 import 'package:tournament_app/presentation/screens/profile/profile_screen_theme.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_canvas.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_layout.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_canvas.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_layout.dart';
 import 'package:tournament_app/presentation/design_system/widgets/section_header/app_section_header.dart';
 import 'package:tournament_app/presentation/design_system/widgets/identity/app_identity.dart';
 import 'package:tournament_app/presentation/design_system/components/avatar/app_avatar.dart';
@@ -11,7 +11,9 @@ import 'package:tournament_app/presentation/design_system/components/avatar/app_
 import 'package:tournament_app/presentation/design_system/components/navigation_item/app_navigation_item.dart';
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_glyph.dart';
 
+/// Строит представление локального профиля из готовых данных и переданных действий.
 class ProfileScreen extends StatelessWidget {
+  /// Связывает данные локального профиля с действиями, переданными владельцем экрана.
   const ProfileScreen({
     required this.state,
     required this.onBack,
@@ -23,14 +25,30 @@ class ProfileScreen extends StatelessWidget {
     required this.onContact,
     super.key,
   });
+
+  /// Имя, инициалы и доступные сведения о профиле.
   final ProfileScreenState state;
-  final VoidCallback? onBack,
-      onEdit,
-      onCreate,
-      onRecent,
-      onSettings,
-      onAbout,
-      onContact;
+
+  /// Запрашивает возврат; переход выполняет вызывающая сторона.
+  final VoidCallback? onBack;
+
+  /// Запрашивает открытие редактирования.
+  final VoidCallback? onEdit;
+
+  /// Запрашивает создание турнира.
+  final VoidCallback? onCreate;
+
+  /// Запрашивает открытие записи о последнем турнире.
+  final VoidCallback? onRecent;
+
+  /// Запрашивает открытие указанного раздела приложения.
+  final VoidCallback? onSettings;
+
+  /// Запрашивает открытие указанного раздела приложения.
+  final VoidCallback? onAbout;
+
+  /// Запрашивает открытие указанного раздела приложения.
+  final VoidCallback? onContact;
   @override
   Widget build(BuildContext context) {
     final appearance = ProfileScreenTheme.of(context),

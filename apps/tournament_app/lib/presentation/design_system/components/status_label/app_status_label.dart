@@ -3,7 +3,9 @@ import 'package:tournament_app/presentation/design_system/components/status_labe
 export 'package:tournament_app/presentation/design_system/components/status_label/app_status_label_theme.dart'
     show AppStatusKind, AppStatusTone;
 
+/// Показывает типизированный статус с подписью и визуальным акцентом.
 class AppStatusLabel extends StatelessWidget {
+  /// Создаёт метку локализованного статуса с выбранной ролью и цветовым тоном.
   const AppStatusLabel({
     required this.text,
     this.textAlign,
@@ -11,9 +13,17 @@ class AppStatusLabel extends StatelessWidget {
     this.tone = AppStatusTone.accent,
     super.key,
   });
+
+  /// Подготовленная подпись статуса. Компонент не вычисляет её по типу.
   final String text;
+
+  /// Переопределяет выравнивание текста для встроенных вариантов метки.
   final TextAlign? textAlign;
+
+  /// Визуальный формат текущего события, итога или очков.
   final AppStatusKind kind;
+
+  /// Тон метки, позволяющий обозначить нейтральный акцент или ошибку.
   final AppStatusTone tone;
   @override
   Widget build(BuildContext context) {

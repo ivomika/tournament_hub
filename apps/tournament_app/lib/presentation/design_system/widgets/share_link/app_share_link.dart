@@ -4,8 +4,9 @@ import 'package:tournament_app/presentation/design_system/components/button/app_
 import 'package:tournament_app/presentation/design_system/components/button/app_button_theme.dart';
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_glyph.dart';
 
-/// Displays supplied address and delegates copy intent; no Clipboard/service access.
+/// Показывает адрес подключения и передаёт запрос копирования внешнему обработчику.
 class AppShareLink extends StatelessWidget {
+  /// Принимает подпись назначения адреса и делегирует копирование внешнему обработчику.
   const AppShareLink({
     required this.role,
     required this.address,
@@ -14,9 +15,22 @@ class AppShareLink extends StatelessWidget {
     this.copyFocusNode,
     super.key,
   });
-  final String role, address, copyLabel;
+
+  /// Подпись роли, для которой предназначен адрес подключения.
+  final String role;
+
+  /// Адрес, который отображается пользователю в качестве данных.
+  final String address;
+
+  /// Локализованное название кнопки копирования.
+  final String copyLabel;
+
+  /// Запрашивает копирование адреса. При null действие недоступно.
   final VoidCallback? onCopy;
+
+  /// Внешний узел фокуса кнопки копирования.
   final FocusNode? copyFocusNode;
+
   @override
   Widget build(BuildContext context) {
     final appearance = AppShareLinkTheme.of(context);

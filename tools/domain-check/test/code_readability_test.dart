@@ -14,7 +14,7 @@ abstract final class _ReadabilityTests {
       String name,
       String source,
       String? rule, {
-      String path = 'lib/domain/example.dart',
+      String path = 'lib/domain/example/models/example.dart',
       int? line,
     }) {
       cases.add((

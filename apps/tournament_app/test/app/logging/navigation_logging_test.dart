@@ -1,18 +1,17 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tournament_app/app/logging/app_loggers.dart';
-import 'package:tournament_app/app/navigation/navigation_context.dart';
-import 'package:tournament_app/app/navigation/navigation_coordinator.dart';
-import 'package:tournament_app/app/navigation/navigation_effect.dart';
-import 'package:tournament_app/app/navigation/navigation_effect_executor.dart';
-import 'package:tournament_app/app/navigation/navigation_execution_result.dart';
-import 'package:tournament_app/app/navigation/navigation_guard.dart';
-import 'package:tournament_app/app/routing/app_routes.dart';
-import 'package:tournament_app/domain/logging/log_event.dart';
-import 'package:tournament_app/domain/logging/log_record.dart';
-import 'package:tournament_app/domain/logging/navigation_log_event.dart';
-import 'package:tournament_app/infrastructure/logging/log_sink.dart';
+import 'package:tournament_app/app/composition/dependencies/app_loggers.dart';
+import 'package:tournament_app/app/navigation/coordination/navigation_context.dart';
+import 'package:tournament_app/app/navigation/coordination/navigation_coordinator.dart';
+import 'package:tournament_app/app/navigation/coordination/navigation_entry_id.dart';
+import 'package:tournament_app/app/navigation/effects/navigation_effect.dart';
+import 'package:tournament_app/app/navigation/effects/navigation_effect_executor.dart';
+import 'package:tournament_app/app/navigation/effects/navigation_execution_result.dart';
+import 'package:tournament_app/app/navigation/guards/navigation_guard.dart';
+import 'package:tournament_app/app/navigation/routes/app_routes.dart';
+import 'package:tournament_app/domain/domain.dart';
+import 'package:tournament_app/infrastructure/base/logging/contract/log_sink.dart';
 import 'package:tournament_app/presentation/navigation/navigation_feedback.dart';
 import 'package:tournament_app/presentation/navigation/navigation_intent.dart';
 

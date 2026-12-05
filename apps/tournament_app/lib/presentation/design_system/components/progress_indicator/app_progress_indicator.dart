@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:m3e_progress_indicator/m3e_progress_indicator.dart';
 import 'package:tournament_app/presentation/design_system/components/progress_indicator/app_progress_indicator_theme.dart';
 
-/// Presentation adapter to M3 Expressive; no package types in the public API.
+/// Показывает волнистый индикатор ожидания. При отключённых системных анимациях отображает статичное значение из темы.
 class AppProgressIndicator extends StatelessWidget {
+  /// Создаёт индикатор неопределённого ожидания с локализованным описанием.
   const AppProgressIndicator({required this.semanticLabel, super.key});
+
+  /// Локализованное описание операции ожидания для программы чтения с экрана.
   final String semanticLabel;
   @override
   Widget build(BuildContext context) {

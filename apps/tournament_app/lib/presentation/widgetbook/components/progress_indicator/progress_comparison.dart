@@ -3,7 +3,9 @@ import 'package:tournament_app/presentation/widgetbook/components/progress_indic
 import 'package:tournament_app/presentation/widgetbook/comparison/comparison_spec.dart';
 import 'package:tournament_app/presentation/widgetbook/visual_viewport.dart';
 
+/// Задаёт измеряемые состояния индикатора хода операции для сравнения с прототипом.
 abstract final class ProgressComparison {
+  /// Сценарии и контрольные параметры сравнения этого элемента с прототипом.
   static final spec = ComparisonSpec(
     component: 'progress-indicator',
     title: 'Material3 ProgressIndicator · утверждённое отличие от HTML',

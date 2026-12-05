@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+/// Семантические цветовые роли для сообщений о состоянии.
 class AppStatusColors extends ThemeExtension<AppStatusColors> {
+  /// Создаёт набор с явно переданными параметрами для установки в теме.
   const AppStatusColors({
     required this.success,
     required this.successContainer,
@@ -12,14 +14,32 @@ class AppStatusColors extends ThemeExtension<AppStatusColors> {
     required this.characterFan,
     required this.characterStorm,
   });
+
+  /// Акцентный цвет для успешного исхода.
   final Color success;
+
+  /// Фоновый цвет контейнера для успешного исхода.
   final Color successContainer;
+
+  /// Текст и иконки поверх контейнера успеха.
   final Color onSuccessContainer;
+
+  /// Акцентный цвет для предупреждения.
   final Color warning;
+
+  /// Фоновый цвет контейнера для предупреждения.
   final Color warningContainer;
+
+  /// Текст и иконки поверх контейнера предупреждения.
   final Color onWarningContainer;
+
+  /// Голубой акцент для портрета персонажа.
   final Color characterIce;
+
+  /// Сиреневый акцент для портрета персонажа.
   final Color characterFan;
+
+  /// Бирюзовый акцент для портрета персонажа.
   final Color characterStorm;
   @override
   AppStatusColors copyWith({

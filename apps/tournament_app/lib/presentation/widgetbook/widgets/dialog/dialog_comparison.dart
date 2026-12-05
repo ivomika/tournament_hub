@@ -4,7 +4,9 @@ import 'package:tournament_app/presentation/widgetbook/widgets/dialog/dialog_fix
 import 'package:tournament_app/presentation/widgetbook/comparison/comparison_spec.dart';
 import 'package:tournament_app/presentation/widgetbook/visual_viewport.dart';
 
+/// Задаёт измеряемые состояния диалога подтверждения для сравнения с прототипом.
 abstract final class DialogComparison {
+  /// Сценарии и контрольные параметры сравнения этого элемента с прототипом.
   static final spec = ComparisonSpec(
     component: 'dialog',
     title: 'AppDialog',

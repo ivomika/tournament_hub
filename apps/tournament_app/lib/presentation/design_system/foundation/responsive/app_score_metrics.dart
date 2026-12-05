@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 
+/// Размеры и пропорции отображения счёта матча.
 class AppScoreMetrics extends ThemeExtension<AppScoreMetrics> {
+  /// Создаёт набор с явно переданными параметрами для установки в теме.
   const AppScoreMetrics({required this.desktopSize, required this.lineHeight});
+
+  /// Размер широкого режима для компоновки и отображения.
   final double desktopSize, lineHeight;
   @override
   AppScoreMetrics copyWith({double? desktopSize, double? lineHeight}) =>

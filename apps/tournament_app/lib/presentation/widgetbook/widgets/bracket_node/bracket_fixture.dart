@@ -2,15 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/design_system/widgets/bracket_node/app_bracket_node.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
 
+/// Показывает воспроизводимое состояние узла турнирной сетки при заданных входных данных.
 class BracketFixture extends StatelessWidget {
+  /// Создаёт воспроизводимый образец узла турнирной сетки для визуального сценария.
   const BracketFixture({
     this.state = AppBracketState.ready,
     this.disabled = false,
     this.long = false,
     super.key,
   });
+
+  /// Готовые данные отображения для построения текущего состояния.
   final AppBracketState state;
-  final bool disabled, long;
+
+  /// Блокирует действия элемента и включает неактивное оформление.
+  final bool disabled;
+
+  /// Подставляет длинное имя первого участника. В незаполненном узле показана заглушка.
+  final bool long;
   void _open() {}
   AppBracketSlot _resolveFirst(FoundationLocalizations localizations) {
     if (state == AppBracketState.pending) {

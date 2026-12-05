@@ -8,9 +8,9 @@ R-003.i проверяется в два этапа. Синтаксическа�
 
 ## Контракт
 
-Import, export, part, part of и conditional-ветви допускают только package/dart URI. Внутренние package-ссылки проверяются на существование файла, допустимое имя слоя и разрешённое направление зависимости: app → все слои; domain → domain; infrastructure → infrastructure/domain; presentation → presentation/domain. Обратные зависимости к entrypoints запрещены.
+Import, export, part, part of и conditional-ветви используют package/dart URI. Проверяются существование файла, допустимый слой и направление зависимости. App может связывать все слои, infrastructure импортирует domain и platform, presentation импортирует domain. Внутренние импорты слоя разрешены. Доступ к domain из других слоёв проходит через `domain/domain.dart`. [Матрица зависимостей](../architecture/layer-boundaries.md)
 
-В корне lib разрешены main.dart и main_*.dart; их внутренние imports ведут только в app. Остальные файлы находятся в одном из четырёх слоёв. Checker не требует создавать пока пустые слои и не подтверждает, что entrypoint действительно вызывает bootstrap: это review по R-003.a.
+В корне lib разрешены main.dart и main_*.dart. Их внутренние импорты ведут только в app. Остальные файлы находятся в одном из пяти слоёв. Вызов bootstrap из точки входа проверяется при ревью.
 
 Test может использовать все runtime-слои через package URI. Package URI всегда относится к lib, а не к test. Относительные импорты между тестовыми helpers также запрещены: для общих тестовых helpers нужен самостоятельный Dart-пакет либо отдельное документированное решение; checker не придумывает несуществующий package-путь к test.
 
@@ -20,7 +20,7 @@ Domain допускает dart:core, async, collection, convert, math и typed_d
 
 ## Границы
 
-Тест обнаруживает структурные зависимости и ошибочные директории, а не все нарушения архитектуры. Он не анализирует бизнес-правила в теле методов, DI-вызовы, публичные SDK-типы и непрямое поведение внешних пакетов. Generated Dart-файлы не исключаются. Единственное узкое решение для штатного gen-l10n: sibling import между foundation_localizations.dart и foundation_localizations_ru.dart в presentation/l10n/generated нормализуется в package URI и проверяется обычным способом. Другие relative URI и part не допускаются.
+Чекер проверяет зависимости, размещение и часть синтаксических контрактов. Бизнес-правила, DI, публичные SDK-типы и непрямое поведение внешних пакетов проверяются при ревью. Для генераторов проверяются точные относительные связи: sibling import двух файлов локализации в `presentation/l10n/generated` и парные `part`/`part of` файлов `app_routes.dart` и `app_routes.g.dart` в `app/navigation/routes`. Для остальных связей требуется package/dart URI.
 
 Ошибки выводятся с файлом, строкой и rule ID; любой finding даёт ненулевой exit code. Синтаксические ошибки Dart и неизвестные URI также приводят к отказу. Анализ не исполняет код приложения.
 

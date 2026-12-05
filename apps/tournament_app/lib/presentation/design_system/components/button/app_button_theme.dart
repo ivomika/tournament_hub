@@ -9,21 +9,45 @@ import 'package:tournament_app/presentation/design_system/foundation/borders/app
 import 'package:tournament_app/presentation/design_system/foundation/elevation/app_elevation.dart';
 import 'package:tournament_app/presentation/design_system/foundation/typography/app_type_roles.dart';
 
+/// Визуальная роль кнопки, определяющая её размеры, геометрию и цвета состояний.
 enum AppButtonKind {
+  /// Основное действие с акцентной заливкой.
   primary,
+
+  /// Ненавязчивое действие в виде текстовой ссылки.
   textLink,
+
+  /// Дополнительное действие с нейтральным оформлением.
   secondary,
+
+  /// Текстовое действие с оформлением опасной операции.
   destructive,
+
+  /// Компактное круглое действие с иконкой.
   icon,
+
+  /// Круглое действие с иконкой и акцентной заливкой.
   accentIcon,
+
+  /// Круглое действие удаления с усилением предупреждающего цвета при наведении.
   removeIcon,
+
+  /// Действие удаления, показанное за сдвинутой строкой.
   removeSwipe,
+
+  /// Опасное подтверждение в диалоге.
   dialogDestructive,
+
+  /// Отмена диалога с нейтральным оформлением.
   dialogCancel,
+
+  /// Круглое действие публикации или копирования ссылки.
   shareIcon,
 }
 
+/// Оформление кнопки, вычисленное для её роли и интерактивного состояния.
 class AppButtonTheme {
+  /// Создаёт согласованное оформление кнопки, включая рамку клавиатурного фокуса.
   const AppButtonTheme({
     required this.half,
     required this.height,
@@ -42,6 +66,8 @@ class AppButtonTheme {
     required this.focusWidth,
     required this.focusOffset,
   });
+
+  /// Вычисляет оформление по теме приложения, состоянию и варианту. Подпись учитывается при выборе ширины действия удаления.
   factory AppButtonTheme.of(
     BuildContext context,
     AppButtonKind kind,
@@ -266,14 +292,51 @@ class AppButtonTheme {
     return shape.pill;
   }
 
-  final double half, height, gap, focusWidth, focusOffset;
+  /// Коэффициент одной второй для вычисления половины размера или толщины.
+  final double half;
+
+  /// Высота элемента в логических пикселях.
+  final double height;
+
+  /// Расстояние между соседними частями элемента в логических пикселях.
+  final double gap;
+
+  /// Толщина индикатора клавиатурного фокуса в логических пикселях.
+  final double focusWidth;
+
+  /// Расстояние от формы элемента до индикатора клавиатурного фокуса.
+  final double focusOffset;
+
+  /// Фиксированная ширина элемента в логических пикселях. При null определяется компоновкой.
   final double? width;
+
+  /// Внутренние отступы между краем элемента и его содержимым.
   final EdgeInsets padding;
-  final Color background, foreground, focusColor;
+
+  /// Цвет подложки элемента.
+  final Color background;
+
+  /// Цвет текста и других элементов переднего плана с учётом контраста подложки.
+  final Color foreground;
+
+  /// Цвет индикатора клавиатурного фокуса.
+  final Color focusColor;
+
+  /// Стиль подписи кнопки с учётом её роли и доступности.
   final TextStyle text;
+
+  /// Скругления внешних углов элемента.
   final BorderRadius radius;
+
+  /// Выбирает круглую форму и компоновку действия с иконкой.
   final bool circular;
+
+  /// Выравнивание текста и иконки вдоль основной оси кнопки.
   final MainAxisAlignment justify;
+
+  /// Выравнивание текста и иконки поперёк основной оси кнопки.
   final CrossAxisAlignment cross;
+
+  /// Тени подложки кнопки. Пустой список оставляет её без тени.
   final List<BoxShadow> shadows;
 }

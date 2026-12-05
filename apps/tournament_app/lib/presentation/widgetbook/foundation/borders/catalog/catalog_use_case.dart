@@ -6,28 +6,33 @@ import 'package:tournament_app/presentation/design_system/foundation/shape/app_s
 import 'package:tournament_app/presentation/design_system/foundation/spacing/app_spacing.dart';
 import 'package:tournament_app/presentation/design_system/foundation/typography/app_text_styles.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
+part 'package:tournament_app/presentation/widgetbook/foundation/borders/catalog/border_catalog_fixture.dart';
 
-enum BorderSample { decorative, selected, error, focus }
+/// Поддерживаемые варианты образцов обводки и их визуальное назначение.
+enum BorderSample {
+  /// Обводка, не обозначающая состояние или действие.
+  decorative,
 
+  /// Обводка, указывающая на выбранный элемент.
+  selected,
+
+  /// Операция завершилась ошибкой и выводит сообщение.
+  error,
+
+  /// Контур, показывающий клавиатурный фокус.
+  focus,
+}
+
+/// Сценарий Widgetbook, создающий фиксированное состояние для каталога.
 final bordersCatalogUseCase = WidgetbookUseCase(
   name: 'Border roles / selected / error',
   builder: BordersCatalogUseCase.build,
 );
 
+/// Регистрирует в Widgetbook отдельное демонстрационное состояние образцов обводки.
 abstract final class BordersCatalogUseCase {
+  /// Создаёт экземпляр образцов обводки для предпросмотра.
   static Widget build(BuildContext context) => const BorderCatalogFixture();
-}
-
-class BorderCatalogFixture extends StatelessWidget {
-  const BorderCatalogFixture({super.key});
-  @override
-  Widget build(BuildContext context) => Wrap(
-    spacing: Theme.of(context).extension<AppSpacing>()!.space16,
-    runSpacing: Theme.of(context).extension<AppSpacing>()!.space16,
-    children: [
-      for (final sample in BorderSample.values) _BorderSample(sample: sample),
-    ],
-  );
 }
 
 class _BorderSample extends StatelessWidget {

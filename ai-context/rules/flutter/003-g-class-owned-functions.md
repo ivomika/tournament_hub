@@ -22,4 +22,4 @@
 
 ## Проверка
 
-Для go_router_builder4.5.3 разрешены только generated top-level getters $appRoutes, $homeRoute и $bootstrapRoute в lib/app/routing/app_routes.g.dart при part of 'app_routes.dart'. Это фиксированная пара владельца/генерации задачи106; произвольные функции/другие файлы не освобождаются. Новый route root требует обновления точного списка и tests; generated код не редактируется вручную.
+Для go_router_builder4.5.3 разрешены только generated top-level getters $appRoutes, $homeRoute и $bootstrapRoute в lib/app/navigation/routes/app_routes.g.dart при part of 'app_routes.dart'. Это фиксированная пара владельца/генерации задачи106; произвольные функции/другие файлы не освобождаются. Новый route root требует обновления точного списка и tests; generated код не редактируется вручную.

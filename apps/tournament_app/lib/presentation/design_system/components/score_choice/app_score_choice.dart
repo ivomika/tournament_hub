@@ -1,15 +1,13 @@
+import 'package:tournament_app/presentation/design_system/components/score_choice/app_score_option.dart';
 import 'package:tournament_app/presentation/design_system/foundation/borders/app_focus_ring_painter.dart';
 import 'package:tournament_app/presentation/design_system/foundation/borders/app_focus_ring_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/design_system/components/score_choice/app_score_choice_theme.dart';
+export 'package:tournament_app/presentation/design_system/components/score_choice/app_score_option.dart';
 
-class AppScoreOption<T extends Object> {
-  const AppScoreOption({required this.value, required this.label});
-  final T value;
-  final String label;
-}
-
+/// Отображает варианты счёта и передаёт выбор в типизированном виде владельцу состояния.
 class AppScoreChoice<T extends Object> extends StatelessWidget {
+  /// Создаёт набор вариантов счёта с текущим выбором и обработчиком изменения.
   const AppScoreChoice({
     required this.label,
     required this.options,
@@ -17,9 +15,17 @@ class AppScoreChoice<T extends Object> extends StatelessWidget {
     required this.onChanged,
     super.key,
   });
+
+  /// Локализованная подпись элемента, передаваемая вызывающим экраном.
   final String label;
+
+  /// Варианты в порядке отображения. Значения служат ключами для выбора.
   final List<AppScoreOption<T>> options;
+
+  /// Текущее значение, переданное владельцем состояния.
   final T value;
+
+  /// Получает новое значение. При null элемент остаётся доступным только для отображения.
   final ValueChanged<T>? onChanged;
   @override
   Widget build(BuildContext context) {

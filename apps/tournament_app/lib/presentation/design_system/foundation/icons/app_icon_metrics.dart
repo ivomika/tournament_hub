@@ -2,7 +2,9 @@ import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/material.dart';
 
+/// Размеры иконок для стандартных и увеличенных действий.
 class AppIconMetrics extends ThemeExtension<AppIconMetrics> {
+  /// Создаёт набор с явно переданными параметрами для установки в теме.
   const AppIconMetrics({
     required this.small,
     required this.medium,
@@ -11,11 +13,23 @@ class AppIconMetrics extends ThemeExtension<AppIconMetrics> {
     required this.display,
     required this.hero,
   });
+
+  /// Размер для плотного интерфейса.
   final double small;
+
+  /// Размер для элемента со средним визуальным весом.
   final double medium;
+
+  /// Размер для обычного элемента управления.
   final double standard;
+
+  /// Размер для крупного действия.
   final double large;
+
+  /// Размер для иконки с максимальным визуальным приоритетом.
   final double display;
+
+  /// Размер для иконки в центре главного блока.
   final double hero;
   @override
   AppIconMetrics copyWith({

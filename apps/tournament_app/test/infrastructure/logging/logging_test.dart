@@ -1,18 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tournament_app/app/logging/app_loggers.dart';
-import 'package:tournament_app/domain/logging/log_level.dart';
-import 'package:tournament_app/domain/logging/log_record.dart';
-import 'package:tournament_app/domain/logging/log_scope.dart';
-import 'package:tournament_app/domain/logging/log_submission_result.dart';
-import 'package:tournament_app/domain/logging/navigation_log_event.dart';
-import 'package:tournament_app/domain/logging/navigation_logger.dart';
-import 'package:tournament_app/domain/logging/network_log_event.dart';
-import 'package:tournament_app/domain/logging/network_logger.dart';
-import 'package:tournament_app/infrastructure/logging/log_sink.dart';
-import 'package:tournament_app/infrastructure/logging/print_log_sink.dart';
-import 'package:tournament_app/infrastructure/logging/sink_logger.dart';
+import 'package:tournament_app/domain/domain.dart';
+import 'package:tournament_app/app/composition/dependencies/app_loggers.dart';
+import 'package:tournament_app/infrastructure/base/logging/contract/log_sink.dart';
+import 'package:tournament_app/infrastructure/base/logging/adapters/print_log_sink_adapter.dart';
+import 'package:tournament_app/infrastructure/base/logging/adapters/sink_logger_adapter.dart';
 
 void main() => _LoggingTests.run();
 
@@ -108,7 +101,10 @@ abstract final class _LoggingTests {
 
   static void _metadata() {
     final sink = _RecordingSink();
-    final logger = SinkLogger<NetworkLogEvent>(sink: sink, clock: _Clock.now);
+    final logger = SinkLoggerAdapter<NetworkLogEvent>(
+      sink: sink,
+      clock: _Clock.now,
+    );
     final error = StateError('connection unavailable');
     final stackTrace = StackTrace.current;
     final result = logger.log(
@@ -131,7 +127,7 @@ abstract final class _LoggingTests {
 
   static void _levels() {
     final sink = _RecordingSink();
-    final logger = SinkLogger<NavigationLogEvent>(sink: sink);
+    final logger = SinkLoggerAdapter<NavigationLogEvent>(sink: sink);
     for (final level in LogLevel.values) {
       logger.log(NavigationLogEvent.requested, level: level);
     }
@@ -154,7 +150,7 @@ abstract final class _LoggingTests {
   static void _sinkFailure() {
     final error = StateError('sink failure');
     final sink = _RecordingSink(failure: error);
-    final logger = SinkLogger<NavigationLogEvent>(sink: sink);
+    final logger = SinkLoggerAdapter<NavigationLogEvent>(sink: sink);
     final rejected = logger.log(NavigationLogEvent.requested) as LogRejected;
     expect(rejected.error, same(error));
     expect(rejected.stackTrace, isA<StackTrace>());
@@ -183,15 +179,18 @@ abstract final class _LoggingTests {
 
   static void _clockFailure() {
     final sink = _RecordingSink();
-    final logger = SinkLogger<NetworkLogEvent>(sink: sink, clock: _Clock.fail);
+    final logger = SinkLoggerAdapter<NetworkLogEvent>(
+      sink: sink,
+      clock: _Clock.fail,
+    );
     expect(logger.log(NetworkLogEvent.requestStarted), isA<LogRejected>());
     expect(sink.calls, 0);
   }
 
   static void _console() {
     final capture = _ConsoleCapture();
-    final logger = SinkLogger<NavigationLogEvent>(
-      sink: const PrintLogSink(),
+    final logger = SinkLoggerAdapter<NavigationLogEvent>(
+      sink: const PrintLogSinkAdapter(),
       clock: _Clock.now,
     );
     capture.run(
@@ -208,8 +207,8 @@ abstract final class _LoggingTests {
 
   static void _consoleError() {
     final capture = _ConsoleCapture();
-    final logger = SinkLogger<NetworkLogEvent>(
-      sink: const PrintLogSink(),
+    final logger = SinkLoggerAdapter<NetworkLogEvent>(
+      sink: const PrintLogSinkAdapter(),
       clock: _Clock.now,
     );
     final stackTrace = StackTrace.fromString('logging-test-stack');
@@ -241,8 +240,8 @@ abstract final class _LoggingTests {
 
   static void _consoleFrame() {
     final capture = _ConsoleCapture();
-    final logger = SinkLogger<NavigationLogEvent>(
-      sink: const PrintLogSink(),
+    final logger = SinkLoggerAdapter<NavigationLogEvent>(
+      sink: const PrintLogSinkAdapter(),
       clock: _Clock.now,
     );
     capture.run(
@@ -266,8 +265,8 @@ abstract final class _LoggingTests {
 
   static void _multiline() {
     final capture = _ConsoleCapture();
-    final logger = SinkLogger<NetworkLogEvent>(
-      sink: const PrintLogSink(),
+    final logger = SinkLoggerAdapter<NetworkLogEvent>(
+      sink: const PrintLogSinkAdapter(),
       clock: _Clock.now,
     );
     capture.run(
@@ -289,7 +288,9 @@ abstract final class _LoggingTests {
 
   static void _formatFailure() {
     final capture = _ConsoleCapture();
-    final logger = SinkLogger<NetworkLogEvent>(sink: const PrintLogSink());
+    final logger = SinkLoggerAdapter<NetworkLogEvent>(
+      sink: const PrintLogSinkAdapter(),
+    );
     LogSubmissionResult? result;
     capture.run(() {
       result = logger.log(

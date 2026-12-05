@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 import 'dart:ui' show lerpDouble;
 
+/// Применяемые экранами токены композиции, типографики и адаптивной геометрии.
 class AppScreenMetrics extends ThemeExtension<AppScreenMetrics> {
+  /// Создаёт набор с явно переданными параметрами для установки в теме.
   const AppScreenMetrics({
     required this.start,
     required this.stretch,
@@ -94,93 +96,269 @@ class AppScreenMetrics extends ThemeExtension<AppScreenMetrics> {
     required this.brandHeight,
     required this.formWidth,
   });
+
+  /// Выравнивает содержимое к началу поперечной оси.
   final CrossAxisAlignment start;
+
+  /// Растягивает дочерние элементы на доступную ширину поперечной оси.
   final CrossAxisAlignment stretch;
+
+  /// Центрирует дочерние элементы по поперечной оси.
   final CrossAxisAlignment centerCross;
+
+  /// Центрирует группу по основной оси.
   final MainAxisAlignment centerMain;
+
+  /// Размещает группу у начала основной оси.
   final MainAxisAlignment startMain;
+
+  /// Распределяет свободное место между элементами без крайних отступов.
   final MainAxisAlignment spaceBetween;
+
+  /// Привязка к геометрическому центру области.
   final Alignment centerAlign;
+
+  /// Привязка к середине нижнего края области.
   final Alignment bottomAlign;
+
+  /// Привязка к середине правого края области.
   final Alignment rightAlign;
+
+  /// Привязка к верхнему левому углу области.
   final Alignment topLeft;
+
+  /// Ограничивает размер по основной оси фактическим содержимым.
   final MainAxisSize min;
+
+  /// Занимает весь доступный размер по основной оси.
   final MainAxisSize max;
+
+  /// Центрирует строку внутри доступной ширины.
   final TextAlign centerText;
+
+  /// Выравнивает текст к левому краю.
   final TextAlign leftText;
+
+  /// Число колонок для сетки.
   final int gridColumns;
+
+  /// Число колонок для вертикальной раскладки.
   final int stackColumns;
+
+  /// Относительная доля свободного пространства для широкой панели композиции.
   final int widePaneFlex;
+
+  /// Относительная доля свободного пространства для узкой панели композиции.
   final int narrowPaneFlex;
+
+  /// Минимальная высота контента на широком экране в логических пикселях.
   final double desktopContentMinHeight;
+
+  /// Шаг фоновой сетки в логических пикселях.
   final double bracketGrid;
+
+  /// Размер отметки фоновой сетки.
   final double bracketDot;
+
+  /// Толщина соединительной линии между матчами.
   final double bracketStroke;
+
+  /// Минимальный пользовательский масштаб турнирной сетки.
   final double bracketScaleMin;
+
+  /// Максимальный пользовательский масштаб турнирной сетки.
   final double bracketScaleMax;
+
+  /// Изменение масштаба сетки за одно нажатие.
   final double bracketScaleStep;
+
+  /// Половина ширины узла для расчёта его горизонтальных координат.
   final double bracketNodeHalf;
+
+  /// Половина высоты узла для расчёта его вертикальных координат.
   final double bracketNodeHalfHeight;
+
+  /// Размер портрета участника для участника на экране результата в широкой раскладке.
   final double resultDesktopAvatar;
+
+  /// Ширина содержимого экрана результата в логических пикселях.
   final double resultContentWidth;
+
+  /// Коэффициент при расчёте геометрии для области исхода матча.
   final double resultOutcomeFactor;
+
+  /// Размер портрета участника для чемпиона в широкой раскладке.
   final double championDesktopAvatar;
+
+  /// Размер портрета участника для чемпиона в мобильной раскладке.
   final double championMobileAvatar;
+
+  /// Размер имени чемпиона в широкой раскладке для компоновки и отображения.
   final double championDesktopNameSize;
+
+  /// Размер имени чемпиона в мобильной раскладке для компоновки и отображения.
   final double championMobileNameSize;
+
+  /// Высота экрана чемпиона в логических пикселях.
   final double championHeight;
+
+  /// Размер заголовка блока о турнире на экране чемпиона для компоновки и отображения.
   final double championContextTitleSize;
+
+  /// Высота выделенной строки рейтинга в логических пикселях.
   final double rankFeaturedHeight;
+
+  /// Высота обычной строки рейтинга в логических пикселях.
   final double rankRegularHeight;
+
+  /// Размер имени в выделенной строке рейтинга.
   final double rankFeaturedName;
+
+  /// Размер значения в выделенной строке рейтинга.
   final double rankFeaturedValue;
+
+  /// Размер заголовка блока о турнире на экране итогов для компоновки и отображения.
   final double resultsContextTitleSize;
+
+  /// Размер логотипа экрана для компоновки и отображения.
   final double screenBrandSize;
+
+  /// Множитель высоты строки для логотипа экрана.
   final double screenBrandLine;
+
+  /// Межбуквенный интервал для логотипа экрана.
   final double screenBrandTracking;
+
+  /// Размер имени участника матча в широкой раскладке для компоновки и отображения.
   final double matchDesktopNameSize;
+
+  /// Коэффициент при расчёте геометрии для имени участника матча в мобильной раскладке.
   final double matchMobileNameFactor;
+
+  /// Размер портрета участника для участника матча в широкой раскладке.
   final double matchDesktopAvatar;
+
+  /// Размер портрета участника для участника матча в мобильной раскладке.
   final double matchMobileAvatar;
+
+  /// Ширина модальной нижней панели в логических пикселях.
   final double modalSheetWidth;
+
+  /// Ограничивающий отступ для края окна при размещении модального содержимого.
   final double modalViewportInset;
+
+  /// Высота модального окна в мобильной раскладке в логических пикселях.
   final double modalMobileMinHeight;
+
+  /// Высота панели турнира над составом участников в логических пикселях.
   final double rosterContextHeight;
+
+  /// Высота выделенного блока истории в логических пикселях.
   final double historyFeatureHeight;
+
+  /// Высота карточки турнира в истории в логических пикселях.
   final double historyCardHeight;
+
+  /// Высота главной карточки истории в логических пикселях.
   final double historyProminentHeight;
+
+  /// Высота строки версии на экране «О приложении» в логических пикселях.
   final double aboutVersionHeight;
+
+  /// Высота строки правил на экране «О приложении» в логических пикселях.
   final double aboutRulesHeight;
+
+  /// Высота экрана «О приложении» в логических пикселях.
   final double aboutHeight;
+
+  /// Высота настроек в логических пикселях.
   final double settingsHeight;
+
+  /// Размер главного блока дополнительной области для компоновки и отображения.
   final double secondaryHeroSize;
+
+  /// Ширина простого экрана в логических пикселях.
   final double simpleWidth;
+
+  /// Внутренний отступ для простого экрана.
   final double simplePadding;
+
+  /// Относительная доля свободного пространства для вводного блока простого экрана.
   final int simpleIntroFlex;
+
+  /// Относительная доля свободного пространства для формы на простом экране.
   final int simpleFormFlex;
+
+  /// Высота кнопки перехода к профилю в логических пикселях.
   final double profileLinkHeight;
+
+  /// Размер имени профиля для компоновки и отображения.
   final double profileNameSize;
+
+  /// Размер вспомогательного текста на главной для компоновки и отображения.
   final double homeMetaSize;
+
+  /// Относительная доля свободного пространства для основной области главного экрана.
   final int homePrimaryFlex;
+
+  /// Относительная доля свободного пространства для дополнительной области главного экрана.
   final int homeSecondaryFlex;
+
+  /// Ширина заголовка главного экрана в логических пикселях.
   final double homeTitleWidth;
+
+  /// Высота основного действия на главной в логических пикселях.
   final double homeActionHeight;
-  final double bootTop,
-      bootBrandHeight,
-      bootCueHeight,
-      bootFont,
-      bootGap,
-      utilityWidth,
-      utilityHeight,
-      utilityTop,
-      utilityReserve,
-      utilityAction,
-      desktopHero,
-      mobileHero,
-      heroLine,
-      heroTracking,
-      brandHeight,
-      formWidth;
+
+  /// Свободное место над содержимым экрана запуска.
+  final double bootTop;
+
+  /// Высота логотипа на экране запуска в логических пикселях.
+  final double bootBrandHeight;
+
+  /// Высота подсказки на экране запуска в логических пикселях.
+  final double bootCueHeight;
+
+  /// Размер шрифта для экрана запуска.
+  final double bootFont;
+
+  /// Отступ между элементами экрана запуска.
+  final double bootGap;
+
+  /// Ширина кнопки быстрого действия в логических пикселях.
+  final double utilityWidth;
+
+  /// Высота кнопки быстрого действия в логических пикселях.
+  final double utilityHeight;
+
+  /// Верхний отступ быстрого действия от границы композиции.
+  final double utilityTop;
+
+  /// Место, зарезервированное рядом с быстрым действием.
+  final double utilityReserve;
+
+  /// Размер области касания для быстрого действия.
+  final double utilityAction;
+
+  /// Размер центрального акцента на широком экране.
+  final double desktopHero;
+
+  /// Размер центрального акцента на узком экране.
+  final double mobileHero;
+
+  /// Множитель высоты строки для главного блока.
+  final double heroLine;
+
+  /// Межбуквенный интервал для главного блока.
+  final double heroTracking;
+
+  /// Высота логотипа в логических пикселях.
+  final double brandHeight;
+
+  /// Ширина формы в логических пикселях.
+  final double formWidth;
+
+  /// Относительная доля свободного пространства для основной области.
   final int primaryFlex, secondaryFlex;
   @override
   AppScreenMetrics copyWith({

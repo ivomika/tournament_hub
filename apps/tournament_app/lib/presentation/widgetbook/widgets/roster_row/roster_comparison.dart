@@ -5,6 +5,7 @@ import 'package:tournament_app/presentation/widgetbook/widgets/roster_row/roster
 import 'package:tournament_app/presentation/widgetbook/comparison/comparison_spec.dart';
 import 'package:tournament_app/presentation/widgetbook/visual_viewport.dart';
 
+/// Задаёт измеряемые состояния строки состава турнира для сравнения с прототипом.
 abstract final class RosterComparison {
   static String _resolveStateName(bool desktop, bool state) {
     if (!state) return 'default';
@@ -18,6 +19,7 @@ abstract final class RosterComparison {
     return 'Revealed';
   }
 
+  /// Сценарии и контрольные параметры сравнения этого элемента с прототипом.
   static final spec = ComparisonSpec(
     component: 'roster-row',
     title: 'Строка участников · AppRosterRow',

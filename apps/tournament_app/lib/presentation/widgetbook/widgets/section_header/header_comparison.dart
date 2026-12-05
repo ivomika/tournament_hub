@@ -3,6 +3,7 @@ import 'package:tournament_app/presentation/widgetbook/widgets/section_header/he
 import 'package:tournament_app/presentation/widgetbook/comparison/comparison_spec.dart';
 import 'package:tournament_app/presentation/widgetbook/visual_viewport.dart';
 
+/// Задаёт измеряемые состояния заголовка секции с действием для сравнения с прототипом.
 abstract final class HeaderComparison {
   static int _resolveSampleIndex(HeaderSample sample) {
     if (sample == HeaderSample.save) return 2;
@@ -10,6 +11,7 @@ abstract final class HeaderComparison {
     return 1;
   }
 
+  /// Сценарии и контрольные параметры сравнения этого элемента с прототипом.
   static final spec = ComparisonSpec(
     component: 'section-header',
     title: 'AppSectionHeader',

@@ -5,6 +5,7 @@ import 'package:tournament_app/presentation/widgetbook/components/metric/metric_
 import 'package:tournament_app/presentation/widgetbook/comparison/comparison_spec.dart';
 import 'package:tournament_app/presentation/widgetbook/visual_viewport.dart';
 
+/// Задаёт измеряемые состояния показателя статистики для сравнения с прототипом.
 abstract final class MetricComparison {
   static String _resolveValue(AppMetricKind kind, bool zero) {
     if (zero) return '0';
@@ -12,6 +13,7 @@ abstract final class MetricComparison {
     return '12';
   }
 
+  /// Сценарии и контрольные параметры сравнения этого элемента с прототипом.
   static final spec = ComparisonSpec(
     component: 'metric',
     title: 'AppMetric',

@@ -5,16 +5,20 @@ import 'package:tournament_app/presentation/l10n/generated/foundation_localizati
 import 'package:tournament_app/presentation/widgetbook/foundation/foundation_scenario_host.dart';
 import 'package:widgetbook/widgetbook.dart';
 
+/// Сценарий Widgetbook, создающий фиксированное состояние для каталога.
 final scalesUseCase = WidgetbookUseCase(
   name: 'Primitive scales',
   builder: PrimitiveScalesPreview.build,
 );
 
+/// Подготавливает варианты палитры для предпросмотра и визуальных проверок.
 abstract final class PrimitiveScalesPreview {
+  /// Создаёт экземпляр палитры для предпросмотра.
   static Widget build(BuildContext context) {
     return const FoundationScenarioHost(child: Builder(builder: buildSamples));
   }
 
+  /// Строит варианты палитры для визуального сравнения.
   static Widget buildSamples(BuildContext context) {
     final strings = FoundationLocalizations.of(context);
     return ColorPalette(

@@ -2,17 +2,19 @@ import 'package:tournament_app/presentation/design_system/components/surface/app
 import 'package:tournament_app/presentation/design_system/components/stage_progress/app_stage_progress.dart';
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
-import 'package:tournament_app/presentation/screens/home/home_screen_state.dart';
+import 'package:tournament_app/presentation/state/home/home_state.dart';
 import 'package:tournament_app/presentation/screens/home/home_screen_theme.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_canvas.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_layout.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_canvas.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_layout.dart';
 import 'package:tournament_app/presentation/design_system/components/button/app_button.dart';
 import 'package:tournament_app/presentation/design_system/components/button/app_button_theme.dart';
 import 'package:tournament_app/presentation/design_system/components/status_label/app_status_label.dart';
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_glyph.dart';
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_icon.dart';
 
+/// Строит представление главного экрана из готовых данных и переданных действий.
 class HomeScreen extends StatelessWidget {
+  /// Связывает данные главного экрана с действиями, переданными владельцем экрана.
   const HomeScreen({
     required this.state,
     required this.onHistory,
@@ -21,15 +23,28 @@ class HomeScreen extends StatelessWidget {
     required this.onContinue,
     super.key,
   });
+
+  /// Данные карточки текущего турнира или признак пустой главной.
   final HomeScreenState state;
-  final VoidCallback? onHistory, onProfile, onCreate, onContinue;
+
+  /// Запрашивает открытие истории турниров.
+  final VoidCallback? onHistory;
+
+  /// Запрашивает открытие профиля.
+  final VoidCallback? onProfile;
+
+  /// Запрашивает создание турнира.
+  final VoidCallback? onCreate;
+
+  /// Запрашивает продолжение текущего сценария.
+  final VoidCallback? onContinue;
   @override
   Widget build(BuildContext context) {
     final appearance = HomeScreenTheme.of(context),
         localizations = FoundationLocalizations.of(context);
-    final active = state.active;
+    final tournamentName = state.tournamentName;
     final Widget? responsiveContent;
-    if (active == null) {
+    if (tournamentName == null) {
       responsiveContent = Stack(
         children: [
           Positioned.fill(
@@ -109,7 +124,7 @@ class HomeScreen extends StatelessWidget {
                       constraints: BoxConstraints(
                         maxWidth: appearance.homeTitleWidth,
                       ),
-                      child: Text(active.name, style: appearance.hero),
+                      child: Text(tournamentName, style: appearance.hero),
                     ),
                   ],
                 ),
@@ -130,10 +145,10 @@ class HomeScreen extends StatelessWidget {
                           mainAxisSize: appearance.min,
                           crossAxisAlignment: appearance.start,
                           children: [
-                            Text(active.formatLabel, style: appearance.meta),
+                            Text(state.formatLabel, style: appearance.meta),
                             SizedBox(height: appearance.small),
                             Text(
-                              active.participantCountLabel,
+                              state.participantCountLabel,
                               style: appearance.meta,
                             ),
                           ],
@@ -147,9 +162,9 @@ class HomeScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: appearance.stretch,
                         children: [
-                          AppStageProgress(highlights: active.stageHighlights),
+                          AppStageProgress(highlights: state.stageHighlights),
                           const Spacer(),
-                          Text(active.stage, style: appearance.stageStyle),
+                          Text(state.stage, style: appearance.stageStyle),
                         ],
                       ),
                     ),
@@ -176,12 +191,12 @@ class HomeScreen extends StatelessWidget {
               children: [
                 AppStatusLabel(text: localizations.screenLive),
                 SizedBox(height: appearance.small),
-                Text(active.name, style: appearance.heading),
+                Text(tournamentName, style: appearance.heading),
                 SizedBox(height: appearance.small),
-                Text(active.formatLabel, style: appearance.muted),
-                Text(active.participantCountLabel, style: appearance.muted),
+                Text(state.formatLabel, style: appearance.muted),
+                Text(state.participantCountLabel, style: appearance.muted),
                 SizedBox(height: appearance.homeGap),
-                Text(active.stage, style: appearance.stageStyle),
+                Text(state.stage, style: appearance.stageStyle),
                 SizedBox(height: appearance.homeGap),
                 AppButton(
                   label: localizations.screenContinue,
@@ -219,7 +234,7 @@ class HomeScreen extends StatelessWidget {
             ],
           ),
           SizedBox(height: appearance.homeGap),
-          if (active != null) ...[
+          if (tournamentName != null) ...[
             Row(
               mainAxisAlignment: appearance.spaceBetween,
               children: [

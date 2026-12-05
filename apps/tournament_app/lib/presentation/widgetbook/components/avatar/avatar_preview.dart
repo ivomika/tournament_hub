@@ -5,8 +5,12 @@ import 'package:tournament_app/presentation/design_system/foundation/spacing/app
 import 'package:tournament_app/presentation/design_system/foundation/theme/theme_extensions.dart';
 import 'package:tournament_app/presentation/widgetbook/foundation/foundation_scenario_host.dart';
 
+/// Подготавливает варианты аватара участника для предпросмотра и визуальных проверок.
 class AvatarPreview extends StatelessWidget {
+  /// Создаёт воспроизводимый образец аватара участника для визуального сценария.
   const AvatarPreview({required this.size, super.key});
+
+  /// Размер элемента в логических пикселях либо вариант размера компонента.
   final AppAvatarSize size;
   @override
   Widget build(BuildContext context) =>

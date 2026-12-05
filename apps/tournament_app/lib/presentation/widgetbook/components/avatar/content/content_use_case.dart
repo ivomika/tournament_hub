@@ -6,12 +6,15 @@ import 'package:tournament_app/presentation/design_system/foundation/theme/theme
 import 'package:tournament_app/presentation/widgetbook/components/avatar/avatar_fixture.dart';
 import 'package:tournament_app/presentation/widgetbook/foundation/foundation_scenario_host.dart';
 
+/// Сценарий Widgetbook, создающий фиксированное состояние для каталога.
 final avatarContentUseCase = WidgetbookUseCase(
   name: 'Данные · пусто, SZ, цвет',
   builder: AvatarContentUseCase.build,
 );
 
+/// Регистрирует в Widgetbook отдельное демонстрационное состояние аватара участника.
 abstract final class AvatarContentUseCase {
+  /// Создаёт экземпляр аватара участника для предпросмотра.
   static Widget build(BuildContext context) =>
       const FoundationScenarioHost(child: _AvatarContent());
 }

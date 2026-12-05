@@ -6,15 +6,24 @@ import 'package:tournament_app/presentation/design_system/foundation/icons/app_g
 import 'package:tournament_app/presentation/design_system/foundation/responsive/app_responsive.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
 
+/// Показывает воспроизводимое состояние элемента навигации при заданных входных данных.
 class NavigationFixture extends StatefulWidget {
+  /// Создаёт воспроизводимый образец элемента навигации для визуального сценария.
   const NavigationFixture({
     this.state,
     this.disabled = false,
     this.long = false,
     super.key,
   });
+
+  /// Готовые данные отображения для построения текущего состояния.
   final WidgetState? state;
-  final bool disabled, long;
+
+  /// Блокирует действия элемента и включает неактивное оформление.
+  final bool disabled;
+
+  /// Подставляет длинное название раздела для проверки размещения в строке навигации.
+  final bool long;
   @override
   State<NavigationFixture> createState() => _NavigationFixtureState();
 }

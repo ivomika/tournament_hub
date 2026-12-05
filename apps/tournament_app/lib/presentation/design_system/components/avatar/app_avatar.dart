@@ -4,6 +4,7 @@ import 'package:tournament_app/presentation/design_system/components/avatar/app_
 
 /// Размер и форма — варианты; инициалы и цвет — presentation данные.
 class AppAvatar extends StatelessWidget {
+  /// Создаёт аватар из готовых инициалов с выбранной формой и размером.
   const AppAvatar({
     required this.initials,
     this.size = AppAvatarSize.large,
@@ -13,11 +14,24 @@ class AppAvatar extends StatelessWidget {
     this.semanticsLabel,
     super.key,
   });
+
+  /// Готовое оформление аватара. Если не передано, вычисляется из текущей темы, размера и формы.
   final AppAvatarTheme? theme;
+
+  /// Подготовленные инициалы, которые компонент показывает без преобразования имени.
   final String initials;
+
+  /// Выбирает сторону аватара, размер букв и скругление плитки.
   final AppAvatarSize size;
+
+  /// Выбирает плитку или круг и цвет инициалов по умолчанию.
   final AppAvatarShape shape;
+
+  /// Переопределение цвета инициалов. При null используется цвет темы аватара.
   final Color? foreground;
+
+  /// Локализованное описание аватара для экранного диктора.
+  /// При отсутствии метки аватар не озвучивает инициалы самостоятельно.
   final String? semanticsLabel;
   @override
   Widget build(BuildContext context) {

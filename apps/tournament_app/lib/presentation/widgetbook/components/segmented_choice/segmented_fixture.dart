@@ -2,17 +2,36 @@ import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/design_system/components/segmented_choice/app_segmented_choice.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
 
-enum SegmentValue { de, se, rr }
+/// Поддерживаемые варианты выбора из видимых вариантов и их визуальное назначение.
+enum SegmentValue {
+  /// Сценарий Double Elimination с верхней и нижней сетками.
+  de,
 
+  /// Сценарий Single Elimination с одной сеткой.
+  se,
+
+  /// Сценарий Round Robin с круговым расписанием.
+  rr,
+}
+
+/// Показывает воспроизводимое состояние выбора из видимых вариантов при заданных входных данных.
 class SegmentedFixture extends StatefulWidget {
+  /// Создаёт воспроизводимый образец выбора из видимых вариантов для визуального сценария.
   const SegmentedFixture({
     this.selected = SegmentValue.de,
     this.disabled = false,
     this.focused = false,
     super.key,
   });
+
+  /// Формат, выбранный в селекторе при открытии примера.
   final SegmentValue selected;
-  final bool disabled, focused;
+
+  /// Блокирует действия элемента и включает неактивное оформление.
+  final bool disabled;
+
+  /// Помещает клавиатурный фокус в селектор при открытии примера.
+  final bool focused;
   @override
   State<SegmentedFixture> createState() => _SegmentedFixtureState();
 }

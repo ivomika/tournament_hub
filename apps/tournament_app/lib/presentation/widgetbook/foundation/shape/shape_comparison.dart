@@ -9,10 +9,29 @@ import 'package:tournament_app/presentation/widgetbook/components/avatar/avatar_
 import 'package:tournament_app/presentation/widgetbook/components/surface/surface_comparison.dart';
 import 'package:tournament_app/presentation/widgetbook/comparison/comparison_spec.dart';
 import 'package:tournament_app/presentation/widgetbook/visual_viewport.dart';
+part 'package:tournament_app/presentation/widgetbook/foundation/shape/shape_sample_fixture.dart';
 
-enum ShapeSample { control, nested, surface, panel, pill }
+/// Поддерживаемые варианты форм поверхностей и их визуальное назначение.
+enum ShapeSample {
+  /// Форма отдельного интерактивного элемента.
+  control,
 
+  /// Форма поверхности, вложенной в основную панель.
+  nested,
+
+  /// Базовая форма самостоятельной поверхности.
+  surface,
+
+  /// Форма крупного блока для группировки содержимого.
+  panel,
+
+  /// Капсульная форма с полностью округлёнными концами.
+  pill,
+}
+
+/// Задаёт измеряемые состояния форм поверхностей для сравнения с прототипом.
 abstract final class ShapeComparison {
+  /// Сценарии и контрольные параметры сравнения этого элемента с прототипом.
   static final spec = ComparisonSpec(
     component: 'shape',
     title: 'Foundation Shape',
@@ -70,45 +89,4 @@ abstract final class ShapeComparison {
     size: AppAvatarSize.large,
     shape: AppAvatarShape.round,
   );
-}
-
-class ShapeSampleFixture extends StatelessWidget {
-  const ShapeSampleFixture({required this.sample, super.key});
-  final ShapeSample sample;
-  @override
-  Widget build(BuildContext context) {
-    final appearance = Theme.of(context),
-        runtimeShape = appearance.extension<AppShape>()!,
-        runtimeFoundationSampleMetrics = appearance
-            .extension<FoundationSampleMetrics>()!;
-    final radius = switch (sample) {
-      ShapeSample.control => runtimeShape.control,
-      ShapeSample.nested => runtimeShape.nested,
-      ShapeSample.surface => runtimeShape.surface,
-      ShapeSample.panel => runtimeShape.panel,
-      ShapeSample.pill => runtimeShape.pill,
-    };
-    return SizedBox.square(
-      dimension: runtimeFoundationSampleMetrics.shapeExtent,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: appearance.colorScheme.surfaceContainerHigh,
-          borderRadius: radius,
-          border: Border.all(
-            color: appearance.colorScheme.outlineVariant,
-            width: appearance.extension<AppBorderMetrics>()!.hairline,
-          ),
-        ),
-        child: Align(
-          alignment: runtimeFoundationSampleMetrics.center,
-          child: Text(
-            FoundationLocalizations.of(context)
-                .foundationMetricValue(radius.topLeft.x),
-            style: AppTextStyles(appearance).caption
-                .copyWith(fontSize: runtimeFoundationSampleMetrics.fontSize),
-          ),
-        ),
-      ),
-    );
-  }
 }

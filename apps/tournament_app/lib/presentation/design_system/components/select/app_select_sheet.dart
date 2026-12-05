@@ -4,8 +4,9 @@ import 'package:tournament_app/presentation/design_system/components/select/app_
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_icon.dart';
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_glyph.dart';
 
-/// The actual mobile open state; callbacks only express selection/close intent.
+/// Показывает раскрытый список в мобильной панели и передаёт выбор и закрытие внешним обработчикам.
 class AppSelectSheet<T extends Object> extends StatelessWidget {
+  /// Создаёт мобильное представление вариантов и передаёт выбор и закрытие вызывающей стороне.
   const AppSelectSheet({
     required this.title,
     required this.description,
@@ -16,10 +17,26 @@ class AppSelectSheet<T extends Object> extends StatelessWidget {
     required this.onClose,
     super.key,
   });
-  final String title, description, closeLabel;
+
+  /// Локализованный заголовок панели выбора.
+  final String title;
+
+  /// Локализованное пояснение перед вариантами.
+  final String description;
+
+  /// Локализованное имя действия закрытия для подсказки и доступности.
+  final String closeLabel;
+
+  /// Варианты в порядке отображения. Значения служат ключами для выбора.
   final List<AppSelectOption<T>> options;
+
+  /// Текущее значение, переданное владельцем состояния.
   final T value;
+
+  /// Получает значение выбранной строки панели.
   final ValueChanged<T> onSelected;
+
+  /// Передаёт владельцу запрос закрытия панели без изменения выбора.
   final VoidCallback onClose;
   @override
   Widget build(BuildContext context) {

@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_layout_theme.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_layout_theme.dart';
 import 'package:tournament_app/presentation/design_system/widgets/identity/app_identity_theme.dart';
 import 'package:tournament_app/presentation/design_system/components/avatar/app_avatar_size.dart';
 import 'package:tournament_app/presentation/design_system/foundation/borders/app_border_metrics.dart';
 import 'package:tournament_app/presentation/design_system/foundation/spacing/app_spacing.dart';
 
+/// Параметры оформления записи истории турнира с датой и победителем.
 class AppHistoryEntryTheme extends AppScreenLayoutTheme {
+  /// Выбирает высоту и оформление карточки с учётом выделенного варианта.
   AppHistoryEntryTheme.of(BuildContext context, bool prominent)
     : super.of(context) {
     final runtimeSpacing = Theme.of(context).extension<AppSpacing>()!,
@@ -47,8 +49,15 @@ class AppHistoryEntryTheme extends AppScreenLayoutTheme {
     }
   }
 
+  /// Минимальная высота элемента в логических пикселях.
   late final double minHeight;
+
+  /// Внутренние отступы между содержимым и краями поверхности.
   late final EdgeInsets padding;
+
+  /// Оформление фоновой поверхности, рамки и скругления элемента.
   late final BoxDecoration decoration;
+
+  /// Тема подписи и аватара участника.
   late final AppIdentityTheme identity;
 }

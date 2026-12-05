@@ -1,133 +1,70 @@
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/widgetbook/visual_viewport.dart';
 
+part 'package:tournament_app/presentation/widgetbook/comparison/comparison_control.dart';
+part 'package:tournament_app/presentation/widgetbook/comparison/comparison_scenario.dart';
+part 'package:tournament_app/presentation/widgetbook/comparison/comparison_expected_failure.dart';
+
+/// Геометрические и визуальные свойства, которые можно измерить в обеих реализациях.
 enum ComparisonProperty {
+  /// Прямоугольник элемента: положение верхнего левого угла, ширина и высота.
   rect,
+
+  /// Координаты центра прямоугольника элемента.
   center,
+
+  /// Ширина измеряемого элемента.
   width,
+
+  /// Высота измеряемого элемента.
   height,
+
+  /// Геометрический размер соответствующей части компонента в логических пикселях.
   fontSize,
+
+  /// Насыщенность шрифта текста.
   fontWeight,
+
+  /// Геометрический размер соответствующей части компонента в логических пикселях.
   lineHeight,
+
+  /// Цвет текста либо переднего плана измеряемого элемента.
   color,
+
+  /// Цвет поверхности измеряемого элемента.
   background,
+
+  /// Радиус скругления углов измеряемого элемента.
   radius,
+
+  /// Геометрический размер соответствующей части компонента в логических пикселях.
   borderWidth,
+
+  /// Цветовой токен темы для соответствующей части компонента.
   borderColor,
+
+  /// Вертикальная координата базовой линии текста.
   baseline,
+
+  /// Геометрический размер соответствующей части компонента в логических пикселях.
   strokeWidth,
+
+  /// Непрозрачность измеряемого элемента в диапазоне от 0 до 1.
   opacity,
 }
 
-/// Technical fixture identifiers/selectors are external capture protocol data.
-enum ComparisonPseudo { before, after }
+/// Псевдоэлементы CSS для измерений частей HTML-компонента.
+enum ComparisonPseudo {
+  /// Измеряет CSS-псевдоэлемент ::before.
+  before,
 
-class ComparisonControl {
-  const ComparisonControl.type({
-    required this.id,
-    required this.webSelector,
-    required Type type,
-    this.withinType,
-    required this.properties,
-    this.index = 0,
-    this.geometryTolerance,
-    this.baselineTolerance,
-    this.textRange = false,
-    this.webPseudo,
-  }) : widgetType = type,
-       text = null;
-  const ComparisonControl.text({
-    required this.id,
-    required this.webSelector,
-    required String value,
-    this.withinType,
-    required this.properties,
-    this.index = 0,
-    this.geometryTolerance,
-    this.baselineTolerance,
-    this.textRange = false,
-    this.webPseudo,
-  }) : text = value,
-       widgetType = null;
-  final String id;
-  final String webSelector;
-  final Type? widgetType;
-  final Type? withinType;
-  final String? text;
-  final int index;
-  final List<ComparisonProperty> properties;
-  final double? geometryTolerance;
-  final double? baselineTolerance;
-  final bool textRange;
-  final ComparisonPseudo? webPseudo;
-  Map<String, Object?> toJson() => {
-    'id': id,
-    'webSelector': webSelector,
-    'properties': properties.map((property) => property.name).toList(),
-    'textRange': textRange,
-    if (webPseudo != null) 'webPseudo': '::${webPseudo!.name}',
-    if (geometryTolerance != null || baselineTolerance != null)
-      'tolerances': {
-        if (geometryTolerance != null) 'geometry': geometryTolerance,
-        if (baselineTolerance != null) 'baseline': baselineTolerance,
-      },
-  };
+  /// Измеряет CSS-псевдоэлемент ::after.
+  after,
 }
 
-class ComparisonScenario {
-  const ComparisonScenario({
-    required this.id,
-    required this.title,
-    required this.viewport,
-    required this.webSelector,
-    required this.builder,
-    required this.controls,
-    this.captureSize,
-    this.capturePadding = 0,
-    this.note,
-    this.goldenId,
-    this.webClass,
-    this.webOpenSelector,
-    this.webText,
-    this.freezeMilliseconds = 0,
-    this.theme,
-    this.expectedFailure,
-  });
-  final String id;
-  final String title;
-  final VisualViewport viewport;
-  final Size? captureSize;
-  Size get size => captureSize ?? viewport.size;
-  final String webSelector;
-  final WidgetBuilder builder;
-  final List<ComparisonControl> controls;
-  final ThemeData Function(ThemeData)? theme;
-  final ComparisonExpectedFailure? expectedFailure;
-  final String? goldenId;
-  final double capturePadding;
-  final String? note;
-  final String? webClass;
-  final String? webOpenSelector;
-  final String? webText;
-  final int freezeMilliseconds;
-  Map<String, Object?> toJson() => {
-    'id': id,
-    'title': title,
-    'viewport': {'width': size.width, 'height': size.height, 'dpr': 1},
-    'webSelector': webSelector,
-    'controls': controls.map((control) => control.toJson()).toList(),
-    'capturePadding': capturePadding,
-    if (note != null) 'note': note,
-    if (expectedFailure != null) 'expectedFailure': expectedFailure!.toJson(),
-    if (goldenId != null) 'goldenId': goldenId,
-    'freezeMilliseconds': freezeMilliseconds,
-    if (webClass != null) 'webClass': webClass,
-    if (webOpenSelector != null) 'webOpenSelector': webOpenSelector,
-    if (webText != null) 'webText': webText,
-  };
-}
-
+/// Объединяет визуальные состояния и допуски сравнения одного компонента.
 class ComparisonSpec {
+  /// Создаёт воспроизводимый образец этого каталога для визуального сценария.
   const ComparisonSpec({
     required this.component,
     required this.title,
@@ -136,12 +73,26 @@ class ComparisonSpec {
     this.baselineTolerance = 0.5,
     this.goldenDirectory,
   });
+
+  /// Путь к каталогу Flutter-эталонов относительно приложения. При null используется стандартный путь.
   final String? goldenDirectory;
+
+  /// Стабильный идентификатор компонента в каталоге сравнения.
   final String component;
+
+  /// Читаемое название компонента в манифесте сравнения.
   final String title;
+
+  /// Состояния и размеры окна, проверяемые для этого компонента.
   final List<ComparisonScenario> scenarios;
+
+  /// Допустимое расхождение геометрии в логических пикселях по умолчанию.
   final double geometryTolerance;
+
+  /// Допустимое расхождение базовой линии текста в логических пикселях по умолчанию.
   final double baselineTolerance;
+
+  /// Преобразует описание сравнения в данные для внешнего инструмента проверки.
   Map<String, Object?> toJson() => {
     'version': 1,
     'component': component,
@@ -154,14 +105,4 @@ class ComparisonSpec {
     },
     'scenarios': scenarios.map((scenario) => scenario.toJson()).toList(),
   };
-}
-
-class ComparisonExpectedFailure {
-  const ComparisonExpectedFailure({
-    required this.controlId,
-    required this.property,
-  });
-  final String controlId;
-  final String property;
-  Map<String, Object?> toJson() => {'control': controlId, 'property': property};
 }

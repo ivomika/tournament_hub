@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:tournament_app/app/routing/app_routes.dart';
-import 'package:tournament_app/domain/tournament/tournament_id.dart';
+import 'package:tournament_app/app/navigation/routes/app_routes.dart';
+import 'package:tournament_app/domain/domain.dart';
 
 void main() => _RouteCatalogTests.run();
 

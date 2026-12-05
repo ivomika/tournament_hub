@@ -32,7 +32,9 @@ import 'package:tournament_app/presentation/widgetbook/foundation/icons/icon_com
 import 'package:tournament_app/presentation/widgetbook/comparison/comparison_spec.dart';
 import 'package:tournament_app/presentation/widgetbook/components/avatar/avatar_comparison.dart';
 
+/// Собирает доступные сценарии сравнения Widgetbook с HTML-прототипом.
 abstract final class ComparisonCatalog {
+  /// Имена визуальных компонентов в манифесте сравнения.
   static final List<ComparisonSpec> components = [
     ShareComparison.spec,
     QrComparison.spec,
@@ -67,6 +69,8 @@ abstract final class ComparisonCatalog {
     IdentityComparison.spec,
     RosterComparison.spec,
   ];
+
+  /// Находит описание компонента по его идентификатору в каталоге.
   static ComparisonSpec component(String id) =>
       components.singleWhere((specification) => specification.component == id);
 }

@@ -1,11 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
 import 'package:tournament_app/presentation/screens/spectator_access/spectator_access_screen.dart';
-import 'package:tournament_app/presentation/screens/spectator_access/spectator_access_screen_state.dart';
+import 'package:tournament_app/presentation/state/spectator_access/spectator_access_state.dart';
 
+/// Показывает воспроизводимое состояние доступа зрителя при заданных входных данных.
 class SpectatorAccessFixture extends StatelessWidget {
+  /// Создаёт воспроизводимый образец доступа зрителя для визуального сценария.
   const SpectatorAccessFixture({required this.address, super.key});
+
+  /// Читаемый адрес, который можно открыть или скопировать.
   final bool address;
+
+  /// Оставляет кнопку активной в примере без побочных эффектов при нажатии.
   static void action() {}
   @override
   Widget build(BuildContext context) {

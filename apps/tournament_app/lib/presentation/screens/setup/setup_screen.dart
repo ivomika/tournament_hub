@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
-import 'package:tournament_app/presentation/screens/setup/setup_screen_state.dart';
+import 'package:tournament_app/presentation/state/setup/setup_state.dart';
 import 'package:tournament_app/presentation/screens/setup/setup_screen_theme.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_canvas.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_layout.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_canvas.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_layout.dart';
 import 'package:tournament_app/presentation/design_system/widgets/section_header/app_section_header.dart';
 import 'package:tournament_app/presentation/design_system/components/field/app_field.dart';
 import 'package:tournament_app/presentation/design_system/components/segmented_choice/app_segmented_choice.dart';
@@ -12,7 +12,9 @@ import 'package:tournament_app/presentation/design_system/components/notice/app_
 import 'package:tournament_app/presentation/design_system/components/button/app_button.dart';
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_glyph.dart';
 
+/// Строит представление настройки турнира из готовых данных и переданных действий.
 class SetupScreen extends StatelessWidget {
+  /// Связывает данные настройки турнира с действиями, переданными владельцем экрана.
   const SetupScreen({
     required this.state,
     required this.nameController,
@@ -22,10 +24,23 @@ class SetupScreen extends StatelessWidget {
     required this.onContinue,
     super.key,
   });
+
+  /// Выбранный формат турнира, параметры серий и фаза формы.
   final SetupScreenState state;
+
+  /// Контроллер ввода черновика. Жизненным циклом владеет передавшая сторона.
   final TextEditingController nameController;
-  final VoidCallback? onBack, onContinue;
+
+  /// Запрашивает возврат; переход выполняет вызывающая сторона.
+  final VoidCallback? onBack;
+
+  /// Запрашивает продолжение текущего сценария.
+  final VoidCallback? onContinue;
+
+  /// Получает новый черновик имени до подтверждения.
   final ValueChanged<String>? onNameChanged;
+
+  /// Получает выбранный вариант после действия пользователя.
   final ValueChanged<TournamentFormatDisplay>? onFormatChanged;
   @override
   Widget build(BuildContext context) {

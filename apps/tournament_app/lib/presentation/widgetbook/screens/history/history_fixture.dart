@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/screens/history/history_screen.dart';
-import 'package:tournament_app/presentation/screens/history/history_screen_state.dart';
+import 'package:tournament_app/presentation/state/history/history_state.dart';
 
+/// Показывает воспроизводимое состояние экрана истории турниров при заданных входных данных.
 class HistoryFixture extends StatelessWidget {
+  /// Создаёт пустую историю или пример с завершёнными турнирами.
   const HistoryFixture({required this.empty, super.key});
+
+  /// Показывает историю без завершённых турниров и доступных записей.
   final bool empty;
+
+  /// Оставляет кнопку активной в примере без побочных эффектов при нажатии.
   static void action() {}
   @override
   Widget build(BuildContext context) => HistoryScreen(

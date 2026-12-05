@@ -3,7 +3,9 @@ import 'package:tournament_app/presentation/widgetbook/components/score/score_fi
 import 'package:tournament_app/presentation/widgetbook/comparison/comparison_spec.dart';
 import 'package:tournament_app/presentation/widgetbook/visual_viewport.dart';
 
+/// Задаёт измеряемые состояния представления счёта для сравнения с прототипом.
 abstract final class ScoreComparison {
+  /// Сценарии и контрольные параметры сравнения этого элемента с прототипом.
   static final spec = ComparisonSpec(
     component: 'score',
     title: 'AppScore',

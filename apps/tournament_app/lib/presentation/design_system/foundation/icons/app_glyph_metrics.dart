@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 
+/// Размеры координатной сетки и толщины линий рисунка иконки.
 class AppGlyphMetrics extends ThemeExtension<AppGlyphMetrics> {
+  /// Создаёт набор с явно переданными параметрами для установки в теме.
   const AppGlyphMetrics({required this.stroke, required this.grid});
+
+  /// Толщина штриха внутри координатной сетки рисунка.
   final double stroke, grid;
   @override
   AppGlyphMetrics copyWith({double? stroke, double? grid}) =>

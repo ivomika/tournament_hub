@@ -6,7 +6,9 @@ import 'package:tournament_app/presentation/design_system/foundation/borders/app
 import 'package:tournament_app/presentation/widgetbook/comparison/comparison_spec.dart';
 import 'package:tournament_app/presentation/widgetbook/visual_viewport.dart';
 
+/// Задаёт измеряемые состояния палитры для сравнения с прототипом.
 abstract final class ColorsComparison {
+  /// Сценарии и контрольные параметры сравнения этого элемента с прототипом.
   static final spec = ComparisonSpec(
     component: 'colors',
     title: 'Foundation Colors',
@@ -318,42 +320,43 @@ abstract final class ColorsComparison {
     ],
   );
   static Widget _background(BuildContext context) =>
-      ColorRoleFixture(value: AppThemeColors(Theme.of(context)).background);
+      _ColorRoleFixture(value: AppThemeColors(Theme.of(context)).background);
   static Widget _surface(BuildContext context) =>
-      ColorRoleFixture(value: AppThemeColors(Theme.of(context)).surface);
+      _ColorRoleFixture(value: AppThemeColors(Theme.of(context)).surface);
   static Widget _surfaceRaised(BuildContext context) =>
-      ColorRoleFixture(value: AppThemeColors(Theme.of(context)).surfaceRaised);
+      _ColorRoleFixture(value: AppThemeColors(Theme.of(context)).surfaceRaised);
   static Widget _border(BuildContext context) =>
-      ColorRoleFixture(value: AppThemeColors(Theme.of(context)).border);
+      _ColorRoleFixture(value: AppThemeColors(Theme.of(context)).border);
   static Widget _textPrimary(BuildContext context) =>
-      ColorRoleFixture(value: AppThemeColors(Theme.of(context)).textPrimary);
+      _ColorRoleFixture(value: AppThemeColors(Theme.of(context)).textPrimary);
   static Widget _textSecondary(BuildContext context) =>
-      ColorRoleFixture(value: AppThemeColors(Theme.of(context)).textSecondary);
+      _ColorRoleFixture(value: AppThemeColors(Theme.of(context)).textSecondary);
   static Widget _textMuted(BuildContext context) =>
-      ColorRoleFixture(value: AppThemeColors(Theme.of(context)).textMuted);
+      _ColorRoleFixture(value: AppThemeColors(Theme.of(context)).textMuted);
   static Widget _accent(BuildContext context) =>
-      ColorRoleFixture(value: AppThemeColors(Theme.of(context)).accent);
+      _ColorRoleFixture(value: AppThemeColors(Theme.of(context)).accent);
   static Widget _onAccent(BuildContext context) =>
-      ColorRoleFixture(value: AppThemeColors(Theme.of(context)).onAccent);
+      _ColorRoleFixture(value: AppThemeColors(Theme.of(context)).onAccent);
   static Widget _accentPressed(BuildContext context) =>
-      ColorRoleFixture(value: AppThemeColors(Theme.of(context)).accentPressed);
+      _ColorRoleFixture(value: AppThemeColors(Theme.of(context)).accentPressed);
   static Widget _focus(BuildContext context) =>
-      ColorRoleFixture(value: AppThemeColors(Theme.of(context)).focus);
+      _ColorRoleFixture(value: AppThemeColors(Theme.of(context)).focus);
   static Widget _danger(BuildContext context) =>
-      ColorRoleFixture(value: AppThemeColors(Theme.of(context)).danger);
-  static Widget _dangerContainer(BuildContext context) => ColorRoleFixture(
+      _ColorRoleFixture(value: AppThemeColors(Theme.of(context)).danger);
+  static Widget _dangerContainer(BuildContext context) => _ColorRoleFixture(
     value: AppThemeColors(Theme.of(context)).dangerContainer,
   );
   static Widget _characterIce(BuildContext context) =>
-      ColorRoleFixture(value: AppThemeColors(Theme.of(context)).characterIce);
+      _ColorRoleFixture(value: AppThemeColors(Theme.of(context)).characterIce);
   static Widget _characterFan(BuildContext context) =>
-      ColorRoleFixture(value: AppThemeColors(Theme.of(context)).characterFan);
-  static Widget _characterStorm(BuildContext context) =>
-      ColorRoleFixture(value: AppThemeColors(Theme.of(context)).characterStorm);
+      _ColorRoleFixture(value: AppThemeColors(Theme.of(context)).characterFan);
+  static Widget _characterStorm(BuildContext context) => _ColorRoleFixture(
+    value: AppThemeColors(Theme.of(context)).characterStorm,
+  );
 }
 
-class ColorRoleFixture extends StatelessWidget {
-  const ColorRoleFixture({required this.value, super.key});
+class _ColorRoleFixture extends StatelessWidget {
+  const _ColorRoleFixture({required this.value});
   final Color value;
   @override
   Widget build(BuildContext context) {

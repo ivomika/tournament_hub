@@ -19,7 +19,7 @@ abstract final class ClassOwnedFunctions {
 
     for (final declaration in unit.declarations) {
       if (declaration is FunctionDeclaration) {
-        if (path == 'lib/app/routing/app_routes.g.dart' &&
+        if (path == 'lib/app/navigation/routes/app_routes.g.dart' &&
             declaration.isGetter &&
             const {r'$appRoutes', r'$homeRoute', r'$bootstrapRoute'}.contains(declaration.name.lexeme) &&
             unit.directives.whereType<PartOfDirective>().any((directive) => directive.uri?.stringValue == 'app_routes.dart')) {

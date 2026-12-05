@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/screens/registration/registration_screen.dart';
-import 'package:tournament_app/presentation/screens/registration/registration_screen_state.dart';
+import 'package:tournament_app/presentation/state/registration/registration_state.dart';
 
-export 'package:tournament_app/presentation/screens/registration/registration_screen_state.dart';
+export 'package:tournament_app/presentation/state/registration/registration_state.dart';
 
+/// Показывает воспроизводимое состояние экрана регистрации при заданных входных данных.
 class RegistrationFixture extends StatefulWidget {
+  /// Создаёт воспроизводимый образец экрана регистрации для визуального сценария.
   const RegistrationFixture({required this.state, super.key});
 
+  /// Готовые данные отображения для построения текущего состояния.
   final RegistrationScreenState state;
 
   @override

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+/// Ширина панели выбора и оформление её элементов.
 class AppSelectMetrics extends ThemeExtension<AppSelectMetrics> {
+  /// Создаёт набор с явно переданными параметрами для установки в теме.
   const AppSelectMetrics({
     required this.chevronTurns,
     required this.sheetMaxWidth,
@@ -14,16 +16,38 @@ class AppSelectMetrics extends ThemeExtension<AppSelectMetrics> {
     required this.optionWeight,
     required this.selectedWeight,
   });
+
+  /// Поворот стрелки в долях полного оборота.
   final int chevronTurns;
+
+  /// Ширина верхней границы нижней панели в логических пикселях.
   final double sheetMaxWidth;
+
+  /// Размер области закрытия в логических пикселях.
   final double closeExtent;
+
+  /// Ширина ручки в логических пикселях.
   final double handleWidth;
+
+  /// Высота ручки в логических пикселях.
   final double handleHeight;
+
+  /// Внутренний отступ у нижней кромки панели выбора.
   final double sheetBottom;
+
+  /// Размер заголовка нижней панели для компоновки и отображения.
   final double sheetTitleSize;
+
+  /// Множитель высоты строки для заголовка нижней панели.
   final double sheetTitleLine;
+
+  /// Множитель высоты строки для широкого режима.
   final double desktopLine;
+
+  /// Вес шрифта для варианта выбора.
   final FontWeight optionWeight;
+
+  /// Вес шрифта для выбранного варианта.
   final FontWeight selectedWeight;
   @override
   AppSelectMetrics copyWith({

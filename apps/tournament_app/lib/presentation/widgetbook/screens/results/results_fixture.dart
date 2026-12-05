@@ -1,15 +1,31 @@
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
-import 'package:tournament_app/presentation/models/player_display.dart';
+import 'package:tournament_app/presentation/state/base/view_model/player_display.dart';
 import 'package:tournament_app/presentation/design_system/widgets/ranking_row/app_ranking_row.dart';
 import 'package:tournament_app/presentation/screens/results/results_screen.dart';
-import 'package:tournament_app/presentation/screens/results/results_screen_state.dart';
+import 'package:tournament_app/presentation/state/results/results_state.dart';
 
-enum ResultsSample { de, se, rr }
+/// Поддерживаемые варианты экрана итоговых мест турнира и их визуальное назначение.
+enum ResultsSample {
+  /// Сценарий Double Elimination с верхней и нижней сетками.
+  de,
 
+  /// Сценарий Single Elimination с одной сеткой.
+  se,
+
+  /// Сценарий Round Robin с круговым расписанием.
+  rr,
+}
+
+/// Показывает воспроизводимое состояние экрана итоговых мест турнира при заданных входных данных.
 class ResultsFixture extends StatelessWidget {
+  /// Создаёт воспроизводимый образец экрана итоговых мест турнира для визуального сценария.
   const ResultsFixture({required this.sample, super.key});
+
+  /// Детерминированный вариант оформления, выбранный для предпросмотра.
   final ResultsSample sample;
+
+  /// Оставляет кнопку активной в примере без побочных эффектов при нажатии.
   static void action() {}
 
   String _resolveMeta() {

@@ -14,7 +14,9 @@ import 'package:tournament_app/presentation/design_system/components/avatar/app_
 import 'package:tournament_app/presentation/design_system/components/avatar/app_avatar_size.dart';
 import 'package:tournament_app/presentation/design_system/widgets/identity/app_identity_theme.dart';
 
+/// Параметры оформления карточки матча с двумя слотами участников.
 class AppBracketNodeTheme {
+  /// Подбирает размеры, цвета и рамку карточки с учётом текущей фазы матча.
   AppBracketNodeTheme.of(BuildContext context, AppBracketState state) {
     final runtimeTheme = Theme.of(context),
         runtimeSpacing = runtimeTheme.extension<AppSpacing>()!,
@@ -107,13 +109,61 @@ class AppBracketNodeTheme {
     minimumSize = Size(zero, zero);
     center = runtimeControlMetrics.centerCross;
   }
-  late final double width, minHeight, gap, zero, borderWidth, placeholderHeight;
-  late final Color borderColor, background, transparent;
+
+  /// Ширина элемента в логических пикселях.
+  late final double width;
+
+  /// Минимальная высота элемента в логических пикселях.
+  late final double minHeight;
+
+  /// Основной интервал между соседними элементами композиции.
+  late final double gap;
+
+  /// Нулевой токен для оси без отступа или смещения.
+  late final double zero;
+
+  /// Толщина линии границы в логических пикселях.
+  late final double borderWidth;
+
+  /// Высота места для слота без назначенного участника.
+  late final double placeholderHeight;
+
+  /// Цвет видимой границы поверхности.
+  late final Color borderColor;
+
+  /// Цвет фона основной поверхности.
+  late final Color background;
+
+  /// Прозрачный цвет, через который видна поверхность под элементом.
+  late final Color transparent;
+
+  /// Скругление углов поверхности.
   late final BorderRadius radius;
-  late final EdgeInsets padding, buttonPadding;
-  late final TextStyle labelStyle, unknownStyle;
+
+  /// Внутренние отступы между содержимым и краями поверхности.
+  late final EdgeInsets padding;
+
+  /// Отступ области нажатия вокруг содержимого кнопки.
+  late final EdgeInsets buttonPadding;
+
+  /// Стиль заголовка карточки матча.
+  late final TextStyle labelStyle;
+
+  /// Стиль подписи свободного или ожидающего слота.
+  late final TextStyle unknownStyle;
+
+  /// Тема подписи и аватара участника.
   late final AppIdentityTheme identity;
-  late final CrossAxisAlignment start, center;
+
+  /// Выравнивание содержимого к началу поперечной оси.
+  late final CrossAxisAlignment start;
+
+  /// Выравнивание элементов к середине поперечной оси.
+  late final CrossAxisAlignment center;
+
+  /// Контур кнопки, согласованный с рамкой карточки.
   late final OutlinedBorder shape;
+
+  /// Минимальный размер области нажатия для карточки матча.
   late final Size minimumSize;
 }

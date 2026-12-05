@@ -5,7 +5,9 @@ import 'package:tournament_app/presentation/widgetbook/components/number_stepper
 import 'package:tournament_app/presentation/widgetbook/comparison/comparison_spec.dart';
 import 'package:tournament_app/presentation/widgetbook/visual_viewport.dart';
 
+/// Задаёт измеряемые состояния пошагового изменения числа для сравнения с прототипом.
 abstract final class StepperComparison {
+  /// Сценарии и контрольные параметры сравнения этого элемента с прототипом.
   static final spec = ComparisonSpec(
     component: 'number-stepper',
     title: 'AppNumberStepper',

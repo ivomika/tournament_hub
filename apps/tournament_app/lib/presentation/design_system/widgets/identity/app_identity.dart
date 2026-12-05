@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/design_system/components/avatar/app_avatar.dart';
 import 'package:tournament_app/presentation/design_system/widgets/identity/app_identity_theme.dart';
 
+/// Показывает аватар и подписи участника или персонажа в одной композиции.
 class AppIdentity extends StatelessWidget {
+  /// Принимает имя и инициалы. Тип и раскладка определяют оформление, если явная тема не передана.
   const AppIdentity({
     required this.primary,
     required this.initials,
@@ -15,13 +17,31 @@ class AppIdentity extends StatelessWidget {
     this.size,
     super.key,
   });
-  final String primary, initials;
+
+  /// Основное отображаемое имя или значение.
+  final String primary;
+
+  /// Инициалы для текстового аватара.
+  final String initials;
+
+  /// Дополнительное имя или поясняющая подпись. При null строка отсутствует.
   final String? secondary;
+
+  /// Определяет, что представляет основная подпись: персонажа или участника.
   final AppIdentityKind kind;
+
+  /// Определяет взаимное положение аватара и подписей.
   final AppIdentityLayout layout;
+
+  /// Цвет инициалов. При null используется цвет темы аватара.
   final Color? avatarForeground;
+
+  /// Явная тема для подмены стандартных значений из контекста. При null тема вычисляется из текущего контекста.
   final AppIdentityTheme? theme;
+
+  /// Переопределение штатного размера аватара для текущей композиции.
   final AppAvatarSize? size;
+
   @override
   Widget build(BuildContext context) => LayoutBuilder(builder: _buildLayout);
   Widget _buildLayout(BuildContext context, BoxConstraints constraints) {
@@ -110,6 +130,7 @@ class _IdentityText extends StatelessWidget {
   final String primary;
   final String? secondary;
   final AppIdentityTheme theme;
+
   @override
   Widget build(BuildContext context) => Column(
     mainAxisSize: MainAxisSize.min,
@@ -133,6 +154,7 @@ class _IdentityLine extends StatelessWidget {
   final String text;
   final TextStyle style;
   final AppIdentityTheme theme;
+
   @override
   Widget build(BuildContext context) => SizedBox(
     height: theme.exactLineBoxes

@@ -1,16 +1,16 @@
-import 'package:tournament_app/app/bootstrap/bootstrap_resource.dart';
-import 'package:tournament_app/app/bootstrap/bootstrap_step.dart';
-import 'package:tournament_app/app/logging/app_loggers.dart';
-import 'package:tournament_app/presentation/operations/operation_request.dart';
+import 'package:tournament_app/app/bootstrap/execution/bootstrap_resource.dart';
+import 'package:tournament_app/app/bootstrap/execution/bootstrap_step.dart';
+import 'package:tournament_app/app/bootstrap/steps/bootstrap_start.dart';
+import 'package:tournament_app/app/composition/dependencies/app_loggers.dart';
+import 'package:tournament_app/domain/domain.dart';
 
-final class BootstrapStart {
-  const BootstrapStart();
-}
-
+/// Подготавливает получателей диагностики до запуска интерфейса.
 final class InitializeLoggingStep
     implements BootstrapStep<BootstrapStart, AppLoggers> {
+  /// Принимает заранее собранные логгеры либо создаёт вывод в консоль.
   const InitializeLoggingStep({this.loggers});
 
+  /// Подменяемые получатели событий. При null используется консоль.
   final AppLoggers? loggers;
 
   @override

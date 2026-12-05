@@ -4,7 +4,9 @@ import 'package:tournament_app/presentation/design_system/foundation/icons/app_g
 import 'package:tournament_app/presentation/widgetbook/comparison/comparison_spec.dart';
 import 'package:tournament_app/presentation/widgetbook/visual_viewport.dart';
 
+/// Задаёт измеряемые состояния пиктограмм для сравнения с прототипом.
 abstract final class IconComparison {
+  /// Сценарии и контрольные параметры сравнения этого элемента с прототипом.
   static final spec = ComparisonSpec(
     component: 'icons',
     title: 'AppIcon · исходные18 SVG',

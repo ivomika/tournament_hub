@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+/// Геометрия портрета и подписи в идентификаторе участника.
 class AppIdentityMetrics extends ThemeExtension<AppIdentityMetrics> {
+  /// Создаёт набор с явно переданными параметрами для установки в теме.
   const AppIdentityMetrics({
     required this.leading,
     required this.stretch,
@@ -13,15 +15,35 @@ class AppIdentityMetrics extends ThemeExtension<AppIdentityMetrics> {
     required this.stackedLine,
     required this.containerFactor,
   });
+
+  /// Свободное пространство, учитываемое перед основным содержимым.
   final CrossAxisAlignment leading;
+
+  /// Растягивает дочерние элементы на доступную ширину поперечной оси.
   final CrossAxisAlignment stretch;
+
+  /// Выравнивает содержимое к началу поперечной оси.
   final MainAxisAlignment start;
+
+  /// Правило размещения свободной высоты строки вокруг текста.
   final TextAlign textLeading;
+
+  /// Множитель высоты строки для участника.
   final double participantLine;
+
+  /// Размер имени в карточке участника для компоновки и отображения.
   final double cardNameSize;
+
+  /// Размер шрифта для аватара в карточке участника.
   final double cardAvatarFont;
+
+  /// Радиус скругления для аватара в карточке участника.
   final double cardAvatarRadius;
+
+  /// Множитель высоты строки для вертикальной группы.
   final double stackedLine;
+
+  /// Коэффициент при расчёте геометрии для контейнера.
   final double containerFactor;
   @override
   AppIdentityMetrics copyWith({

@@ -2,11 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/design_system/foundation/spacing/app_spacing.dart';
 import 'package:tournament_app/presentation/design_system/foundation/responsive/app_control_metrics.dart';
 
-/// A viewport is an environment, not the intrinsic size of a control.
-/// Screens keep their own full-size layout; standalone controls get loose constraints.
+/// Оставляет отдельному компоненту свободные ограничения в пределах размера окна.
+/// Предпросмотр экранов использует отдельную обвязку с полноразмерной раскладкой.
 class ComponentPreview extends StatelessWidget {
+  /// Размещает отдельный компонент в начале окна с необязательным внешним отступом.
   const ComponentPreview({required this.child, this.padded = false, super.key});
+
+  /// Содержимое, которое компонент размещает внутри своих границ.
   final Widget child;
+
+  /// Добавляет отступ из темы вокруг демонстрируемого компонента.
   final bool padded;
   @override
   Widget build(BuildContext context) => Align(

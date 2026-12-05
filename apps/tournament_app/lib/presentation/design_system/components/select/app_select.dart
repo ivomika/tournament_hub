@@ -9,8 +9,9 @@ import 'package:tournament_app/presentation/design_system/foundation/icons/app_i
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_glyph.dart';
 export 'package:tournament_app/presentation/design_system/components/select/app_select_option.dart';
 
-/// Controlled selection; popup/sheet is transient UI, selected value belongs to caller.
+/// Открывает список вариантов в меню на широком экране или в нижней панели на узком. Выбор хранит вызывающая сторона.
 class AppSelect<T extends Object> extends StatefulWidget {
+  /// Создаёт поле выбора с подготовленными вариантами, значением и подписями.
   const AppSelect({
     required this.label,
     required this.options,
@@ -21,10 +22,26 @@ class AppSelect<T extends Object> extends StatefulWidget {
     this.focusNode,
     super.key,
   });
-  final String label, sheetDescription, closeLabel;
+
+  /// Локализованное имя поля. Используется также как заголовок списка на мобильной раскладке.
+  final String label;
+
+  /// Локализованное пояснение, которое показывается над списком на мобильной раскладке.
+  final String sheetDescription;
+
+  /// Локализованное имя действия закрытия для подсказки и доступности.
+  final String closeLabel;
+
+  /// Варианты в порядке отображения. Значения служат ключами для выбора.
   final List<AppSelectOption<T>> options;
+
+  /// Текущее значение, переданное владельцем состояния.
   final T value;
+
+  /// Получает новое значение. При null элемент остаётся доступным только для отображения.
   final ValueChanged<T>? onChanged;
+
+  /// Внешний узел фокуса. При его отсутствии виджет создаёт собственный узел.
   final FocusNode? focusNode;
   @override
   State<AppSelect<T>> createState() => _AppSelectState<T>();

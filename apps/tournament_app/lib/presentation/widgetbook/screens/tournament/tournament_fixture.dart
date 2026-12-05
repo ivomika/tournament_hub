@@ -1,15 +1,34 @@
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
-import 'package:tournament_app/presentation/models/player_display.dart';
+import 'package:tournament_app/presentation/state/base/view_model/player_display.dart';
 import 'package:tournament_app/presentation/design_system/widgets/data_table/app_table_models.dart';
 import 'package:tournament_app/presentation/screens/tournament/tournament_screen.dart';
-import 'package:tournament_app/presentation/screens/tournament/tournament_screen_state.dart';
+import 'package:tournament_app/presentation/state/tournament/tournament_state.dart';
 
-enum TournamentSample { de, se, rr, tiebreak }
+/// Поддерживаемые варианты экрана текущего турнира и их визуальное назначение.
+enum TournamentSample {
+  /// Сценарий Double Elimination с верхней и нижней сетками.
+  de,
 
+  /// Сценарий Single Elimination с одной сеткой.
+  se,
+
+  /// Сценарий Round Robin с круговым расписанием.
+  rr,
+
+  /// Сценарий равенства очков, требующий дополнительного решения.
+  tiebreak,
+}
+
+/// Показывает воспроизводимое состояние экрана текущего турнира при заданных входных данных.
 class TournamentFixture extends StatelessWidget {
+  /// Создаёт воспроизводимый образец экрана текущего турнира для визуального сценария.
   const TournamentFixture({required this.sample, super.key});
+
+  /// Детерминированный вариант оформления, выбранный для предпросмотра.
   final TournamentSample sample;
+
+  /// Оставляет кнопку активной в примере без побочных эффектов при нажатии.
   static void action() {}
 
   List<TournamentDetail> _resolveDetails(
@@ -36,8 +55,8 @@ class TournamentFixture extends StatelessWidget {
                 alignment: AppTableAlignment.trailing,
               ),
             ],
-            rows: const [
-              AppTableRow([
+            rows: [
+              AppTableRow(const [
                 AppTableIdentityCell(
                   primary: 'Sub-Zero',
                   secondary: 'Иван',
@@ -46,7 +65,7 @@ class TournamentFixture extends StatelessWidget {
                 AppTableTextCell('2'),
                 AppTableTextCell('1'),
               ]),
-              AppTableRow([
+              AppTableRow(const [
                 AppTableIdentityCell(
                   primary: 'Scorpion',
                   secondary: 'Алексей',
@@ -55,7 +74,7 @@ class TournamentFixture extends StatelessWidget {
                 AppTableTextCell('0'),
                 AppTableTextCell('1'),
               ]),
-              AppTableRow([
+              AppTableRow(const [
                 AppTableIdentityCell(
                   primary: 'Kitana',
                   secondary: 'Мария',

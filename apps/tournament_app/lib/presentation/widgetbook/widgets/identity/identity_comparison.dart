@@ -4,7 +4,9 @@ import 'package:tournament_app/presentation/widgetbook/widgets/identity/identity
 import 'package:tournament_app/presentation/widgetbook/comparison/comparison_spec.dart';
 import 'package:tournament_app/presentation/widgetbook/visual_viewport.dart';
 
+/// Задаёт измеряемые состояния блока имени и аватара участника для сравнения с прототипом.
 abstract final class IdentityComparison {
+  /// Сценарии и контрольные параметры сравнения этого элемента с прототипом.
   static final spec = ComparisonSpec(
     component: 'identity',
     title: 'AppIdentity',

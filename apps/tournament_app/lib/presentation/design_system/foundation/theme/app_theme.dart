@@ -49,7 +49,7 @@ import 'package:tournament_app/presentation/design_system/foundation/primitives/
 import 'package:tournament_app/presentation/design_system/foundation/primitives/typography_primitives.dart';
 import 'package:tournament_app/presentation/design_system/foundation/primitives/metric_primitives.dart';
 
-/// Единственная сборка primitive const в runtime Flutter ThemeData.
+/// Сборка базовых токенов в ThemeData и расширения темы Flutter.
 abstract final class AppTheme {
   // CSS font-optical-sizing:auto. Inter opsz supports14..32; wght follows the
   // current TextTheme rather than a captured const style in a widget.
@@ -63,6 +63,7 @@ abstract final class AppTheme {
     ],
   );
 
+  /// Стандартный набор значений для тёмной темы приложения.
   static ThemeData dark() {
     final scheme = ColorScheme.dark(
       scrim: ColorPrimitives.scrim,

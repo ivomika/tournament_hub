@@ -1,22 +1,31 @@
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
-import 'package:tournament_app/presentation/screens/spectator_access/spectator_access_screen_state.dart';
+import 'package:tournament_app/presentation/state/spectator_access/spectator_access_state.dart';
 import 'package:tournament_app/presentation/screens/spectator_access/spectator_access_screen_theme.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_canvas.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_layout.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_canvas.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_layout.dart';
 import 'package:tournament_app/presentation/design_system/widgets/section_header/app_section_header.dart';
 import 'package:tournament_app/presentation/design_system/components/qr_code/app_qr_code.dart';
 import 'package:tournament_app/presentation/design_system/widgets/share_link/app_share_link.dart';
 
+/// Строит представление доступа зрителя из готовых данных и переданных действий.
 class SpectatorAccessScreen extends StatelessWidget {
+  /// Связывает данные доступа зрителя с действиями, переданными владельцем экрана.
   const SpectatorAccessScreen({
     required this.state,
     required this.onBack,
     required this.onCopy,
     super.key,
   });
+
+  /// Код и ссылка для зрителя в состоянии готовности подключения.
   final SpectatorAccessScreenState state;
-  final VoidCallback? onBack, onCopy;
+
+  /// Запрашивает возврат; переход выполняет вызывающая сторона.
+  final VoidCallback? onBack;
+
+  /// Запрашивает копирование адреса либо кода.
+  final VoidCallback? onCopy;
   @override
   Widget build(BuildContext context) {
     final appearance = SpectatorAccessScreenTheme.of(context),

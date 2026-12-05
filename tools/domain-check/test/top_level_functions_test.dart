@@ -10,7 +10,7 @@ void main(List<String> arguments) {
     inventory();
     return;
   }
-  const source = 'lib/domain/example.dart';
+  const source = 'lib/domain/example/models/example.dart';
   const lookup =
       'lib/presentation/l10n/generated/foundation_localizations.dart';
   const hook = 'test/flutter_test_config.dart';

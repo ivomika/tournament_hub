@@ -3,18 +3,58 @@ import 'package:tournament_app/presentation/design_system/foundation/shape/app_s
 import 'package:tournament_app/presentation/design_system/foundation/spacing/app_spacing.dart';
 import 'package:tournament_app/presentation/design_system/foundation/responsive/app_responsive.dart';
 
-enum AppSurfaceTone { adaptive, surface, raised }
+/// Определяет уровень подложки поверхности.
+enum AppSurfaceTone {
+  /// Базовая подложка на узком экране и приподнятая на широком.
+  adaptive,
 
-enum AppSurfaceShape { panel, nested, card, flat, sheet, largeSheet }
+  /// Базовая подложка при любой ширине окна.
+  surface,
 
-enum AppSurfaceInset { standard, none }
+  /// Приподнятая подложка при любой ширине окна.
+  raised,
+}
 
+/// Геометрия углов для разных способов размещения поверхности.
+enum AppSurfaceShape {
+  /// Адаптивное скругление панели по размеру окна.
+  panel,
+
+  /// Скругление для поверхности внутри другого блока.
+  nested,
+
+  /// Обычное скругление самостоятельной карточки.
+  card,
+
+  /// Прямые углы у плоской поверхности.
+  flat,
+
+  /// Скругление, предусмотренное для панели.
+  sheet,
+
+  /// Скругляет только верхние углы большой панели.
+  largeSheet,
+}
+
+/// Управляет пространством между краями поверхности и содержимым.
+enum AppSurfaceInset {
+  /// Добавляет стандартные одинаковые отступы по четырём сторонам.
+  standard,
+
+  /// Подводит содержимое вплотную к поверхности.
+  none,
+}
+
+/// Оформление одной поверхности с фоном, скруглением и внутренними отступами.
 class AppSurfaceTheme {
+  /// Фиксирует готовое оформление для локальной поверхности.
   const AppSurfaceTheme({
     required this.color,
     required this.radius,
     required this.padding,
   });
+
+  /// Разрешает оформление из общей темы с учётом ширины окна и вариантов поверхности.
   factory AppSurfaceTheme.of(
     BuildContext context,
     AppSurfaceTone tone,
@@ -50,7 +90,13 @@ class AppSurfaceTheme {
       ),
     );
   }
+
+  /// Цвет подложки поверхности, включая адаптивную высоту визуального слоя.
   final Color color;
+
+  /// Скругления внешних углов элемента.
   final BorderRadius radius;
+
+  /// Внутренние отступы между краем элемента и его содержимым.
   final EdgeInsets padding;
 }

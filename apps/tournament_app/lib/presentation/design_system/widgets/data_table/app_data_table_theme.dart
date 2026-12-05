@@ -13,7 +13,9 @@ import 'package:tournament_app/presentation/design_system/components/avatar/app_
 import 'package:tournament_app/presentation/design_system/widgets/identity/app_identity_theme.dart';
 import 'package:tournament_app/presentation/design_system/foundation/layout/foundation_layout.dart';
 
+/// Параметры оформления табличных данных с учётом семантики заголовков и числовых колонок.
 class AppDataTableTheme {
+  /// Получает геометрию ячеек и стили текста для узкого или широкого окна.
   AppDataTableTheme.of(BuildContext context) {
     final runtimeTheme = Theme.of(context),
         runtimeSpacing = runtimeTheme.extension<AppSpacing>()!,
@@ -80,12 +82,52 @@ class AppDataTableTheme {
       textAlign: runtimeIdentityMetrics.textLeading,
     );
   }
+
+  /// Признак широкой раскладки, вычисленный по ширине окна.
   late final bool desktop;
+
+  /// Вертикальное выравнивание значений в ячейке.
   late final TableCellVerticalAlignment verticalAlignment;
-  late final TextStyle captionStyle, headerStyle, cellStyle;
+
+  /// Стиль подписи над таблицей.
+  late final TextStyle captionStyle;
+
+  /// Стиль заголовка колонки.
+  late final TextStyle headerStyle;
+
+  /// Стиль текстового значения ячейки.
+  late final TextStyle cellStyle;
+
+  /// Внутренние отступы между содержимым и краями поверхности.
   late final EdgeInsets padding;
-  late final double captionGap, minNumericWidth, identityGap, zero, fullWidth;
-  late final CrossAxisAlignment start, stretch;
-  late final TextAlign leading, trailing;
+
+  /// Интервал между подписью и таблицей.
+  late final double captionGap;
+
+  /// Минимальная ширина колонки с выравниванием чисел к краю.
+  late final double minNumericWidth;
+
+  /// Отступ между аватаром и текстом ячейки участника.
+  late final double identityGap;
+
+  /// Нулевой токен для оси без отступа или смещения.
+  late final double zero;
+
+  /// Параметр заполнения доступной ширины таблицы.
+  late final double fullWidth;
+
+  /// Выравнивание содержимого к началу поперечной оси.
+  late final CrossAxisAlignment start;
+
+  /// Выравнивание с заполнением доступной ширины или высоты поперечной оси.
+  late final CrossAxisAlignment stretch;
+
+  /// Выравнивание к началу строки в текущем направлении текста.
+  late final TextAlign leading;
+
+  /// Выравнивание к концу строки в текущем направлении текста.
+  late final TextAlign trailing;
+
+  /// Тема подписи и аватара участника.
   late final AppIdentityTheme identity;
 }

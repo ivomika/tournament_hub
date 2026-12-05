@@ -89,10 +89,10 @@ List<String> inspect(Map<String, String> sources, String packageName, {bool chec
     problems.addAll(NavigationBoundaries.inspect(entry.key, entry.value, parsed.unit));
     void checkUri(String? raw, int offset, {bool isImport = false}) {
       final matchingDirective = parsed.unit.directives.where((directive) => directive.offset == offset);
-      final generatedPart = entry.key == 'lib/app/routing/app_routes.dart' && raw == 'app_routes.g.dart' && matchingDirective.any((directive) => directive is PartDirective);
-      final generatedOwner = entry.key == 'lib/app/routing/app_routes.g.dart' && raw == 'app_routes.dart' && matchingDirective.any((directive) => directive is PartOfDirective);
+      final generatedPart = entry.key == 'lib/app/navigation/routes/app_routes.dart' && raw == 'app_routes.g.dart' && matchingDirective.any((directive) => directive is PartDirective);
+      final generatedOwner = entry.key == 'lib/app/navigation/routes/app_routes.g.dart' && raw == 'app_routes.dart' && matchingDirective.any((directive) => directive is PartOfDirective);
       if (generatedPart || generatedOwner) {
-        checkUri('package:$packageName/app/routing/$raw', offset);
+        checkUri('package:$packageName/app/navigation/routes/$raw', offset);
         return;
       }
       // gen-l10n emits sibling imports and exposes no package-import option.

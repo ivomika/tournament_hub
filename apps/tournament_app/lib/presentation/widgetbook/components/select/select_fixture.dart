@@ -5,29 +5,41 @@ import 'package:tournament_app/presentation/design_system/components/select/app_
 import 'package:tournament_app/presentation/design_system/components/surface/app_surface.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
 
-enum SelectValue { dark, light, system }
+part 'package:tournament_app/presentation/widgetbook/components/select/select_options.dart';
 
-enum SelectSample { normal, focused, disabled, sheet }
+/// Поддерживаемые варианты выбора из списка и их визуальное назначение.
+enum SelectValue {
+  /// Тёмная палитра, независимая от системного выбора.
+  dark,
 
-abstract final class SelectOptions {
-  static List<AppSelectOption<SelectValue>> of(BuildContext context) {
-    final localizations = FoundationLocalizations.of(context);
-    return [
-      AppSelectOption(value: SelectValue.dark, label: localizations.selectDark),
-      AppSelectOption(
-        value: SelectValue.light,
-        label: localizations.selectLight,
-      ),
-      AppSelectOption(
-        value: SelectValue.system,
-        label: localizations.selectSystem,
-      ),
-    ];
-  }
+  /// Светлая палитра, независимая от системного выбора.
+  light,
+
+  /// Значение определяется системными настройками.
+  system,
 }
 
+/// Поддерживаемые варианты выбора из списка и их визуальное назначение.
+enum SelectSample {
+  /// Базовое состояние без фокуса или открытого меню.
+  normal,
+
+  /// Показывает оформление при клавиатурном фокусе.
+  focused,
+
+  /// Действие недоступно и отображается неактивным.
+  disabled,
+
+  /// Открытый лист с доступными вариантами.
+  sheet,
+}
+
+/// Показывает воспроизводимое состояние выбора из списка при заданных входных данных.
 class SelectFixture extends StatefulWidget {
+  /// Создаёт воспроизводимый образец выбора из списка для визуального сценария.
   const SelectFixture({this.sample = SelectSample.normal, super.key});
+
+  /// Детерминированный вариант оформления, выбранный для предпросмотра.
   final SelectSample sample;
   @override
   State<SelectFixture> createState() => _SelectFixtureState();

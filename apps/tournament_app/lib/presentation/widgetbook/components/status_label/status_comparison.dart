@@ -3,6 +3,7 @@ import 'package:tournament_app/presentation/widgetbook/components/status_label/s
 import 'package:tournament_app/presentation/widgetbook/comparison/comparison_spec.dart';
 import 'package:tournament_app/presentation/widgetbook/visual_viewport.dart';
 
+/// Задаёт измеряемые состояния подписи статуса для сравнения с прототипом.
 abstract final class StatusComparison {
   static int _resolveComponentIndex(StatusSample sample) {
     if (sample == StatusSample.live) return 1;
@@ -16,6 +17,7 @@ abstract final class StatusComparison {
     return 'competition-outcome';
   }
 
+  /// Сценарии и контрольные параметры сравнения этого элемента с прототипом.
   static final spec = ComparisonSpec(
     component: 'status-label',
     title: 'AppStatusLabel',

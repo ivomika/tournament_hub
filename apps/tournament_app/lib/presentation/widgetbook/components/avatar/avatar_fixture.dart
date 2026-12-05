@@ -4,6 +4,7 @@ import 'package:tournament_app/presentation/design_system/components/avatar/app_
 
 /// Одни presentation данные для Widgetbook, native golden и web сравнения.
 class AvatarFixture extends StatelessWidget {
+  /// Создаёт воспроизводимый образец аватара участника для визуального сценария.
   const AvatarFixture({
     required this.size,
     required this.shape,
@@ -11,9 +12,17 @@ class AvatarFixture extends StatelessWidget {
     this.foreground,
     super.key,
   });
+
+  /// Размер элемента в логических пикселях либо вариант размера компонента.
   final AppAvatarSize size;
+
+  /// Форма видимой поверхности и её границы.
   final AppAvatarShape shape;
+
+  /// Инициалы для аватара, отображаемые при отсутствии изображения.
   final String initials;
+
+  /// Цвет содержимого поверх поверхности элемента.
   final Color? foreground;
   @override
   Widget build(BuildContext context) => AppAvatar(

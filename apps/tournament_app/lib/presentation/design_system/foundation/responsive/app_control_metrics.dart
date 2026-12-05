@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+/// Размеры интерактивных элементов и расстояния внутри них.
 class AppControlMetrics extends ThemeExtension<AppControlMetrics> {
+  /// Создаёт набор с явно переданными параметрами для установки в теме.
   const AppControlMetrics({
     required this.half,
     required this.regularWeight,
@@ -16,18 +18,44 @@ class AppControlMetrics extends ThemeExtension<AppControlMetrics> {
     required this.removeHeight,
     required this.removeIconExtent,
   });
+
+  /// Доля размера, соответствующая половине доступной области.
   final double half;
+
+  /// Вес шрифта для обычного варианта.
   final FontWeight regularWeight;
+
+  /// Настройки осей вариативного шрифта для обычного начертания.
   final List<FontVariation> regularVariations;
+
+  /// Множитель высоты строки для обычного варианта.
   final double regularLine;
+
+  /// Распределяет свободное место между элементами без крайних отступов.
   final MainAxisAlignment spaceBetween;
+
+  /// Размещение по центру доступной области.
   final MainAxisAlignment center;
+
+  /// Центрирует дочерние элементы по поперечной оси.
   final CrossAxisAlignment centerCross;
+
+  /// Привязка к верхнему левому углу области.
   final Alignment topLeft;
+
+  /// Нулевая геометрия для варианта без зазора или смещения.
   final double zero;
+
+  /// Полностью прозрачный цвет для слоя без заливки.
   final Color transparent;
+
+  /// Ширина удаления в логических пикселях.
   final double removeWidth;
+
+  /// Высота удаления в логических пикселях.
   final double removeHeight;
+
+  /// Размер области иконки удаления в логических пикселях.
   final double removeIconExtent;
   @override
   AppControlMetrics copyWith({

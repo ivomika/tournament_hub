@@ -5,8 +5,12 @@ import 'package:tournament_app/presentation/design_system/foundation/spacing/app
 import 'package:tournament_app/presentation/widgetbook/components/button/button_fixture.dart';
 import 'package:tournament_app/presentation/widgetbook/widgets/roster_row/roster_fixture.dart';
 
+/// Показывает воспроизводимое состояние адаптивных раскладок при заданных входных данных.
 class ResponsiveFixture extends StatelessWidget {
+  /// Создаёт пример со стандартным или увеличенным масштабом текста.
   const ResponsiveFixture({this.scaled = false, super.key});
+
+  /// Увеличивает масштаб текста до 1,6 и подставляет длинное имя в строке состава.
   final bool scaled;
   @override
   Widget build(BuildContext context) => MediaQuery(

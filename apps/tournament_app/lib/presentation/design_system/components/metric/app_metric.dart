@@ -6,7 +6,9 @@ import 'package:tournament_app/presentation/design_system/foundation/icons/app_g
 export 'package:tournament_app/presentation/design_system/components/metric/app_metric_theme.dart'
     show AppMetricKind;
 
+/// Показывает одно значение с поясняющей подписью и иконкой, если её предусматривает вариант.
 class AppMetric extends StatelessWidget {
+  /// Создаёт метрику из готового локализованного значения и подписи.
   const AppMetric({
     required this.value,
     required this.label,
@@ -15,8 +17,20 @@ class AppMetric extends StatelessWidget {
     this.glyph = AppGlyph.trophy,
     super.key,
   });
-  final String value, label, semanticLabel;
+
+  /// Текущее значение, переданное владельцем состояния.
+  final String value;
+
+  /// Локализованная подпись элемента, передаваемая вызывающим экраном.
+  final String label;
+
+  /// Локализованное описание значения для программы чтения с экрана.
+  final String semanticLabel;
+
+  /// Вариант оформления, который отличает обычную метрику от достижения.
   final AppMetricKind kind;
+
+  /// Иконка достижения. На узком экране стоит перед текстом, на широком — после.
   final AppGlyph glyph;
   @override
   Widget build(BuildContext context) {

@@ -1,12 +1,14 @@
-import 'package:tournament_app/app/bootstrap/bootstrap_resource.dart';
-import 'package:tournament_app/app/bootstrap/bootstrap_step.dart';
-import 'package:tournament_app/app/bootstrap/profile_bootstrap_context.dart';
-import 'package:tournament_app/app/routing/app_routes.dart';
-import 'package:tournament_app/app/navigation/app_navigation_session.dart';
-import 'package:tournament_app/presentation/operations/operation_request.dart';
+import 'package:tournament_app/app/bootstrap/execution/bootstrap_resource.dart';
+import 'package:tournament_app/app/bootstrap/execution/bootstrap_step.dart';
+import 'package:tournament_app/app/bootstrap/steps/profile_bootstrap_context.dart';
+import 'package:tournament_app/app/navigation/coordination/app_navigation_session.dart';
+import 'package:tournament_app/app/navigation/routes/app_routes.dart';
+import 'package:tournament_app/domain/domain.dart';
 
+/// Создаёт навигационную сессию из загруженного профиля и логгеров после старта UI.
 final class InitializeNavigationStep
     implements BootstrapStep<ProfileBootstrapContext, AppNavigationSession> {
+  /// Создаёт шаг, готовый принять контекст успешно загруженного профиля.
   const InitializeNavigationStep();
 
   @override

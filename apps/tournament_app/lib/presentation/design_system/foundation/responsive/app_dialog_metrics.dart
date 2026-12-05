@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+/// Размеры диалога и оформление его заголовка и сообщения.
 class AppDialogMetrics extends ThemeExtension<AppDialogMetrics> {
+  /// Создаёт набор с явно переданными параметрами для установки в теме.
   const AppDialogMetrics({
     required this.desktopInset,
     required this.maxWidth,
@@ -8,10 +10,20 @@ class AppDialogMetrics extends ThemeExtension<AppDialogMetrics> {
     required this.desktopTitleLine,
     required this.desktopTitleSize,
   });
+
+  /// Ограничивающий отступ для широкого режима.
   final double desktopInset;
+
+  /// Ширина верхней границы в логических пикселях.
   final double maxWidth;
+
+  /// Множитель высоты строки для заголовка в мобильной раскладке.
   final double mobileTitleLine;
+
+  /// Множитель высоты строки для заголовка в широкой раскладке.
   final double desktopTitleLine;
+
+  /// Размер заголовка в широкой раскладке для компоновки и отображения.
   final double desktopTitleSize;
   @override
   AppDialogMetrics copyWith({

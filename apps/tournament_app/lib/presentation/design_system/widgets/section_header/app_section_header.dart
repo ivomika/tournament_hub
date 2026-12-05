@@ -1,31 +1,14 @@
+import 'package:tournament_app/presentation/design_system/widgets/section_header/app_header_action.dart';
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/design_system/widgets/section_header/app_section_header_theme.dart';
 import 'package:tournament_app/presentation/design_system/components/button/app_button.dart';
 import 'package:tournament_app/presentation/design_system/components/button/app_button_theme.dart';
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_glyph.dart';
+export 'package:tournament_app/presentation/design_system/widgets/section_header/app_header_action.dart';
 
-enum AppHeaderActionKind {
-  save(AppGlyph.check),
-  edit(AppGlyph.edit),
-  add(AppGlyph.plus),
-  share(AppGlyph.qr);
-
-  const AppHeaderActionKind(this.glyph);
-  final AppGlyph glyph;
-}
-
-class AppHeaderAction {
-  const AppHeaderAction({
-    required this.kind,
-    required this.label,
-    required this.onPressed,
-  });
-  final AppHeaderActionKind kind;
-  final String label;
-  final VoidCallback? onPressed;
-}
-
+/// Собирает заголовок раздела из названия, кнопки возврата и дополнительного действия.
 class AppSectionHeader extends StatelessWidget {
+  /// Принимает локализованные подписи. Возможность нажать боковые действия зависит от их callbacks.
   const AppSectionHeader({
     required this.title,
     required this.backLabel,
@@ -34,9 +17,20 @@ class AppSectionHeader extends StatelessWidget {
     this.leadingGlyph,
     super.key,
   });
-  final String title, backLabel;
+
+  /// Основной заголовок раздела, который виден пользователю.
+  final String title;
+
+  /// Локализованная подпись действия возврата для доступности.
+  final String backLabel;
+
+  /// Запрашивает возврат. При null кнопка возврата недоступна.
   final VoidCallback? onBack;
+
+  /// Необязательное действие справа от заголовка.
   final AppHeaderAction? action;
+
+  /// Значок перед заголовком. При null используется штатный знак возврата.
   final AppGlyph? leadingGlyph;
   AppButtonKind _resolveActionKind() {
     if (action?.kind == AppHeaderActionKind.save) {

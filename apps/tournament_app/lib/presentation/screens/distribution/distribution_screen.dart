@@ -1,20 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_layout.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_layout.dart';
 import 'package:tournament_app/presentation/design_system/components/button/app_button.dart';
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_glyph.dart';
-import 'package:tournament_app/presentation/screens/distribution/distribution_screen_state.dart';
+import 'package:tournament_app/presentation/state/distribution/distribution_state.dart';
 import 'package:tournament_app/presentation/screens/distribution/distribution_screen_theme.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_canvas.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_canvas.dart';
 import 'package:tournament_app/presentation/design_system/widgets/section_header/app_section_header.dart';
 import 'package:tournament_app/presentation/design_system/widgets/identity/app_identity.dart';
 import 'package:tournament_app/presentation/design_system/widgets/identity/app_identity_theme.dart';
-import 'package:tournament_app/presentation/design_system/widgets/adaptive_grid/app_adaptive_grid.dart';
+import 'package:tournament_app/presentation/design_system/layouts/adaptive_grid/app_adaptive_grid.dart';
 import 'package:tournament_app/presentation/design_system/components/avatar/app_avatar_size.dart';
 import 'package:tournament_app/presentation/design_system/components/surface/app_surface.dart';
 import 'package:tournament_app/presentation/design_system/components/surface/app_surface_theme.dart';
 
+/// Строит представление экрана распределения персонажей из готовых данных и переданных действий.
 class DistributionScreen extends StatelessWidget {
+  /// Связывает данные экрана распределения персонажей с действиями, переданными владельцем экрана.
   const DistributionScreen({
     required this.state,
     required this.onBack,
@@ -22,8 +24,18 @@ class DistributionScreen extends StatelessWidget {
     required this.onStart,
     super.key,
   });
+
+  /// Фаза раздачи и текущие назначения персонажей участникам.
   final DistributionScreenState state;
-  final VoidCallback? onBack, onShare, onStart;
+
+  /// Запрашивает возврат; переход выполняет вызывающая сторона.
+  final VoidCallback? onBack;
+
+  /// Запрашивает предоставление доступа к просматриваемым данным.
+  final VoidCallback? onShare;
+
+  /// Запрашивает начало следующего этапа турнира.
+  final VoidCallback? onStart;
   @override
   Widget build(BuildContext context) {
     final appearance = DistributionScreenTheme.of(context),

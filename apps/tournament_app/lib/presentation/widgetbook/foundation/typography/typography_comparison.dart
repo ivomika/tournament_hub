@@ -4,19 +4,38 @@ import 'package:tournament_app/presentation/design_system/foundation/layout/foun
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
 import 'package:tournament_app/presentation/widgetbook/comparison/comparison_spec.dart';
 import 'package:tournament_app/presentation/widgetbook/visual_viewport.dart';
+part 'package:tournament_app/presentation/widgetbook/foundation/typography/source_text_fixture.dart';
 
+/// Роли типографики, сопоставленные образцам текста в прототипе.
 enum SourceTextRole {
+  /// Крупная надпись бренда на первом экране.
   display,
+
+  /// Основной заголовок экрана.
   heading,
+
+  /// Заголовок раздела или название турнира.
   title,
+
+  /// Основной текст. Пример содержит латиницу, кириллицу и цифры.
   body,
+
+  /// Подпись интерактивного действия.
   label,
+
+  /// Вспомогательный текст для метаданных и пояснений.
   caption,
+
+  /// Заголовок в компактной шапке.
   compactHeader,
+
+  /// Заголовок в шапке с большим доступным пространством.
   comfortableHeader,
 }
 
+/// Задаёт измеряемые состояния типографики для сравнения с прототипом.
 abstract final class TypographyComparison {
+  /// Сценарии и контрольные параметры сравнения этого элемента с прототипом.
   static final spec = ComparisonSpec(
     component: 'typography',
     title: 'Foundation Typography',
@@ -66,42 +85,4 @@ abstract final class TypographyComparison {
     'Новый турнир',
     'Новый турнир',
   ];
-}
-
-class SourceTextFixture extends StatelessWidget {
-  const SourceTextFixture({required this.role, super.key});
-  final SourceTextRole role;
-  @override
-  Widget build(BuildContext context) {
-    final appearance = Theme.of(context),
-        styles = AppTextStyles(appearance),
-        localizations = FoundationLocalizations.of(context);
-    final style = switch (role) {
-      SourceTextRole.display => styles.display,
-      SourceTextRole.heading => styles.heading,
-      SourceTextRole.title => styles.title,
-      SourceTextRole.body => styles.body,
-      SourceTextRole.label => styles.label,
-      SourceTextRole.caption => styles.caption,
-      SourceTextRole.compactHeader => styles.compactHeader,
-      SourceTextRole.comfortableHeader => styles.comfortableHeader,
-    };
-    final value = switch (role) {
-      SourceTextRole.display => localizations.typeSource0,
-      SourceTextRole.heading => localizations.typeSource1,
-      SourceTextRole.title => localizations.typeSource2,
-      SourceTextRole.body => localizations.typeSource3,
-      SourceTextRole.label => localizations.typeSource4,
-      SourceTextRole.caption => localizations.typeSource5,
-      SourceTextRole.compactHeader => localizations.typeSource6,
-      SourceTextRole.comfortableHeader => localizations.typeSource7,
-    };
-    return SizedBox(
-      width: appearance.extension<FoundationLayout>()!.fullWidth,
-      child: Text(
-        value,
-        style: style.copyWith(color: appearance.colorScheme.onSurface),
-      ),
-    );
-  }
 }

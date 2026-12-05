@@ -5,9 +5,16 @@ import 'package:tournament_app/presentation/design_system/components/surface/app
 import 'package:tournament_app/presentation/design_system/components/surface/app_surface_theme.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
 
+/// Показывает воспроизводимое состояние визуальной поверхности при заданных входных данных.
 class SurfaceFixture extends StatelessWidget {
+  /// Задаёт высоту внешней поверхности и наличие вложенного блока.
   const SurfaceFixture({this.raised = false, this.nested = false, super.key});
-  final bool raised, nested;
+
+  /// Применяет цвет приподнятой поверхности к внешнему блоку.
+  final bool raised;
+
+  /// Показывает вторую поверхность внутри основного блока.
+  final bool nested;
   @override
   Widget build(BuildContext context) {
     final appearance = Theme.of(context),

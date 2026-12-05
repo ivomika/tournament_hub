@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/screens/roster/roster_screen.dart';
-import 'package:tournament_app/presentation/screens/roster/roster_screen_state.dart';
+import 'package:tournament_app/presentation/state/roster/roster_state.dart';
 
+/// Показывает воспроизводимое состояние экрана состава турнира при заданных входных данных.
 class RosterFixture extends StatelessWidget {
+  /// Создаёт воспроизводимый образец экрана состава турнира для визуального сценария.
   const RosterFixture({super.key});
+
+  /// Оставляет кнопку активной в примере без побочных эффектов при нажатии.
   static void action() {}
   @override
   Widget build(BuildContext context) => RosterScreen(

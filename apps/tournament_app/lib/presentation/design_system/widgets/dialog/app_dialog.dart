@@ -3,7 +3,9 @@ import 'package:tournament_app/presentation/design_system/widgets/dialog/app_dia
 import 'package:tournament_app/presentation/design_system/components/button/app_button.dart';
 import 'package:tournament_app/presentation/design_system/components/button/app_button_theme.dart';
 
+/// Выводит запрос с двумя независимыми действиями для принятия решения.
 class AppDialog extends StatelessWidget {
+  /// Принимает локализованные подписи и callbacks. Каждое действие доступно, если передан его обработчик.
   const AppDialog({
     required this.title,
     required this.content,
@@ -16,10 +18,34 @@ class AppDialog extends StatelessWidget {
     this.leading,
     super.key,
   });
-  final String title, content, confirmLabel, cancelLabel;
+
+  /// Короткий заголовок, называющий запрашиваемое действие.
+  final String title;
+
+  /// Пояснение последствия действия или причины запроса.
+  final String content;
+
+  /// Видимая подпись кнопки подтверждения.
+  final String confirmLabel;
+
+  /// Видимая подпись кнопки отмены.
+  final String cancelLabel;
+
+  /// Дополнительный элемент перед заголовком. При null не рисуется.
   final Widget? leading;
-  final VoidCallback? onConfirm, onCancel;
-  final FocusNode? confirmFocus, cancelFocus;
+
+  /// Обрабатывает подтверждение. При null действие недоступно.
+  final VoidCallback? onConfirm;
+
+  /// Обрабатывает отмену. При null действие недоступно.
+  final VoidCallback? onCancel;
+
+  /// Внешний узел фокуса кнопки подтверждения.
+  final FocusNode? confirmFocus;
+
+  /// Внешний узел фокуса кнопки отмены.
+  final FocusNode? cancelFocus;
+
   @override
   Widget build(BuildContext context) {
     final appearance = AppDialogTheme.of(context);

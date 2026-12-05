@@ -7,10 +7,23 @@ import 'package:tournament_app/presentation/design_system/foundation/typography/
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
 import 'package:tournament_app/presentation/widgetbook/comparison/comparison_spec.dart';
 import 'package:tournament_app/presentation/widgetbook/visual_viewport.dart';
+part 'package:tournament_app/presentation/widgetbook/foundation/elevation/shadow_sample_fixture.dart';
 
-enum ElevationSample { floating, sheet, dialog }
+/// Поддерживаемые варианты уровней высоты поверхностей и их визуальное назначение.
+enum ElevationSample {
+  /// Небольшая поверхность, визуально приподнятая над основным экраном.
+  floating,
 
+  /// Открытый лист с доступными вариантами.
+  sheet,
+
+  /// Приподнятая поверхность модального диалога.
+  dialog,
+}
+
+/// Задаёт измеряемые состояния уровней высоты поверхностей для сравнения с прототипом.
 abstract final class ElevationComparison {
+  /// Сценарии и контрольные параметры сравнения этого элемента с прототипом.
   static final spec = ComparisonSpec(
     component: 'elevation',
     title: 'Foundation Elevation',
@@ -59,53 +72,4 @@ abstract final class ElevationComparison {
   );
   static Widget _source(BuildContext context) =>
       const ShadowSampleFixture(source: true);
-}
-
-class ShadowSampleFixture extends StatelessWidget {
-  const ShadowSampleFixture({
-    this.sample = ElevationSample.floating,
-    this.source = false,
-    super.key,
-  });
-  final ElevationSample sample;
-  final bool source;
-  @override
-  Widget build(BuildContext context) {
-    final appearance = Theme.of(context),
-        runtimeElevation = appearance.extension<AppElevation>()!,
-        runtimeFoundationSampleMetrics = appearance
-            .extension<FoundationSampleMetrics>()!,
-        localizations = FoundationLocalizations.of(context);
-    final shadow = switch (sample) {
-      ElevationSample.floating => runtimeElevation.floating,
-      ElevationSample.sheet => runtimeElevation.sheet,
-      ElevationSample.dialog => runtimeElevation.dialog,
-    };
-    final label = source
-        ? localizations.elevationSource
-        : switch (sample) {
-            ElevationSample.floating => localizations.elevationFloating,
-            ElevationSample.sheet => localizations.elevationSheet,
-            ElevationSample.dialog => localizations.elevationDialog,
-          };
-    return SizedBox(
-      width: appearance.extension<FoundationLayout>()!.fullWidth,
-      height: runtimeFoundationSampleMetrics.shapeExtent,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: appearance.colorScheme.surface,
-          borderRadius: appearance.extension<AppShape>()!.surface,
-          boxShadow: [shadow],
-        ),
-        child: Align(
-          alignment: runtimeFoundationSampleMetrics.center,
-          child: Text(
-            label,
-            style: AppTextStyles(appearance).caption
-                .copyWith(fontSize: runtimeFoundationSampleMetrics.fontSize),
-          ),
-        ),
-      ),
-    );
-  }
 }

@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/design_system/foundation/colors/palette/palette_theme.dart';
 
+/// Создаёт образец, связывающий цвет и отображаемые подписи каталога.
 typedef ColorSample = ({String label, Color value});
 
+/// Каталог образцов, визуально показывающий цветовые роли темы.
 class ColorPalette extends StatelessWidget {
+  /// Создаёт элемент с переданными настройками отображения.
   const ColorPalette({
     required this.title,
     required this.description,
@@ -11,8 +14,13 @@ class ColorPalette extends StatelessWidget {
     super.key,
   });
 
+  /// Заголовок блока, используемый для его визуальной идентификации.
   final String title;
+
+  /// Пояснение о назначении образца, показанное рядом с ним.
   final String description;
+
+  /// Упорядоченные образцы, которые каталог выводит без преобразования.
   final List<ColorSample> samples;
 
   // Внешнее представление цвета, а не строковый discriminator состояния.

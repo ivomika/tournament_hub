@@ -2,11 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/design_system/foundation/typography/catalog/typography_catalog_theme.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
 
+/// Создаёт типографический образец с метаданными для отображения в каталоге.
 typedef TextStyleSample = ({String label, String text, TextStyle style});
 
+/// Показывает готовые стили текста и их роль в интерфейсе.
 class TypographyCatalog extends StatelessWidget {
+  /// Создаёт элемент с переданными настройками отображения.
   const TypographyCatalog({required this.samples, super.key});
 
+  /// Упорядоченные образцы, которые каталог выводит без преобразования.
   final List<TextStyleSample> samples;
 
   @override

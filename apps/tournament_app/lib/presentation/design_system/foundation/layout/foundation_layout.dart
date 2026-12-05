@@ -2,7 +2,9 @@ import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/material.dart';
 
+/// Оформление и геометрия каталога фундаментальных токенов.
 class FoundationLayout extends ThemeExtension<FoundationLayout> {
+  /// Создаёт набор с явно переданными параметрами для установки в теме.
   const FoundationLayout({
     required this.pagePadding,
     required this.tilePadding,
@@ -19,19 +21,47 @@ class FoundationLayout extends ThemeExtension<FoundationLayout> {
     required this.textAlignment,
     required this.centered,
   });
+
+  /// Внутренний отступ для страницы.
   final EdgeInsets pagePadding;
+
+  /// Внутренний отступ для плитки.
   final EdgeInsets tilePadding;
+
+  /// Отступ между элементами малого варианта.
   final double smallGap;
+
+  /// Промежуток между соседними элементами раскладки.
   final double gap;
+
+  /// Отступ между элементами раздела.
   final double sectionGap;
+
+  /// Ширина плитки в логических пикселях.
   final double tileWidth;
+
+  /// Высота плитки с образцом цвета в логических пикселях.
   final double colorTileHeight;
+
+  /// Размер образца цвета для компоновки и отображения.
   final double swatchSize;
+
+  /// Ширина обводки в логических пикселях.
   final double borderWidth;
+
+  /// Радиус скругления для угла.
   final BorderRadius cornerRadius;
+
+  /// Радиус скругления для образца цвета.
   final BorderRadius swatchRadius;
+
+  /// Ширина области, занимающей всё выделенное место в каталоге.
   final double fullWidth;
+
+  /// Выравнивание для содержимого текста.
   final CrossAxisAlignment textAlignment;
+
+  /// Центрирование образцов внутри их области.
   final MainAxisAlignment centered;
   @override
   FoundationLayout copyWith({

@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tournament_app/app/navigation/interaction_result_channel.dart';
-import 'package:tournament_app/app/navigation/navigation_context.dart';
+import 'package:tournament_app/app/navigation/coordination/interaction_result_channel.dart';
+import 'package:tournament_app/app/navigation/coordination/navigation_entry_id.dart';
 import 'package:tournament_app/presentation/navigation/interaction_operation.dart';
 import 'package:tournament_app/presentation/navigation/interaction_outcome.dart';
 import 'package:tournament_app/presentation/navigation/navigation_feedback.dart';

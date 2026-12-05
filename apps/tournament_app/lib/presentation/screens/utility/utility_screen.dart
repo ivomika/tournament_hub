@@ -1,23 +1,32 @@
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_centered_screen.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_centered_screen.dart';
 import 'package:tournament_app/presentation/design_system/widgets/section_header/app_section_header.dart';
 import 'package:tournament_app/presentation/design_system/components/button/app_button.dart';
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_glyph.dart';
-import 'package:tournament_app/presentation/screens/utility/utility_screen_state.dart';
+import 'package:tournament_app/presentation/state/utility/utility_state.dart';
 import 'package:tournament_app/presentation/screens/utility/utility_screen_theme.dart';
 import 'package:tournament_app/presentation/design_system/components/progress_indicator/app_progress_indicator.dart';
 
+/// Строит представление экрана ожидания или ошибки из готовых данных и переданных действий.
 class UtilityScreen extends StatelessWidget {
+  /// Связывает данные экрана ожидания или ошибки с действиями, переданными владельцем экрана.
   const UtilityScreen({
     required this.state,
     required this.onBack,
     required this.onRetry,
     super.key,
   });
+
+  /// Заголовок, сообщение и значимые действия вспомогательного состояния.
   final UtilityScreenState state;
-  final VoidCallback? onBack, onRetry;
+
+  /// Запрашивает возврат; переход выполняет вызывающая сторона.
+  final VoidCallback? onBack;
+
+  /// Запускает повтор текущего действия после сбоя.
+  final VoidCallback? onRetry;
   @override
   Widget build(BuildContext context) {
     final appearance = UtilityScreenTheme.of(context),

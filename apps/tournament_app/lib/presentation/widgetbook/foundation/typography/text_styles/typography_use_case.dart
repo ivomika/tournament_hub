@@ -7,16 +7,20 @@ import 'package:tournament_app/presentation/design_system/foundation/theme/theme
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
 import 'package:widgetbook/widgetbook.dart';
 
+/// Сценарий Widgetbook, создающий фиксированное состояние для каталога.
 final typographyUseCase = WidgetbookUseCase(
   name: 'Text styles',
   builder: TypographyPreview.build,
 );
 
+/// Подготавливает варианты типографики для предпросмотра и визуальных проверок.
 abstract final class TypographyPreview {
+  /// Создаёт экземпляр типографики для предпросмотра.
   static Widget build(BuildContext context) {
     return const FoundationScenarioHost(child: Builder(builder: buildSamples));
   }
 
+  /// Строит варианты типографики для визуального сравнения.
   static Widget buildSamples(BuildContext context) {
     final strings = FoundationLocalizations.of(context);
     final theme = Theme.of(context);

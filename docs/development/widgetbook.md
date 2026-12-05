@@ -16,7 +16,7 @@ Widgetbook подключён в Flutter-клиент как отдельный 
 
 ## Структура
 
-- `lib/main_widgetbook.dart` вызывает `app/widgetbook_bootstrap.dart`; bootstrap только выполняет `runApp` оболочки `TournamentWidgetbookApp`.
+- `lib/main_widgetbook.dart` вызывает `app/bootstrap/entrypoints/widgetbook_bootstrap.dart`; bootstrap только выполняет `runApp` оболочки `TournamentWidgetbookApp`.
 - Оболочка находится в `presentation/widgetbook/widgetbook_app.dart`, scoped registry — в `widgetbook_catalog.dart`. По решению задачи 33 это заменяет временный standalone main задачи 32; основной main.dart и launcher не менялись.
 - Будущие use cases располагаются в собственных папках scopes foundation/components/widgets/screens и используют общие с golden сценарии. [Визуальный workflow](visual-workflow.md) описывает добавление и проверку.
 - Foundation showcases используют общий тёмный стиль, реальные bundled fonts и ru ARB. Product screens, addons и Cloud integration не добавлены; chrome инструмента предоставляется пакетом.

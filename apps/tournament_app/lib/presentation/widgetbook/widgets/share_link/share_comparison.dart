@@ -5,7 +5,9 @@ import 'package:tournament_app/presentation/widgetbook/widgets/share_link/share_
 import 'package:tournament_app/presentation/widgetbook/comparison/comparison_spec.dart';
 import 'package:tournament_app/presentation/widgetbook/visual_viewport.dart';
 
+/// Задаёт измеряемые состояния ссылки для предоставления доступа для сравнения с прототипом.
 abstract final class ShareComparison {
+  /// Сценарии и контрольные параметры сравнения этого элемента с прототипом.
   static final spec = ComparisonSpec(
     component: 'share-link',
     title: 'AppShareLink',

@@ -1,18 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_layout.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_layout.dart';
 import 'package:tournament_app/presentation/design_system/components/button/app_button.dart';
 import 'package:tournament_app/presentation/design_system/components/button/app_button_theme.dart';
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_glyph.dart';
-import 'package:tournament_app/presentation/screens/results/results_screen_state.dart';
+import 'package:tournament_app/presentation/state/results/results_state.dart';
 import 'package:tournament_app/presentation/screens/results/results_screen_theme.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_canvas.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_canvas.dart';
 import 'package:tournament_app/presentation/design_system/widgets/section_header/app_section_header.dart';
 import 'package:tournament_app/presentation/design_system/widgets/disclosure/app_disclosure.dart';
-import 'package:tournament_app/presentation/design_system/widgets/adaptive_grid/app_adaptive_grid.dart';
+import 'package:tournament_app/presentation/design_system/layouts/adaptive_grid/app_adaptive_grid.dart';
 import 'package:tournament_app/presentation/design_system/widgets/ranking_row/app_ranking_row.dart';
 
+/// Строит представление экрана итоговых мест турнира из готовых данных и переданных действий.
 class ResultsScreen extends StatelessWidget {
+  /// Связывает данные экрана итоговых мест турнира с действиями, переданными владельцем экрана.
   const ResultsScreen({
     required this.state,
     required this.onBack,
@@ -21,8 +23,21 @@ class ResultsScreen extends StatelessWidget {
     required this.onHome,
     super.key,
   });
+
+  /// Итоговые места участников и сведения о турнире.
   final ResultsScreenState state;
-  final VoidCallback? onBack, onShare, onBracket, onHome;
+
+  /// Запрашивает возврат; переход выполняет вызывающая сторона.
+  final VoidCallback? onBack;
+
+  /// Запрашивает предоставление доступа к просматриваемым данным.
+  final VoidCallback? onShare;
+
+  /// Запрашивает открытие сетки турнира.
+  final VoidCallback? onBracket;
+
+  /// Запрашивает переход на главный экран.
+  final VoidCallback? onHome;
   @override
   Widget build(BuildContext context) {
     final appearance = ResultsScreenTheme.of(context),

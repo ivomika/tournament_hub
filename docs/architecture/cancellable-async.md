@@ -28,7 +28,7 @@ Scope регистрирует каждую операцию до вызова �
 
 Доставка в state синхронная. После начала callback scope не может прервать его выполнение; закрытие из самого callback сохраняет уже начатую доставку. Исключение callback становится ошибкой операции без рекурсивного вызова того же обработчика. Новая асинхронная работа внутри обработчика должна отдельно наследовать владельца.
 
-С задачи112 реализация находится в [domain/operations](../../apps/tournament_app/lib/domain/operations/operation_scope.dart), использует только dart:async, без пакетов и Flutter API. OperationRequest/Scope/Outcome/ManagedOperation перенесены без изменения semantics; прежние presentation/operations содержат только compatibility exports тех же типов. Это позволяет use cases и infrastructure владеть отменяемыми источниками без обратного импорта presentation. OperationSequence объединяет последовательные шаги одного сценария: закрытый scope не запускает следующий request factory, typed OperationAborted различает отмену от технической ошибки. Общая утилита lifetime не становится сущностью профиля. Применение и пределы физической отмены storage: [регистрация](local-profile-registration.md).
+Реализация находится в [domain/base/models](../../apps/tournament_app/lib/domain/base/models/operation_scope.dart) и использует dart:async. OperationRequest/Scope/Outcome/ManagedOperation доступны клиентским слоям через domain/domain.dart. Это позволяет use cases и infrastructure владеть отменяемыми источниками без обратного импорта presentation. OperationSequence объединяет последовательные шаги одного сценария: закрытый scope не запускает следующий request factory, typed OperationAborted различает отмену от технической ошибки. Общая утилита lifetime не становится сущностью профиля. Применение и пределы физической отмены storage: [регистрация](local-profile-registration.md).
 
 ### Использование
 
@@ -50,7 +50,7 @@ final operation = operations.run<Profile>(
 
 Scope хранит авторитетное состояние операции и своего закрытия; отдельный дублирующий isDisposed не нужен. Это не означает отсутствия lifecycle-состояния внутри механизма. Owner по-прежнему обязан закрыть scope. Если Flutter dispose синхронен, owner-обвязка должна сразу инициировать закрытие и явно наблюдать Future очистки и его ошибки; unawaited без обработки ошибок не является завершением shutdown.
 
-Продуктовые bindings, DI и универсальный binding Flutter lifecycle не создавались в этом срезе. Контракт проверен18 сценариями [operation_scope_test.dart](../../apps/tournament_app/test/presentation/operations/operation_scope_test.dart), включая10 одновременных операций и reentrant close.
+Доменный контракт проверяют 18 сценариев, включая десять одновременных операций и повторный вызов закрытия из уже выполняющегося callback. [Тесты OperationScope](../../apps/tournament_app/test/domain/base/models/operation_scope_test.dart)
 
 ### Миграция существующей навигации
 

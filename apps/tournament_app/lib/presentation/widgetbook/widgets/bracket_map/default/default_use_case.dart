@@ -2,20 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:tournament_app/presentation/design_system/widgets/bracket_map/app_bracket_map.dart';
 import 'package:tournament_app/presentation/design_system/widgets/bracket_node/app_bracket_node.dart';
+part 'package:tournament_app/presentation/widgetbook/widgets/bracket_map/default/bracket_map_fixture.dart';
 
+/// Публикует в Widgetbook демонстрационный образец в базовом состоянии.
 final bracketMapDefaultUseCase = WidgetbookUseCase(
   name: 'prepared diagram',
   builder: BracketMapDefaultUseCase.build,
 );
 
+/// Регистрирует в Widgetbook отдельное демонстрационное состояние карты турнирной сетки.
 abstract final class BracketMapDefaultUseCase {
+  /// Создаёт экземпляр карты турнирной сетки для предпросмотра.
   static Widget build(BuildContext context) => const BracketMapFixture();
-}
-
-class BracketMapFixture extends StatefulWidget {
-  const BracketMapFixture({super.key});
-  @override
-  State<BracketMapFixture> createState() => _BracketMapFixtureState();
 }
 
 class _BracketMapFixtureState extends State<BracketMapFixture> {

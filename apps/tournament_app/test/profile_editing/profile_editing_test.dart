@@ -2,28 +2,15 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tournament_app/app/logging/app_loggers.dart';
-import 'package:tournament_app/infrastructure/logging/log_sink.dart';
-import 'package:tournament_app/app/bootstrap/application_bootstrap_plan.dart';
-import 'package:tournament_app/app/bootstrap/bootstrap_runner.dart';
-import 'package:tournament_app/app/bootstrap/bootstrap_state.dart';
-import 'package:tournament_app/app/navigation/app_navigation_session.dart';
-import 'package:tournament_app/app/routing/app_routes.dart';
-import 'package:tournament_app/app/tournament_app.dart';
-import 'package:tournament_app/domain/identifiers/identifier_generator.dart';
-import 'package:tournament_app/domain/identifiers/unique_identifier.dart';
-import 'package:tournament_app/domain/logging/logger.dart';
-import 'package:tournament_app/domain/logging/log_level.dart';
-import 'package:tournament_app/domain/logging/log_record.dart';
-import 'package:tournament_app/domain/logging/log_submission_result.dart';
-import 'package:tournament_app/domain/logging/profile_log_event.dart';
-import 'package:tournament_app/domain/operations/operation_request.dart';
-import 'package:tournament_app/domain/profile/local_profile.dart';
-import 'package:tournament_app/domain/profile/profile_exception.dart';
-import 'package:tournament_app/domain/profile/profile_id.dart';
-import 'package:tournament_app/domain/profile/profile_name.dart';
-import 'package:tournament_app/domain/profile/profile_repository.dart';
-import 'package:tournament_app/domain/profile/update_profile_name_use_case.dart';
+import 'package:tournament_app/domain/domain.dart';
+import 'package:tournament_app/app/composition/dependencies/app_loggers.dart';
+import 'package:tournament_app/infrastructure/base/logging/contract/log_sink.dart';
+import 'package:tournament_app/app/composition/dependencies/application_bootstrap_plan.dart';
+import 'package:tournament_app/app/bootstrap/execution/bootstrap_runner.dart';
+import 'package:tournament_app/app/bootstrap/execution/bootstrap_state.dart';
+import 'package:tournament_app/app/navigation/coordination/app_navigation_session.dart';
+import 'package:tournament_app/app/navigation/routes/app_routes.dart';
+import 'package:tournament_app/app/composition/lifecycle/tournament_app.dart';
 import 'package:tournament_app/presentation/design_system/components/avatar/app_avatar.dart';
 import 'package:tournament_app/presentation/design_system/components/metric/app_metric.dart';
 import 'package:tournament_app/presentation/design_system/widgets/section_header/app_section_header.dart';
@@ -32,12 +19,12 @@ import 'package:tournament_app/presentation/l10n/generated/foundation_localizati
 import 'package:tournament_app/presentation/navigation/navigation_feedback.dart';
 import 'package:tournament_app/presentation/navigation/navigation_intent.dart';
 import 'package:tournament_app/presentation/screens/home/home_screen.dart';
-import 'package:tournament_app/presentation/screens/profile/profile_presentation_mapper.dart';
+import 'package:tournament_app/presentation/state/profile/mapper/profile_presentation_mapper.dart';
 import 'package:tournament_app/presentation/screens/profile/profile_screen.dart';
-import 'package:tournament_app/presentation/screens/profile/profile_screen_state.dart';
-import 'package:tournament_app/presentation/screens/profile_edit/profile_edit_controller.dart';
+import 'package:tournament_app/presentation/state/profile/profile_state.dart';
+import 'package:tournament_app/presentation/controller/profile_edit/profile_edit_controller.dart';
 import 'package:tournament_app/presentation/screens/profile_edit/profile_edit_screen.dart';
-import 'package:tournament_app/presentation/screens/profile_edit/profile_edit_screen_state.dart';
+import 'package:tournament_app/presentation/state/profile_edit/profile_edit_state.dart';
 
 void main() {
   _UpdateTests.run();
@@ -405,8 +392,16 @@ abstract final class _FlowTests {
       _roundTrip,
     );
     testWidgets(
-      'Back discards unsaved input and keeps the saved profile',
+      'system Back discards unsaved input and keeps the saved profile',
       _cancel,
+    );
+    testWidgets(
+      'Back button discards unsaved input and keeps the saved profile',
+      _cancelWithButton,
+    );
+    testWidgets(
+      'Back from a closed editor cannot close a new editor entry',
+      _staleBack,
     );
     testWidgets(
       'saving a direct editor entry returns to the profile',
@@ -549,7 +544,27 @@ abstract final class _FlowTests {
     expect(tester.takeException(), isNull);
   }
 
-  static Future<void> _cancel(WidgetTester tester) async {
+  static Future<void> _cancel(WidgetTester tester) =>
+      _verifyDiscard(tester, _pressSystemBack);
+
+  static Future<void> _cancelWithButton(WidgetTester tester) =>
+      _verifyDiscard(tester, _pressBackButton);
+
+  static Future<void> _pressSystemBack(WidgetTester tester) async {
+    await tester.binding.handlePopRoute();
+  }
+
+  static Future<void> _pressBackButton(WidgetTester tester) async {
+    tester
+        .widget<AppSectionHeader>(find.byType(AppSectionHeader))
+        .onBack!
+        .call();
+  }
+
+  static Future<void> _verifyDiscard(
+    WidgetTester tester,
+    Future<void> Function(WidgetTester) requestBack,
+  ) async {
     final fixture = _Fixture();
     final ready = await _launch(tester, fixture);
     tester.widget<HomeScreen>(find.byType(HomeScreen)).onProfile!.call();
@@ -557,7 +572,7 @@ abstract final class _FlowTests {
     tester.widget<ProfileScreen>(find.byType(ProfileScreen)).onEdit!.call();
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), _ProfileData.newName);
-    await tester.binding.handlePopRoute();
+    await requestBack(tester);
     await tester.pumpAndSettle();
     expect(ready.session.value.currentRoute, isA<ProfileRoute>());
     expect(fixture.repository.writes, 0);
@@ -565,6 +580,34 @@ abstract final class _FlowTests {
       tester.widget<ProfileScreen>(find.byType(ProfileScreen)).state.name,
       _ProfileData.oldName,
     );
+    await tester.pumpWidget(const SizedBox.shrink());
+    await ready.session.close();
+  }
+
+  static Future<void> _staleBack(WidgetTester tester) async {
+    final fixture = _Fixture();
+    final ready = await _launch(tester, fixture);
+    final navigation = ready.session.value;
+    tester.widget<HomeScreen>(find.byType(HomeScreen)).onProfile!.call();
+    await tester.pumpAndSettle();
+    tester.widget<ProfileScreen>(find.byType(ProfileScreen)).onEdit!.call();
+    await tester.pumpAndSettle();
+
+    final previousBack = tester
+        .widget<AppSectionHeader>(find.byType(AppSectionHeader))
+        .onBack!;
+    previousBack();
+    await tester.pumpAndSettle();
+    expect(navigation.currentRoute, isA<ProfileRoute>());
+
+    tester.widget<ProfileScreen>(find.byType(ProfileScreen)).onEdit!.call();
+    await tester.pumpAndSettle();
+    previousBack();
+    await tester.pumpAndSettle();
+    expect(navigation.currentRoute, isA<ProfileEditRoute>());
+    expect(fixture.repository.writes, 0);
+    expect(tester.takeException(), isNull);
+
     await tester.pumpWidget(const SizedBox.shrink());
     await ready.session.close();
   }
@@ -612,9 +655,11 @@ abstract final class _FlowTests {
 }
 
 final class _Fixture {
-  final _Repository repository = _Repository();
-  final _ProfileLogger logger = _ProfileLogger();
-  final _ExecutionIds identifiers = _ExecutionIds();
+  final _MemoryProfileAdapter repository = _MemoryProfileAdapter();
+  final _RecordingProfileLoggerAdapter logger =
+      _RecordingProfileLoggerAdapter();
+  final _SequentialIdentifierAdapter identifiers =
+      _SequentialIdentifierAdapter();
 
   UpdateProfileNameUseCase get useCase => UpdateProfileNameUseCase(
     repository: repository,
@@ -630,7 +675,7 @@ final class _Fixture {
       );
 }
 
-final class _Repository implements ProfileRepository {
+final class _MemoryProfileAdapter implements ProfileRepositoryPort {
   LocalProfile? stored = _ProfileData.create();
   ProfileException? readFailure, writeFailure;
   Completer<void>? writeGate;
@@ -671,7 +716,7 @@ final class _Repository implements ProfileRepository {
   }
 }
 
-final class _ExecutionIds implements IdentifierGenerator {
+final class _SequentialIdentifierAdapter implements IdentifierGeneratorPort {
   final List<UniqueIdentifier> issued = [];
 
   @override
@@ -682,7 +727,8 @@ final class _ExecutionIds implements IdentifierGenerator {
   }
 }
 
-final class _ProfileLogger implements Logger<ProfileLogEvent> {
+final class _RecordingProfileLoggerAdapter
+    implements LoggerPort<ProfileLogEvent> {
   final List<LogRecord> records = [];
   LogSubmissionResult result = const LogAccepted();
 

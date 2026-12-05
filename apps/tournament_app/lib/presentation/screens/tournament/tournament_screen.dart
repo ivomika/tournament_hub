@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_layout.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_layout.dart';
 import 'package:tournament_app/presentation/design_system/components/button/app_button.dart';
 import 'package:tournament_app/presentation/design_system/components/button/app_button_theme.dart';
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_glyph.dart';
-import 'package:tournament_app/presentation/screens/tournament/tournament_screen_state.dart';
+import 'package:tournament_app/presentation/state/tournament/tournament_state.dart';
 import 'package:tournament_app/presentation/screens/tournament/tournament_screen_theme.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_canvas.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_canvas.dart';
 import 'package:tournament_app/presentation/design_system/widgets/section_header/app_section_header.dart';
 import 'package:tournament_app/presentation/design_system/widgets/identity/app_identity.dart';
 import 'package:tournament_app/presentation/design_system/widgets/identity/app_identity_theme.dart';
@@ -14,7 +14,9 @@ import 'package:tournament_app/presentation/design_system/widgets/disclosure/app
 import 'package:tournament_app/presentation/design_system/widgets/data_table/app_data_table.dart';
 import 'package:tournament_app/presentation/design_system/components/score/app_score.dart';
 
+/// Строит представление экрана текущего турнира из готовых данных и переданных действий.
 class TournamentScreen extends StatelessWidget {
+  /// Связывает данные экрана текущего турнира с действиями, переданными владельцем экрана.
   const TournamentScreen({
     required this.state,
     required this.onBack,
@@ -23,8 +25,21 @@ class TournamentScreen extends StatelessWidget {
     required this.onResult,
     super.key,
   });
+
+  /// Фаза турнира, текущая схватка и данные связанных секций.
   final TournamentScreenState state;
-  final VoidCallback? onBack, onShare, onBracket, onResult;
+
+  /// Запрашивает возврат; переход выполняет вызывающая сторона.
+  final VoidCallback? onBack;
+
+  /// Запрашивает предоставление доступа к просматриваемым данным.
+  final VoidCallback? onShare;
+
+  /// Запрашивает открытие сетки турнира.
+  final VoidCallback? onBracket;
+
+  /// Запрашивает ввод результата текущей схватки.
+  final VoidCallback? onResult;
   @override
   Widget build(BuildContext context) {
     final appearance = TournamentScreenTheme.of(context),

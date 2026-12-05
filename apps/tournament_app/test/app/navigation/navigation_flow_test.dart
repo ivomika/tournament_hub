@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tournament_app/app/navigation/app_navigation_session.dart';
-import 'package:tournament_app/app/routing/app_routes.dart';
-import 'package:tournament_app/app/tournament_app.dart';
+import 'package:tournament_app/app/composition/lifecycle/tournament_app.dart';
+import 'package:tournament_app/app/navigation/coordination/app_navigation_session.dart';
+import 'package:tournament_app/app/navigation/routes/app_routes.dart';
+import 'package:tournament_app/domain/domain.dart';
 import 'package:tournament_app/presentation/design_system/foundation/theme/app_theme.dart';
+import 'package:tournament_app/presentation/screens/bootstrap/bootstrap_screen.dart';
 import 'package:tournament_app/presentation/screens/home/home_screen.dart';
 import 'package:tournament_app/presentation/screens/profile/profile_screen.dart';
-import 'package:tournament_app/presentation/screens/bootstrap/bootstrap_screen.dart';
-import 'package:tournament_app/domain/tournament/tournament_id.dart';
 
 void main() => _NavigationFlowTests.run();
 

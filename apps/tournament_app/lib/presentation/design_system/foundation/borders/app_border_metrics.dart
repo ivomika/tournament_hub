@@ -2,16 +2,26 @@ import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/material.dart';
 
+/// Толщины обводок и параметры фокуса в основной теме.
 class AppBorderMetrics extends ThemeExtension<AppBorderMetrics> {
+  /// Создаёт набор с явно переданными параметрами для установки в теме.
   const AppBorderMetrics({
     required this.hairline,
     required this.emphasis,
     required this.highContrastFocus,
     required this.focusOffset,
   });
+
+  /// Минимальная толщина обычной обводки.
   final double hairline;
+
+  /// Толщина обводки для визуально выделенного элемента.
   final double emphasis;
+
+  /// Толщина фокусного кольца в режиме повышенной контрастности.
   final double highContrastFocus;
+
+  /// Смещение для фокуса.
   final double focusOffset;
   @override
   AppBorderMetrics copyWith({

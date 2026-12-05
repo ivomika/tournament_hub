@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
 import 'package:tournament_app/presentation/screens/setup/setup_screen.dart';
-import 'package:tournament_app/presentation/screens/setup/setup_screen_state.dart';
-export 'package:tournament_app/presentation/screens/setup/setup_screen_state.dart';
+import 'package:tournament_app/presentation/state/setup/setup_state.dart';
+export 'package:tournament_app/presentation/state/setup/setup_state.dart';
 
+/// Показывает воспроизводимое состояние настройки турнира при заданных входных данных.
 class SetupFixture extends StatefulWidget {
+  /// Создаёт воспроизводимый образец настройки турнира для визуального сценария.
   const SetupFixture({required this.format, super.key});
+
+  /// Текущий формат турнира для селектора.
   final TournamentFormatDisplay format;
   @override
   State<SetupFixture> createState() => _FixtureState();

@@ -1,25 +1,34 @@
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
-import 'package:tournament_app/presentation/screens/history/history_screen_state.dart';
+import 'package:tournament_app/presentation/state/history/history_state.dart';
 import 'package:tournament_app/presentation/screens/history/history_screen_theme.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_canvas.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_layout.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_centered_screen.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_canvas.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_layout.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_centered_screen.dart';
 import 'package:tournament_app/presentation/design_system/widgets/section_header/app_section_header.dart';
 import 'package:tournament_app/presentation/design_system/widgets/history_entry/app_history_entry.dart';
-import 'package:tournament_app/presentation/design_system/widgets/adaptive_grid/app_adaptive_grid.dart';
+import 'package:tournament_app/presentation/design_system/layouts/adaptive_grid/app_adaptive_grid.dart';
 import 'package:tournament_app/presentation/design_system/components/button/app_button.dart';
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_glyph.dart';
 
+/// Строит представление экрана истории турниров из готовых данных и переданных действий.
 class HistoryScreen extends StatelessWidget {
+  /// Связывает данные экрана истории турниров с действиями, переданными владельцем экрана.
   const HistoryScreen({
     required this.state,
     required this.onBack,
     required this.onCreate,
     super.key,
   });
+
+  /// Текущая фаза истории и записи завершённых турниров.
   final HistoryScreenState state;
-  final VoidCallback? onBack, onCreate;
+
+  /// Запрашивает возврат; переход выполняет вызывающая сторона.
+  final VoidCallback? onBack;
+
+  /// Запрашивает создание турнира.
+  final VoidCallback? onCreate;
   @override
   Widget build(BuildContext context) {
     final appearance = HistoryScreenTheme.of(context),

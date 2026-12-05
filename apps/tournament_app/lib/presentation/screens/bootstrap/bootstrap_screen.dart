@@ -1,21 +1,27 @@
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_icon.dart';
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_glyph.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_canvas.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_canvas.dart';
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
-import 'package:tournament_app/presentation/screens/bootstrap/bootstrap_screen_state.dart';
+import 'package:tournament_app/presentation/state/bootstrap/bootstrap_state.dart';
 import 'package:tournament_app/presentation/screens/bootstrap/bootstrap_screen_theme.dart';
 import 'package:tournament_app/presentation/design_system/components/progress_indicator/app_progress_indicator.dart';
 import 'package:tournament_app/presentation/design_system/components/button/app_button.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_layout.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_layout.dart';
 
+/// Строит представление экрана инициализации приложения из готовых данных и переданных действий.
 class BootstrapScreen extends StatelessWidget {
+  /// Связывает данные экрана инициализации приложения с действиями, переданными владельцем экрана.
   const BootstrapScreen({
     required this.state,
     required this.onRetry,
     super.key,
   });
+
+  /// Текущий этап запуска либо ошибка, при которой можно предложить повтор.
   final BootstrapScreenState state;
+
+  /// Запускает повтор текущего действия после сбоя.
   final VoidCallback? onRetry;
   @override
   Widget build(BuildContext context) {

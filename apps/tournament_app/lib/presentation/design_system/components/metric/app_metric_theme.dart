@@ -11,9 +11,18 @@ import 'package:tournament_app/presentation/design_system/foundation/responsive/
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_icon_theme.dart';
 import 'package:tournament_app/presentation/design_system/foundation/responsive/app_identity_metrics.dart';
 
-enum AppMetricKind { plain, achievement }
+/// Определяет композицию, цвет и размеры карточки метрики.
+enum AppMetricKind {
+  /// Обычное значение с поясняющей подписью.
+  plain,
 
+  /// Акцентная метрика достижения с иконкой рядом со значением и подписью.
+  achievement,
+}
+
+/// Оформление значения, подписи и композиции метрики для текущего размера окна.
 class AppMetricTheme {
+  /// Выбирает оформление по варианту метрики и адаптивному порогу темы.
   AppMetricTheme.of(BuildContext context, AppMetricKind kind) {
     final runtimeTheme = Theme.of(context),
         runtimeSpacing = runtimeTheme.extension<AppSpacing>()!,
@@ -141,19 +150,72 @@ class AppMetricTheme {
     return metrics.plainMinHeight;
   }
 
-  late final bool desktop, achievement;
-  late final Color background, foreground, labelColor;
+  /// Истина при ширине окна выше порога для настольной раскладки.
+  late final bool desktop;
+
+  /// Включает цвет и раскладку метрики достижения.
+  late final bool achievement;
+
+  /// Цвет подложки элемента.
+  late final Color background;
+
+  /// Цвет текста и других элементов переднего плана с учётом контраста подложки.
+  late final Color foreground;
+
+  /// Цвет поясняющей подписи. Может отличаться от цвета значения и иконки.
+  late final Color labelColor;
+
+  /// Внутренние отступы между краем элемента и его содержимым.
   late final EdgeInsets padding;
+
+  /// Скругления внешних углов элемента.
   late final BorderRadius radius;
-  late final TextStyle valueStyle, labelStyle;
-  late final double fullWidth, unrestrictedWidth;
-  late final double minHeight,
-      gap,
-      contentGap,
-      iconExtent,
-      iconOpacity,
-      maxLabelWidth;
-  late final CrossAxisAlignment start, centerCross, stretch;
-  late final MainAxisAlignment center, between;
+
+  /// Стиль числового или текстового значения с учётом его визуального приоритета.
+  late final TextStyle valueStyle;
+
+  /// Стиль подписи, согласованный с типографикой и цветом компонента.
+  late final TextStyle labelStyle;
+
+  /// Ограничение, при котором элемент занимает всю доступную ширину.
+  late final double fullWidth;
+
+  /// Ограничение, оставляющее тексту всю доступную ширину без дополнительного предела.
+  late final double unrestrictedWidth;
+
+  /// Нижняя граница высоты элемента в логических пикселях.
+  late final double minHeight;
+
+  /// Горизонтальный отступ между иконкой достижения и текстовым блоком.
+  late final double gap;
+
+  /// Отступ между значением и его подписью.
+  late final double contentGap;
+
+  /// Размер области иконки в логических пикселях.
+  late final double iconExtent;
+
+  /// Коэффициент непрозрачности иконки от полностью прозрачной до непрозрачной.
+  late final double iconOpacity;
+
+  /// Максимальная ширина подписи достижения для широкой раскладки.
+  late final double maxLabelWidth;
+
+  /// Выравнивание у начала поперечной оси.
+  late final CrossAxisAlignment start;
+
+  /// Центрирование по поперечной оси.
+  late final CrossAxisAlignment centerCross;
+
+  /// Растяжение дочернего элемента на всю доступную ширину по поперечной оси.
+  late final CrossAxisAlignment stretch;
+
+  /// Центрирование содержимого по основной оси.
+  late final MainAxisAlignment center;
+
+  /// Раскладывает значение и подпись по противоположным краям основной оси.
+  late final MainAxisAlignment between;
+
+  /// Выравнивание строк текста внутри области содержимого.
   late final TextAlign textAlign;
 }

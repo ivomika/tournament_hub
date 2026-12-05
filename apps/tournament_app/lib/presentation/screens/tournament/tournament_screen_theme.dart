@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_layout_theme.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_layout_theme.dart';
 import 'package:tournament_app/presentation/design_system/foundation/responsive/app_responsive.dart';
 import 'package:tournament_app/presentation/design_system/widgets/identity/app_identity_theme.dart';
 
+/// Токены экрана текущего турнира, разрешаемые один раз для заданного контекста.
 class TournamentScreenTheme extends AppScreenLayoutTheme {
+  /// Фиксирует набор токенов экрана текущего турнира для заданной конфигурации.
   TournamentScreenTheme.of(BuildContext context) : super.of(context) {
     final appearance = Theme.of(context);
     final base = AppIdentityTheme.of(
@@ -50,6 +52,13 @@ class TournamentScreenTheme extends AppScreenLayoutTheme {
       color: appearance.colorScheme.primary,
     );
   }
-  late final AppIdentityTheme currentIdentity, nextIdentity;
+
+  /// Тема портретов и имён участников текущей схватки.
+  late final AppIdentityTheme currentIdentity;
+
+  /// Компактная тема участников следующей схватки.
+  late final AppIdentityTheme nextIdentity;
+
+  /// Стиль чисел в блоке турнирных очков.
   late final TextStyle points;
 }

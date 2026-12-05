@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_layout.dart';
-import 'package:tournament_app/presentation/screens/settings/settings_screen_state.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_layout.dart';
+import 'package:tournament_app/presentation/state/settings/settings_state.dart';
 import 'package:tournament_app/presentation/screens/settings/settings_screen_theme.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_canvas.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_canvas.dart';
 import 'package:tournament_app/presentation/design_system/widgets/section_header/app_section_header.dart';
 import 'package:tournament_app/presentation/design_system/components/select/app_select.dart';
 
+/// Строит представление экрана настроек приложения из готовых данных и переданных действий.
 class SettingsScreen extends StatelessWidget {
+  /// Связывает данные экрана настроек приложения с действиями, переданными владельцем экрана.
   const SettingsScreen({
     required this.state,
     required this.onBack,
@@ -15,9 +17,17 @@ class SettingsScreen extends StatelessWidget {
     required this.onLanguageChanged,
     super.key,
   });
+
+  /// Данные для отображения текущих настроек и сведений приложения.
   final SettingsScreenState state;
+
+  /// Запрашивает возврат; переход выполняет вызывающая сторона.
   final VoidCallback? onBack;
+
+  /// Получает выбранный вариант после действия пользователя.
   final ValueChanged<AppearanceChoice>? onAppearanceChanged;
+
+  /// Получает выбранный вариант после действия пользователя.
   final ValueChanged<LanguageChoice>? onLanguageChanged;
   @override
   Widget build(BuildContext context) {

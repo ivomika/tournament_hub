@@ -6,7 +6,9 @@ import 'package:tournament_app/presentation/design_system/foundation/responsive/
 import 'package:tournament_app/presentation/design_system/foundation/responsive/app_responsive.dart';
 import 'package:tournament_app/presentation/design_system/foundation/responsive/app_field_metrics.dart';
 
+/// Тема геометрии и контраста QR-кода и его текстовой подписи.
 class AppQrCodeTheme {
+  /// Разрешает метрики QR-кода и выбирает размер для текущей ширины окна.
   AppQrCodeTheme.of(BuildContext context) {
     final runtimeTheme = Theme.of(context),
         runtimeSpacing = runtimeTheme.extension<AppSpacing>()!,
@@ -42,18 +44,52 @@ class AppQrCodeTheme {
     );
     stretch = runtimeTheme.extension<AppFieldMetrics>()!.stretch;
   }
-  late final double moduleRadius,
-      finderOuterRadius,
-      finderGapRadius,
-      finderCenterRadius,
-      quietZone;
-  late final double extent, aspectRatio;
+
+  /// Радиус скругления углов тёмного модуля в долях стороны модуля.
+  late final double moduleRadius;
+
+  /// Радиус внешних углов позиционного маркера в единицах матрицы.
+  late final double finderOuterRadius;
+
+  /// Радиус углов светлого промежутка позиционного маркера в единицах матрицы.
+  late final double finderGapRadius;
+
+  /// Радиус углов внутреннего квадрата позиционного маркера в единицах матрицы.
+  late final double finderCenterRadius;
+
+  /// Ширина свободного поля вокруг матрицы в модулях QR.
+  late final double quietZone;
+
+  /// Предельная ширина карточки QR-кода для текущего размера окна.
+  late final double extent;
+
+  /// Отношение ширины к высоте области изображения QR.
+  late final double aspectRatio;
+
+  /// Способ подгонки текстовой подписи под ширину карточки.
   late final BoxFit codeFit;
+
+  /// Режим смешивания из метрик QR. Текущий отрисовщик заполняет промежутки маркеров цветом фона.
   late final BlendMode blendMode;
-  late final Color background, foreground;
+
+  /// Светлый фон карточки и чистого поля по периметру матрицы.
+  late final Color background;
+
+  /// Цвет активных модулей матрицы и подписи под кодом.
+  late final Color foreground;
+
+  /// Скругления внешних углов элемента.
   late final BorderRadius radius;
+
+  /// Нулевое скругление внутренних углов соединённых модулей.
   late final Radius squareRadius;
+
+  /// Стиль необязательной текстовой подписи под матрицей.
   late final TextStyle codeStyle;
+
+  /// Поля вокруг необязательной текстовой подписи под изображением.
   late final EdgeInsets codePadding;
+
+  /// Растяжение дочернего элемента на всю доступную ширину по поперечной оси.
   late final CrossAxisAlignment stretch;
 }

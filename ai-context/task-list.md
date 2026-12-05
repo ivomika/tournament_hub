@@ -127,5 +127,5 @@
 - ✅ 118. Закрепить структуру каталогов и контракты слоёв Flutter. [Детали](task-details/118-flutter-layer-structure.md)
 - ✅ 119. Закрепить новую архитектуру Flutter в чекере. [Детали](task-details/119-flutter-architecture-checker.md)
 - ✅ 120. Сделать DartDoc обязательным для публичного API. [Детали](task-details/120-public-dartdoc.md)
-- 🟣 121. Привести Flutter-клиент к новой архитектуре и задокументировать публичный API. [Детали](task-details/121-flutter-architecture-refactor.md)
+- ✅ 121. Привести Flutter-клиент к новой архитектуре и задокументировать публичный API. [Детали](task-details/121-flutter-architecture-refactor.md)
 - ✅ 122. Проверять контракт presentation State архитектурным чекером. [Детали](task-details/122-state-checker.md)

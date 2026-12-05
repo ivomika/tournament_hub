@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_modal_canvas_theme.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_modal_canvas_theme.dart';
 import 'package:tournament_app/presentation/design_system/widgets/identity/app_identity_theme.dart';
 import 'package:tournament_app/presentation/design_system/components/surface/app_surface_theme.dart';
 import 'package:tournament_app/presentation/design_system/foundation/shape/app_shape.dart';
 import 'package:tournament_app/presentation/design_system/foundation/spacing/app_spacing.dart';
 
+/// Токены формы результата схватки, разрешаемые один раз для заданного контекста.
 class MatchResultScreenTheme extends AppModalCanvasTheme {
+  /// Фиксирует набор токенов формы результата схватки для заданной конфигурации.
   MatchResultScreenTheme.of(BuildContext context) : super.of(context) {
     final appearance = Theme.of(context),
         runtimeSpacing = appearance.extension<AppSpacing>()!,
@@ -46,7 +48,13 @@ class MatchResultScreenTheme extends AppModalCanvasTheme {
     outcomeHeight =
         appearance.textTheme.bodySmall!.fontSize! * resultOutcomeFactor;
   }
+
+  /// Тема портрета и имени участника в форме результата.
   late final AppIdentityTheme playerIdentity;
+
+  /// Оформление поверхности панели ввода результата.
   late final AppSurfaceTheme sheetSurface;
+
+  /// Высота элемента выбора исхода схватки.
   late final double outcomeHeight;
 }

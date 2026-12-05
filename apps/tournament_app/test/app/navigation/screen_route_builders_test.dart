@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tournament_app/app/navigation/app_navigation_session.dart';
-import 'package:tournament_app/app/routing/app_routes.dart';
-import 'package:tournament_app/app/routing/screen_route_builders.dart';
-import 'package:tournament_app/app/tournament_app.dart';
-import 'package:tournament_app/domain/tournament/tournament_id.dart';
+import 'package:tournament_app/app/composition/lifecycle/tournament_app.dart';
+import 'package:tournament_app/app/navigation/coordination/app_navigation_session.dart';
+import 'package:tournament_app/app/navigation/coordination/screen_navigation_callbacks.dart';
+import 'package:tournament_app/app/navigation/routes/app_routes.dart';
+import 'package:tournament_app/app/navigation/routes/screen_route_builders.dart';
+import 'package:tournament_app/domain/domain.dart';
 import 'package:tournament_app/presentation/design_system/foundation/theme/app_theme.dart';
-import 'package:tournament_app/presentation/navigation/screen_navigation_controller.dart';
 import 'package:tournament_app/presentation/screens/about/about_screen.dart';
-import 'package:tournament_app/presentation/screens/about/about_screen_state.dart';
 import 'package:tournament_app/presentation/screens/bootstrap/bootstrap_screen.dart';
-import 'package:tournament_app/presentation/screens/bootstrap/bootstrap_screen_state.dart';
 import 'package:tournament_app/presentation/screens/roster/roster_screen.dart';
-import 'package:tournament_app/presentation/screens/roster/roster_screen_state.dart';
+import 'package:tournament_app/presentation/state/about/about_state.dart';
+import 'package:tournament_app/presentation/state/bootstrap/bootstrap_state.dart';
+import 'package:tournament_app/presentation/state/roster/roster_state.dart';
 
 void main() => _ScreenRouteBuildersTests.run();
 
@@ -102,12 +102,12 @@ abstract final class _ScreenRouteBuildersTests {
 
 class _ScreenBuilderProbe {
   TournamentId? identifier;
-  ScreenNavigationController? navigation;
+  ScreenNavigationCallbacks? navigation;
 
   AboutScreen about(
     BuildContext context,
     AboutRoute route,
-    ScreenNavigationController navigation,
+    ScreenNavigationCallbacks navigation,
   ) => AboutScreen(
     state: const AboutScreenState(version: '1.0.0', rulesExpanded: false),
     onBack: navigation.back,
@@ -117,7 +117,7 @@ class _ScreenBuilderProbe {
   RosterScreen roster(
     BuildContext context,
     RosterRoute route,
-    ScreenNavigationController navigation,
+    ScreenNavigationCallbacks navigation,
   ) {
     identifier = route.tournamentId;
     this.navigation = navigation;

@@ -14,6 +14,7 @@ import 'package:tournament_app/presentation/l10n/generated/foundation_localizati
 
 /// Только визуальное раскрытие и remove intent. Данные и confirmation вне DS.
 class AppRosterRow extends StatefulWidget {
+  /// Принимает отображаемое имя и инициалы. При наличии обработчика позволяет удалить участника.
   const AppRosterRow({
     required this.name,
     required this.initials,
@@ -24,11 +25,28 @@ class AppRosterRow extends StatefulWidget {
     this.removeStatesController,
     super.key,
   });
-  final String name, initials;
+
+  /// Отображаемое имя участника состава.
+  final String name;
+
+  /// Инициалы для текстового аватара.
+  final String initials;
+
+  /// Запрашивает удаление участника. При null действие отсутствует.
   final VoidCallback? onRemove;
+
+  /// Начальное раскрытие зоны удаления в узкой раскладке.
   final bool initiallyRevealed;
-  final FocusNode? focusNode, removeFocusNode;
+
+  /// Узел фокуса активного элемента. При null используется внутренний узел Flutter.
+  final FocusNode? focusNode;
+
+  /// Внешний узел фокуса кнопки удаления.
+  final FocusNode? removeFocusNode;
+
+  /// Внешнее управление визуальными состояниями кнопки удаления.
   final WidgetStatesController? removeStatesController;
+
   @override
   State<AppRosterRow> createState() => _AppRosterRowState();
 }
@@ -41,6 +59,7 @@ class _RosterRevealIntent extends Intent {
 class _AppRosterRowState extends State<AppRosterRow> {
   late bool _revealed = widget.initiallyRevealed;
   final _ownedFocus = FocusNode();
+
   @override
   void dispose() {
     _ownedFocus.dispose();

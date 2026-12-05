@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+/// Радиусы общих поверхностей и интерактивных компонентов.
 class AppShape extends ThemeExtension<AppShape> {
+  /// Создаёт набор с явно переданными параметрами для установки в теме.
   const AppShape({
     required this.control,
     required this.nested,
@@ -11,13 +13,29 @@ class AppShape extends ThemeExtension<AppShape> {
     required this.pill,
     required this.sheet,
   });
+
+  /// Радиус краёв интерактивного элемента.
   final BorderRadius control;
+
+  /// Скругление для контейнера внутри другой поверхности.
   final BorderRadius nested;
+
+  /// Радиус края поверхности в широкой раскладке.
   final BorderRadius desktopSurface;
+
+  /// Скругление плитки с аватаром.
   final BorderRadius avatarTile;
+
+  /// Фон контейнера поверх основного фона экрана.
   final BorderRadius surface;
+
+  /// Скругление углов панели.
   final BorderRadius panel;
+
+  /// Скругление капсулы до визуально круглых краёв.
   final BorderRadius pill;
+
+  /// Оформление нижней панели, которая перекрывает основное содержимое.
   final BorderRadius sheet;
   @override
   AppShape copyWith({

@@ -1,17 +1,14 @@
+import 'package:tournament_app/presentation/design_system/components/segmented_choice/app_segment.dart';
 import 'package:tournament_app/presentation/design_system/foundation/borders/app_focus_ring_painter.dart';
 import 'package:tournament_app/presentation/design_system/foundation/borders/app_focus_ring_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:tournament_app/presentation/design_system/components/segmented_choice/app_segmented_choice_theme.dart';
+export 'package:tournament_app/presentation/design_system/components/segmented_choice/app_segment.dart';
 
-class AppSegment<T extends Object> {
-  const AppSegment({required this.value, required this.label});
-  final T value;
-  final String label;
-}
-
-/// Controlled visual selection. Values have no domain meaning to this control.
+/// Отображает типизированный выбор в сегментированной панели. Значение передаёт и обновляет вызывающая сторона.
 class AppSegmentedChoice<T extends Object> extends StatefulWidget {
+  /// Создаёт сегментированный выбор, значение которого хранит вызывающая сторона.
   const AppSegmentedChoice({
     required this.label,
     required this.options,
@@ -21,11 +18,23 @@ class AppSegmentedChoice<T extends Object> extends StatefulWidget {
     this.nested = false,
     super.key,
   });
+
+  /// Локализованное имя группы сегментов для визуальной подписи и доступности.
   final String label;
+
+  /// Использует фон, подходящий для вложенного блока.
   final bool nested;
+
+  /// Варианты в порядке отображения. Значения служат ключами для выбора.
   final List<AppSegment<T>> options;
+
+  /// Текущее значение, переданное владельцем состояния.
   final T value;
+
+  /// Получает новое значение. При null элемент остаётся доступным только для отображения.
   final ValueChanged<T>? onChanged;
+
+  /// Внешний узел фокуса. При его отсутствии виджет создаёт собственный узел.
   final FocusNode? focusNode;
   @override
   State<AppSegmentedChoice<T>> createState() => _SegmentedState<T>();

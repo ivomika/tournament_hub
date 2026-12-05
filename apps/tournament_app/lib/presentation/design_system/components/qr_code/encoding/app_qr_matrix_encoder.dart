@@ -1,14 +1,10 @@
+import 'package:tournament_app/presentation/design_system/components/qr_code/encoding/app_qr_matrix.dart';
 import 'package:qr/qr.dart';
+export 'package:tournament_app/presentation/design_system/components/qr_code/encoding/app_qr_matrix.dart';
 
-/// Immutable visual matrix; no third-party types cross the adapter boundary.
-class AppQrMatrix {
-  AppQrMatrix(List<List<bool>> rows)
-    : modules = List.unmodifiable(rows.map(List<bool>.unmodifiable));
-  final List<List<bool>> modules;
-}
-
-/// Local pure encoding for rendering; no network, session or URL creation.
+/// Локально строит матрицу QR-кода по готовой строке. Адрес или код сессии передаёт вызывающая сторона.
 abstract final class AppQrMatrixEncoder {
+  /// Кодирует строку в UTF-8 и строит матрицу со средним уровнем коррекции ошибок. При переполнении QR-кода версии 40 бросает ArgumentError.
   static AppQrMatrix encode(String data) {
     try {
       final image = QrImage(

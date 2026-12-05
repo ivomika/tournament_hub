@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+/// Геометрия QR-кода, ориентационных маркеров и свободной зоны.
 class AppQrMetrics extends ThemeExtension<AppQrMetrics> {
+  /// Создаёт набор с явно переданными параметрами для установки в теме.
   const AppQrMetrics({
     required this.moduleRadius,
     required this.finderOuterRadius,
@@ -14,16 +16,38 @@ class AppQrMetrics extends ThemeExtension<AppQrMetrics> {
     required this.codeFit,
     required this.blendMode,
   });
-  final double moduleRadius,
-      finderOuterRadius,
-      finderGapRadius,
-      finderCenterRadius,
-      quietZone;
+
+  /// Радиус скругления для модуля QR-кода.
+  final double moduleRadius;
+
+  /// Радиус скругления для внешнего контура маркера QR-кода.
+  final double finderOuterRadius;
+
+  /// Радиус скругления для промежутка внутри маркера QR-кода.
+  final double finderGapRadius;
+
+  /// Радиус скругления для центральной части маркера QR-кода.
+  final double finderCenterRadius;
+
+  /// Свободная область вокруг QR-кода, необходимая для отделения его от фона.
+  final double quietZone;
+
+  /// Размер области мобильного режима в логических пикселях.
   final double mobileExtent;
+
+  /// Размер области широкого режима в логических пикселях.
   final double desktopExtent;
+
+  /// Отношение ширины к высоте, сохраняемое при изменении размера.
   final double aspectRatio;
+
+  /// Множитель высоты строки для кода сессии.
   final double codeLine;
+
+  /// Правило укладки изображения QR-кода в доступную область.
   final BoxFit codeFit;
+
+  /// Правило смешивания рисуемого слоя с уже отрисованными пикселями.
   final BlendMode blendMode;
   @override
   AppQrMetrics copyWith({

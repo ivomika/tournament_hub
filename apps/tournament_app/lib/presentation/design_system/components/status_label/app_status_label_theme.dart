@@ -7,11 +7,30 @@ import 'package:tournament_app/presentation/design_system/foundation/shape/app_s
 import 'package:tournament_app/presentation/design_system/foundation/responsive/app_select_metrics.dart';
 import 'package:tournament_app/presentation/design_system/foundation/layout/foundation_layout.dart';
 
-enum AppStatusKind { live, outcome, points }
+/// Назначение метки, определяющее типографику и наличие индикатора.
+enum AppStatusKind {
+  /// Текущее событие с цветной точкой перед подписью.
+  live,
 
-enum AppStatusTone { accent, error }
+  /// Компактная подпись результата.
+  outcome,
 
+  /// Встроенная подпись очков.
+  points,
+}
+
+/// Цветовая роль подписи и индикатора метки.
+enum AppStatusTone {
+  /// Обычный акцент из палитры дизайн-системы.
+  accent,
+
+  /// Сигнальный тон ошибки.
+  error,
+}
+
+/// Цвет, типографика и размеры для визуального формата метки статуса.
 class AppStatusLabelTheme {
+  /// Подбирает оформление по виду статуса и тону из темы приложения.
   AppStatusLabelTheme.of(
     BuildContext context,
     AppStatusKind kind,
@@ -55,9 +74,24 @@ class AppStatusLabelTheme {
     return styles.caption.fontWeight;
   }
 
+  /// Цвет подписи и точки индикатора в активном варианте.
   late final Color color;
-  late final double dot, gap, fullWidth;
+
+  /// Диаметр точки перед подписью текущего события.
+  late final double dot;
+
+  /// Расстояние между точкой и подписью.
+  late final double gap;
+
+  /// Ограничение, при котором элемент занимает всю доступную ширину.
+  late final double fullWidth;
+
+  /// Скругления внешних углов элемента.
   late final BorderRadius radius;
+
+  /// Типографика метки с начертанием, соответствующим её назначению.
   late final TextStyle style;
+
+  /// Управляет высотой встроенной строки. При null оставляет обычную высоту текста.
   late final TextHeightBehavior? heightBehavior;
 }

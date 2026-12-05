@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/design_system/foundation/borders/app_focus_ring_theme.dart';
 
+/// Рисует кольцо фокуса по заданному контуру с учётом каждого угла.
 class AppFocusRingPainter extends CustomPainter {
+  /// Создаёт элемент с переданными настройками отображения.
   const AppFocusRingPainter(this.theme);
 
+  /// Расширение темы, которое используется при отрисовке компонента.
   final AppFocusRingTheme theme;
 
   @override

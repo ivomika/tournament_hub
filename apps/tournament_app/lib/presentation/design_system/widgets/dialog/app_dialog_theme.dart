@@ -10,7 +10,9 @@ import 'package:tournament_app/presentation/design_system/foundation/responsive/
 import 'package:tournament_app/presentation/design_system/foundation/borders/app_border_metrics.dart';
 import 'package:tournament_app/presentation/design_system/foundation/elevation/app_elevation.dart';
 
+/// Параметры оформления диалога с явными действиями подтверждения и отмены.
 class AppDialogTheme {
+  /// Подбирает фон, рамку, высоту действий и типографику под текущую тему окна.
   AppDialogTheme.of(BuildContext context) {
     final runtimeTheme = Theme.of(context),
         runtimeSpacing = runtimeTheme.extension<AppSpacing>()!,
@@ -62,12 +64,43 @@ class AppDialogTheme {
       ),
     );
   }
-  late final double maxWidth, gap, actionGap, borderWidth;
-  late final Color borderColor, background;
+
+  /// Предельная ширина содержимого в логических пикселях.
+  late final double maxWidth;
+
+  /// Основной интервал между соседними элементами композиции.
+  late final double gap;
+
+  /// Интервал между кнопками подтверждения и отмены.
+  late final double actionGap;
+
+  /// Толщина линии границы в логических пикселях.
+  late final double borderWidth;
+
+  /// Цвет видимой границы поверхности.
+  late final Color borderColor;
+
+  /// Цвет фона основной поверхности.
+  late final Color background;
+
+  /// Рамка поверхности. При null поверхность рисуется без рамки.
   late final Border? border;
+
+  /// Скругление углов поверхности.
   late final BorderRadius radius;
+
+  /// Внутренние отступы между содержимым и краями поверхности.
   late final EdgeInsets padding;
+
+  /// Слои теней, отделяющие поверхность от окружающего фона.
   late final List<BoxShadow> shadows;
+
+  /// Выравнивание с заполнением доступной ширины или высоты поперечной оси.
   late final CrossAxisAlignment stretch;
-  late final TextStyle titleStyle, bodyStyle;
+
+  /// Стиль основного заголовка с учётом темы.
+  late final TextStyle titleStyle;
+
+  /// Стиль поясняющего текста в содержимом.
+  late final TextStyle bodyStyle;
 }

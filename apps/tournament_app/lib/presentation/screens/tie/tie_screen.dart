@@ -1,18 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_layout.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_layout.dart';
 import 'package:tournament_app/presentation/design_system/components/button/app_button.dart';
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_glyph.dart';
-import 'package:tournament_app/presentation/screens/tie/tie_screen_state.dart';
+import 'package:tournament_app/presentation/state/tie/tie_state.dart';
 import 'package:tournament_app/presentation/screens/tie/tie_screen_theme.dart';
-import 'package:tournament_app/presentation/design_system/widgets/screen_layout/app_screen_canvas.dart';
+import 'package:tournament_app/presentation/design_system/layouts/screen_layout/app_screen_canvas.dart';
 import 'package:tournament_app/presentation/design_system/widgets/section_header/app_section_header.dart';
 import 'package:tournament_app/presentation/design_system/widgets/disclosure/app_disclosure.dart';
 import 'package:tournament_app/presentation/design_system/widgets/data_table/app_data_table.dart';
 import 'package:tournament_app/presentation/design_system/components/surface/app_surface.dart';
 import 'package:tournament_app/presentation/design_system/components/surface/app_surface_theme.dart';
 
+/// Строит представление экрана участников с равными очками из готовых данных и переданных действий.
 class TieScreen extends StatelessWidget {
+  /// Связывает данные экрана участников с равными очками с действиями, переданными владельцем экрана.
   const TieScreen({
     required this.state,
     required this.onBack,
@@ -21,8 +23,21 @@ class TieScreen extends StatelessWidget {
     required this.onStart,
     super.key,
   });
+
+  /// Участники с равными очками и данные о способе разрешения равенства.
   final TieScreenState state;
-  final VoidCallback? onBack, onShare, onToggleRules, onStart;
+
+  /// Запрашивает возврат; переход выполняет вызывающая сторона.
+  final VoidCallback? onBack;
+
+  /// Запрашивает предоставление доступа к просматриваемым данным.
+  final VoidCallback? onShare;
+
+  /// Запрашивает раскрытие или сворачивание правил.
+  final VoidCallback? onToggleRules;
+
+  /// Запрашивает начало следующего этапа турнира.
+  final VoidCallback? onStart;
   @override
   Widget build(BuildContext context) {
     final appearance = TieScreenTheme.of(context),

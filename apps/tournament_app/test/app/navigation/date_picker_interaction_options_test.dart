@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tournament_app/app/navigation/date_picker_interaction_options.dart';
+import 'package:tournament_app/app/navigation/effects/date_picker_interaction_options.dart';
 
 void main() => _DatePickerInteractionOptionsTests.run();
 

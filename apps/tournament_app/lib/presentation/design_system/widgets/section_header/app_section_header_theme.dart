@@ -5,7 +5,9 @@ import 'package:tournament_app/presentation/design_system/foundation/responsive/
 import 'package:tournament_app/presentation/design_system/foundation/responsive/app_identity_metrics.dart';
 import 'package:tournament_app/presentation/design_system/foundation/responsive/app_metric_metrics.dart';
 
+/// Параметры оформления заголовка раздела с возвратом и дополнительным действием.
 class AppSectionHeaderTheme {
+  /// Подбирает ширину боковых действий и стиль названия из токенов текущей темы.
   AppSectionHeaderTheme.of(BuildContext context) {
     final runtimeTheme = Theme.of(context),
         runtimeSpacing = runtimeTheme.extension<AppSpacing>()!,
@@ -26,7 +28,16 @@ class AppSectionHeaderTheme {
         ? runtimeTheme.extension<AppIdentityMetrics>()!.textLeading
         : runtimeTheme.extension<AppMetricMetrics>()!.centerText;
   }
-  late final double slot, gap;
+
+  /// Ширина зоны бокового действия, сохраняющая положение заголовка.
+  late final double slot;
+
+  /// Основной интервал между соседними элементами композиции.
+  late final double gap;
+
+  /// Стиль текста, согласованный с поверхностью и типографикой композиции.
   late final TextStyle style;
+
+  /// Выравнивание многострочных подписей в отведённой области.
   late final TextAlign textAlign;
 }

@@ -3,7 +3,9 @@ import 'package:tournament_app/presentation/widgetbook/components/score_choice/s
 import 'package:tournament_app/presentation/widgetbook/comparison/comparison_spec.dart';
 import 'package:tournament_app/presentation/widgetbook/visual_viewport.dart';
 
+/// Задаёт измеряемые состояния выбора стороны результата для сравнения с прототипом.
 abstract final class ScoreChoiceComparison {
+  /// Сценарии и контрольные параметры сравнения этого элемента с прототипом.
   static final spec = ComparisonSpec(
     component: 'score-choice',
     title: 'AppScoreChoice',

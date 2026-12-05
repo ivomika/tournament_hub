@@ -6,7 +6,9 @@ import 'package:tournament_app/presentation/design_system/components/navigation_
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_icon.dart';
 import 'package:tournament_app/presentation/design_system/foundation/icons/app_glyph.dart';
 
+/// Отображает пункт перехода с иконкой и передаёт активацию владельцу экрана.
 class AppNavigationItem extends StatefulWidget {
+  /// Создаёт пункт с подписью и иконкой. Способ перехода выбирает обработчик.
   const AppNavigationItem({
     required this.label,
     required this.glyph,
@@ -15,10 +17,20 @@ class AppNavigationItem extends StatefulWidget {
     this.focusNode,
     super.key,
   });
+
+  /// Локализованная подпись элемента, передаваемая вызывающим экраном.
   final String label;
+
+  /// Символ из набора иконок дизайн-системы.
   final AppGlyph glyph;
+
+  /// Обработчик активации пункта. При null переход из пункта недоступен.
   final VoidCallback? onPressed;
+
+  /// Внешний контроллер визуальных состояний. Если не передан, виджет управляет состояниями сам.
   final WidgetStatesController? statesController;
+
+  /// Внешний узел фокуса. При null фокусом управляет Flutter.
   final FocusNode? focusNode;
   @override
   State<AppNavigationItem> createState() => _NavigationState();

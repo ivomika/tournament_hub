@@ -5,7 +5,9 @@ import 'package:tournament_app/presentation/widgetbook/components/navigation_ite
 import 'package:tournament_app/presentation/widgetbook/comparison/comparison_spec.dart';
 import 'package:tournament_app/presentation/widgetbook/visual_viewport.dart';
 
+/// Задаёт измеряемые состояния элемента навигации для сравнения с прототипом.
 abstract final class NavigationComparison {
+  /// Сценарии и контрольные параметры сравнения этого элемента с прототипом.
   static final spec = ComparisonSpec(
     component: 'navigation-item',
     title: 'AppNavigationItem',

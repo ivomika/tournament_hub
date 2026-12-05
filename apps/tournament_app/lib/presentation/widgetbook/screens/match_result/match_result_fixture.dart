@@ -1,23 +1,43 @@
 import 'package:flutter/material.dart';
 import 'package:tournament_app/presentation/l10n/generated/foundation_localizations.dart';
-import 'package:tournament_app/presentation/models/player_display.dart';
+import 'package:tournament_app/presentation/state/base/view_model/player_display.dart';
 import 'package:tournament_app/presentation/design_system/components/status_label/app_status_label.dart';
 import 'package:tournament_app/presentation/screens/match_result/match_result_screen.dart';
-import 'package:tournament_app/presentation/screens/match_result/match_result_screen_state.dart';
+import 'package:tournament_app/presentation/state/match_result/match_result_state.dart';
 
+/// Поддерживаемые варианты формы результата схватки и их визуальное назначение.
 enum MatchResultSample {
+  /// Ввод результата FT1 через прямой выбор стороны.
   choice,
+
+  /// Ввод счёта до двух побед со степпером для второй стороны.
   ft2,
+
+  /// Ввод счёта до трёх побед со степпером для второй стороны.
   ft3,
+
+  /// Ввод счёта до десяти побед для проверки размещения двузначного значения.
   ft10,
+
+  /// Исправление записанного результата с отдельной подписью подтверждения.
   correction,
+
+  /// Операция завершилась ошибкой и выводит сообщение.
   error,
+
+  /// Технический результат с пояснением для кругового турнира.
   technicalRr,
+
+  /// Технический результат с пояснением для Double Elimination.
   technicalDe,
 }
 
+/// Показывает воспроизводимое состояние формы результата схватки при заданных входных данных.
 class MatchResultFixture extends StatefulWidget {
+  /// Создаёт воспроизводимый образец формы результата схватки для визуального сценария.
   const MatchResultFixture({required this.sample, super.key});
+
+  /// Детерминированный вариант оформления, выбранный для предпросмотра.
   final MatchResultSample sample;
   @override
   State<MatchResultFixture> createState() => _FixtureState();

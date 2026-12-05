@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+/// Геометрия и пределы масштабирования турнирной сетки.
 class AppBracketMetrics extends ThemeExtension<AppBracketMetrics> {
+  /// Создаёт набор с явно переданными параметрами для установки в теме.
   const AppBracketMetrics({
     required this.width,
     required this.minHeight,
@@ -8,10 +10,20 @@ class AppBracketMetrics extends ThemeExtension<AppBracketMetrics> {
     required this.smallSize,
     required this.unknownSize,
   });
+
+  /// Ширина области, в пределах которой рисуется элемент.
   final double width;
+
+  /// Высота нижней границы в логических пикселях.
   final double minHeight;
+
+  /// Размер подписи для компоновки и отображения.
   final double labelSize;
+
+  /// Размер малого варианта для компоновки и отображения.
   final double smallSize;
+
+  /// Размер запасного варианта для компоновки и отображения.
   final double unknownSize;
   @override
   AppBracketMetrics copyWith({
